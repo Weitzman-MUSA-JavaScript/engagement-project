@@ -1,0 +1,11 @@
+html,
+body,
+main,
+#map {
+    height: 100%;
+    margin: 0;
+}
+
+#map {
+    min-height: 100vh;
+}
