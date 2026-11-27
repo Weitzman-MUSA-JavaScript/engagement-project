@@ -1,0 +1,163 @@
+/* setting up style.css based on code from weeks 2 lecture examples accessibility and 11 usgs_earthquakes_vanilla */
+/* adapted code on my own with own thinking - utilized claude to correct it and explain the code for my understanding */
+ 
+/* removing the space around the page and setting the font*/
+html,
+body {
+    padding: 0;
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/*making the page one screen tall*/
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/*adding space inside the header and footer so the text doesn't touch the edges*/
+header,
+footer {
+    padding: 0.5rem 1rem;
+}
+
+/*removing the space around the title and setting its size*/
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+/*keeping the subtitle close to the title*/
+header .info {
+    margin: 0.25rem 0 0;
+}
+
+/*making the footer text smaller and adding a line above it*/
+footer {
+    font-size: 0.8rem;
+    border-top: 1px solid white;
+}
+
+/*filling the leftover space and hiding overflow*/
+main {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/*putting the sidebar and map next to each other*/
+.sidebar-layout {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+/*giving the sidebar a width and letting it scroll if needed*/
+.sidebar {
+    box-sizing: border-box;
+    width: 16rem;
+    max-width: 40%;
+    overflow: auto;
+}
+
+/*putting the filters one below the other with some space between them*/
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/*setting the sidebar heading size and removing extra space around it*/
+.controls h2 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+/*removing the bullets and extra space so the checkboxes line up on the left*/
+.layer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/*putting the label above the dropdown with a little space between them*/
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+/*letting the map section fill the space next to the sidebar*/
+.map-section {
+    flex-grow: 1;
+    min-width: 0;
+    height: 100%;
+}
+
+/*making the map as tall as its section so it shows up*/
+#map {
+    height: 100%;
+}
+
+/*giving the legend box a gray background and a white outline*/
+.legend {
+    background-color: gray;
+    border: 1px solid white;
+    border-radius: 0.25rem;
+    padding: 0 1rem 0.5rem;
+}
+
+/*setting the legend heading size and leaving a little space below it*/
+.legend h2 {
+    font-size: 1em;
+    margin-bottom: 0.25rem;
+}
+
+/*removing bullets and extra space from the legend list*/
+.legend-entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/*putting the color square next to its label with a little space between them*/
+.legend-entry {
+    display: flex;
+    gap: 0.25rem;
+}
+
+/*making a small square for the legend color with a thin white outline*/
+.legend-icon {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid white;
+}
+
+/*turning the housing squares into dots*/
+.legend-icon.point {
+    border-radius: 50%;
+}
+
+/*putting the sidebar above the map and making the title and legend text smaller on narrow screens*/
+@media (width <= 768px) {
+    .sidebar-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-width: 100%;
+        height: 50%;
+        border-bottom: 2px solid #011f5b;
+    }
+
+    .map-section {
+        height: 50%;
+    }
+
+    header h1 {
+        font-size: 1.2rem;
+    }
+}
