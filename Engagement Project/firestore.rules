@@ -115,7 +115,13 @@ service cloud.firestore {
 
         allow read: if isProjectPlanner() || ownsThisResidentRecord();
 
-        allow create: if ownsThisResidentRecord()
+        // getAfter() allows the rule to verify the parent suggestion
+        // being created in the same atomic batch as this private record.
+        allow create: if signedIn()
+          && request.auth.uid == userId
+          && getAfter(
+            /databases/$(database)/documents/intersections/$(intersectionId)
+          ).data.createdBy == request.auth.uid
           && validResidentDetails(request.resource.data)
           && request.resource.data.createdAt == request.time
           && request.resource.data.updatedAt == request.time;
