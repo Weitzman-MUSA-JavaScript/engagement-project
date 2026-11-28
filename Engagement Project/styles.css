@@ -15,6 +15,14 @@ body {
   min-width: 320px;
 }
 
+body.intro-open {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 .site-header {
   padding: 2rem 1.5rem 1.75rem;
   color: #fff;
@@ -138,7 +146,8 @@ legend {
 }
 
 input:not([type="checkbox"]),
-textarea {
+textarea,
+select {
   width: 100%;
   margin: 0 0 0.9rem;
   padding: 0.7rem 0.75rem;
@@ -155,6 +164,7 @@ textarea {
 
 input:focus-visible,
 textarea:focus-visible,
+select:focus-visible,
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid #e5a900;
@@ -190,10 +200,27 @@ fieldset legend {
   font-weight: 400;
 }
 
-.form-note {
+.form-note,
+.privacy-note {
   color: #586773;
   font-size: 0.78rem;
-  line-height: 1.4;
+  line-height: 1.45;
+}
+
+.privacy-note {
+  margin: 0.4rem 0 0;
+  padding: 0.65rem;
+  border-left: 3px solid #7798a2;
+  background: #f2f7f8;
+}
+
+.residency-fieldset {
+  margin-top: 0.25rem;
+}
+
+.consent-row {
+  margin: 0.2rem 0 0.5rem;
+  font-size: 0.82rem;
 }
 
 .button {
@@ -229,6 +256,18 @@ fieldset legend {
   border-color: #b9c7ce;
   color: #20343d;
   background: #fff;
+}
+
+.button-header {
+  margin-top: 1rem;
+  border-color: #c6e5e8;
+  color: #fff;
+  background: transparent;
+}
+
+.button-header:hover {
+  color: #123b4a;
+  background: #e1edf0;
 }
 
 .status {
@@ -330,6 +369,162 @@ fieldset legend {
   margin-bottom: 0.35rem;
 }
 
+/* First-visit introduction */
+.intro-overlay {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 1.25rem;
+  background: rgb(9 28 36 / 88%);
+}
+
+.intro-dialog {
+  width: min(900px, 100%);
+  max-height: calc(100vh - 2.5rem);
+  overflow-y: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 70px rgb(0 0 0 / 28%);
+}
+
+.intro-topbar,
+.intro-controls,
+.intro-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.intro-topbar {
+  margin-bottom: 1.25rem;
+}
+
+.intro-topbar .eyebrow {
+  margin: 0;
+  color: #426672;
+}
+
+.slide-kicker {
+  margin-bottom: 0.4rem;
+  color: #557781;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.intro-slide h2 {
+  margin-bottom: 0.65rem;
+  color: #123b4a;
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+}
+
+.intro-copy > p:not(.slide-kicker) {
+  max-width: 760px;
+  margin-bottom: 0.8rem;
+  color: #394a53;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.intro-photo {
+  min-width: 0;
+  margin: 0;
+}
+
+.photo-placeholder,
+.intro-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+}
+
+.photo-placeholder {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1rem;
+  border: 2px dashed #aebfc5;
+  color: #435b64;
+  background: linear-gradient(135deg, #edf3f4, #f8f7f1);
+  text-align: center;
+}
+
+.photo-placeholder strong {
+  font-size: 0.95rem;
+}
+
+.photo-placeholder code {
+  color: #14566a;
+  font-size: 0.78rem;
+}
+
+.photo-placeholder span:last-child {
+  max-width: 420px;
+  color: #607078;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.photo-placeholder-icon {
+  color: #6d929d;
+  font-size: 2rem;
+}
+
+.intro-photo img {
+  display: block;
+  object-fit: cover;
+  background: #edf3f4;
+}
+
+.intro-photo figcaption {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.45rem;
+  color: #53616b;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.photo-credit {
+  color: #77838a;
+  font-size: 0.72rem;
+}
+
+.intro-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.intro-controls {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e0e6e8;
+}
+
+.slide-count {
+  color: #63727a;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.intro-footer {
+  margin: 1rem 0 0;
+  color: #7a858b;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
 @media (max-width: 900px) {
   .layout {
     grid-template-columns: 1fr;
@@ -342,6 +537,31 @@ fieldset legend {
 
   .ideas-list {
     max-height: 420px;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro-overlay {
+    padding: 0.5rem;
+  }
+
+  .intro-dialog {
+    max-height: calc(100vh - 1rem);
+    padding: 1rem;
+  }
+
+  .intro-topbar,
+  .intro-controls {
+    align-items: flex-start;
+  }
+
+  .intro-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-buttons {
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 }
 

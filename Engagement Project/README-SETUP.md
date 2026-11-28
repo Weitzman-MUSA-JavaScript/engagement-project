@@ -1,67 +1,94 @@
-# Philadelphia Daylighting Ideas — starter app
+# Philadelphia Daylighting Ideas — app setup
 
-This is a first working scaffold for the `oamartin-upenn/engagement-project` repository.
+The working website is in this folder (`Engagement Project/` in the repository).
 
-## What it does
+## What this app does
 
 - Displays a Leaflet map centered on Philadelphia.
-- Lets a visitor click the map to select a location.
-- Saves an intersection suggestion to Cloud Firestore.
+- Shows a two-slide introduction on first visit, with editable text and photo placeholders.
+- Lets visitors click the map to select a proposed location.
+- Saves public intersection suggestions to Cloud Firestore.
 - Shows suggestions submitted by other visitors in real time.
 - Lets each anonymous Firebase user upvote an idea once.
-- Enforces a five-suggestion limit in the browser interface.
+- Lets submitters optionally report whether they live within 1/4 mile of the proposed intersection.
+- Lets submitters optionally share a home address, with explicit consent, in a separate private Firestore subcollection.
 
-The organization claim/application workflow is intentionally a later phase. This starter does **not** give organizations permission to claim locations or authorize right-of-way changes.
+The organization claim/application workflow and planner dashboard remain later phases. A suggestion is not permission to alter the public right-of-way.
 
-## 1. Create a Firebase project
+## 1. Firebase setup
 
-1. Go to <https://console.firebase.google.com/> and create a project.
-2. Add a Web App to the project.
-3. Copy the Firebase web app configuration.
-4. In **Build → Authentication → Sign-in method**, enable **Anonymous**.
-5. In **Build → Firestore Database**, create a database.
-6. Open the Firestore **Rules** tab and paste the contents of `firestore.rules`, then publish the rules.
+1. Go to <https://console.firebase.google.com/> and open the project.
+2. In **Build → Authentication → Sign-in method**, enable **Anonymous**.
+3. In **Build → Firestore Database**, open the existing database.
+4. Open the Firestore **Rules** tab.
+5. Paste the current contents of `firestore.rules` from this folder and click **Publish**.
 
-Do not use permissive test rules such as `allow read, write: if true` for a deployed app.
+Do not use permissive test rules such as `allow read, write: if true`.
 
-## 2. Add your Firebase web configuration
+**Important:** Publish the updated rules before testing submissions with residency information. The current deployed rules do not include the new private subcollection permissions until you publish this file.
 
-Open `js/firebase.js` and replace the placeholder values in `firebaseConfig` with the configuration for your Firebase Web App.
+## 2. Firebase web configuration
 
-The Firebase web API key is a project identifier, not a server-side secret. Do not put service-account JSON, Admin SDK credentials, or other privileged secrets in browser JavaScript. Firestore Security Rules are what protect the database.
+The `js/firebase.js` file contains this project's Firebase web configuration. The Firebase web API key identifies the project; it is not a server-side secret. Never put service-account JSON, Admin SDK credentials, or other privileged secrets in browser JavaScript.
 
-## 3. Run the site locally
+Firestore Security Rules protect access to records. The private `residentDetails` subcollection is not covered by the public read permission on the parent intersection document.
 
-Because this project uses JavaScript modules, open it through a local web server rather than double-clicking `index.html`.
+## 3. Run locally
 
-If you have Node.js installed, from the project folder run:
+Because this project uses JavaScript modules, serve it over HTTP rather than double-clicking `index.html`.
+
+From this folder, run:
 
 ```bash
 npx serve .
 ```
 
-Then open the local URL printed in the terminal.
+Open the local URL printed in the terminal. Alternatively, use the Visual Studio Code Live Server extension.
 
-Alternatively, use the Live Server extension in Visual Studio Code.
+## 4. Customize the introduction
 
-## 4. Publish with GitHub Pages
+Open `index.html` and find the section marked `INTRODUCTION`.
 
-The existing repository has a GitHub Pages workflow that publishes the repository root. This starter keeps that simple structure: `index.html`, `styles.css`, and `js/` are all at the root.
+- Edit the headings and paragraphs inside `intro-slide-1` and `intro-slide-2`.
+- Add your images to `images/intro/` using the suggested filenames in that folder's README.
+- The image slots already point to those filenames. When a matching image exists, it replaces the placeholder automatically.
+- Update each figure's caption, alt text, and photo-credit text.
+- If you want to use a different filename, change the matching image's `data-image-src` value.
 
-Commit and push the files to `main`. Once GitHub Pages is enabled for the repository, the workflow should publish the site.
+See `images/intro/README.md` for suggested filenames and photo guidance. Use images you have permission to publish and include attribution.
 
-## 5. Test the basic flow
+The introduction appears once per browser, using local storage. Visitors can reopen it with **What is this project?** in the page header. To make the introduction appear again during testing, clear the site's local storage entry named `daylighting-intro-seen-v1` in the browser's Developer Tools → Application → Local Storage, or use a fresh browser profile.
 
-1. Open the site and wait for the Firebase connection.
-2. Click a location on the map.
-3. Choose at least one intervention type.
-4. Submit the suggestion.
-5. Open the deployed site in another browser or private window and confirm that the suggestion appears.
-6. Upvote it once. Try voting again from the same browser; Firestore rules should reject a second vote from the same anonymous UID.
+## 5. Resident proximity and address privacy
 
-## Data model
+Both residence fields are optional:
 
-Each document in the `intersections` collection contains:
+- **Lives within 1/4 mile:** a self-reported response (`yes`, `no`, or `unsure`). The app does not independently calculate or verify this distance.
+- **Home address:** optional. A visitor must check the consent box before submitting an address.
+
+Public suggestion data stays in `intersections/{intersectionId}`. Address and proximity data are stored separately at:
+
+```
+intersections/{intersectionId}/residentDetails/{firebaseUserId}
+```
+
+The address is not copied into the public intersection document, public idea card, or map marker. Firestore rules allow the submitter to read, update, or delete their own residency record. Accounts carrying the trusted custom claim `planner: true` can read resident records for planning purposes.
+
+Planner access is **not enabled for any account by this code alone**. A trusted project administrator must assign the custom claim through the Firebase Admin SDK in a secure server-side environment. Never add a client-side button or form that assigns the planner claim. Do not distribute service-account credentials to the browser.
+
+Firebase project administrators with database access can also access Firestore data. The form's consent explanation says this. Before opening the site to the public, define who the planners are, how planner accounts are authenticated, how long addresses are retained, how deletion requests will be handled, and what analysis will be performed.
+
+The 1/4-mile response is self-reported. The app does not currently geocode addresses or automatically calculate the distance from a home to an intersection. Do not describe the response as verified proximity.
+
+**Prototype limitation:** The current anonymous Firebase identity is a browser-level identity, not a verified real-world person. The submitter can access their own private record while using the same anonymous Firebase identity. A different browser or cleared authentication state may create a new anonymous identity. This is suitable for a prototype, not a verified resident enrollment system.
+
+## 6. GitHub Pages deployment
+
+The repository's Pages workflow is configured to publish this `Engagement Project/` folder. Commit changes to the repository's `main` branch and confirm the deployment in the GitHub Actions tab.
+
+## 7. Current data model
+
+Each public `intersections` document contains:
 
 - `lat`, `lng`: selected point coordinates
 - `title`: optional intersection name
@@ -72,26 +99,39 @@ Each document in the `intersections` collection contains:
 - `upvotes`: integer count
 - `createdAt`: Firestore server timestamp
 
-Each vote is stored at:
+A vote is stored at:
 
-`intersections/{intersectionId}/votes/{firebaseUserId}`
+```
+intersections/{intersectionId}/votes/{firebaseUserId}
+```
 
-The vote document and increment to `upvotes` are committed together in one batch. Firestore rules check that the vote document is newly created before allowing the count to increase.
+Private residency details, when submitted, are stored at:
 
-## Important limitations to address before a public launch
+```
+intersections/{intersectionId}/residentDetails/{firebaseUserId}
+```
 
-- The five-suggestion limit is currently a browser-side convenience, not a secure global limit. A visitor could bypass it by clearing browser storage or using another browser. Enforce it with a trusted backend or Cloud Function before relying on it.
-- Anonymous authentication identifies a browser session, not a verified person. It is suitable for a low-friction prototype, not for proving that someone represents an organization.
-- The app currently uses map clicks as approximate locations. It does not yet snap clicks to street intersections or validate that a point is actually an intersection.
-- It does not yet load official street centerlines, traffic-control devices, or other reference datasets. Add those layers after confirming their source, format, license, and attribution.
-- Organization claims, administrator moderation, abuse reporting, and application review are not implemented.
-- Add Firebase App Check, rate limiting/abuse monitoring, and a tested production security ruleset before promoting the app widely.
+## 8. Important limitations before public launch
+
+- The five-suggestion limit is a browser-side convenience, not a secure global limit.
+- Anonymous authentication identifies a browser account, not a verified person or organization.
+- Map clicks are approximate. The app does not snap clicks to official street intersections.
+- Address geocoding and automatic proximity calculation are not implemented.
+- Planner roles require secure custom-claim provisioning; a planner dashboard is not implemented.
+- Add Firebase App Check, rate limiting/abuse monitoring, moderation, a data-retention policy, and a tested production ruleset before broad public use.
+- Test rules using the Firebase Emulator Suite or a dedicated test project before accepting real personal addresses.
 - Review accessibility, keyboard interaction, mobile layouts, and content moderation before launch.
 
-## Suggested next development steps
+## 9. Test the updated flow
 
-1. Add Philadelphia street centerlines and intersection snapping.
-2. Add a detail view showing nearby ideas and their support.
-3. Add organization accounts and a reviewed claim/application process.
-4. Add a moderator interface with role-based permissions.
-5. Add data export for planners and participating organizations.
+1. Publish the updated `firestore.rules` in Firebase Console.
+2. Run the app locally.
+3. Confirm the introduction appears; use Next, Back, Skip, and Explore the map. Close it and test reopening it from the header.
+4. Submit a test suggestion with no address and no proximity response.
+5. Submit another test suggestion with **Yes** for living within 1/4 mile, but no address.
+6. Submit a test suggestion with a test address and the consent box checked.
+7. In Firestore, verify the public intersection document contains no address. Verify the separate `residentDetails` document exists.
+8. While signed in as the submitting anonymous user, verify the own-record read works through the Firebase Emulator or an authorized test query.
+9. Verify an unrelated anonymous account cannot read the private resident record.
+10. Verify an account with a trusted `planner: true` custom claim can read the private record, once planner provisioning is configured.
+11. Confirm a normal website visitor can still see the suggestion and upvote it without seeing any address.
