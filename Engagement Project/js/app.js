@@ -2,7 +2,6 @@ import {
   startAnonymousSession,
   subscribeToIntersections,
   createIntersectionIdea,
-  savePrivateResidencyDetails,
   upvoteIntersection,
   getCurrentUserId,
 } from "./firebase.js";
@@ -21,7 +20,7 @@ function initializeIntroduction() {
   const finishButton = document.querySelector("[data-intro-finish]");
   let previousFocus = null;
 
-  function showSlide(index) {
+  function showSlide(index, moveFocus = false) {
     const activeSlide = Math.max(0, Math.min(index, slides.length - 1));
     slides.forEach((slide, slideIndex) => {
       slide.hidden = slideIndex !== activeSlide;
@@ -30,6 +29,11 @@ function initializeIntroduction() {
       "aria-labelledby",
       activeSlide === 0 ? "intro-slide-1-title" : "intro-slide-2-title"
     );
+    if (moveFocus) {
+      const heading = slides[activeSlide].querySelector("h2");
+      heading.setAttribute("tabindex", "-1");
+      heading.focus();
+    }
   }
 
   function markIntroductionSeen() {
@@ -44,7 +48,10 @@ function initializeIntroduction() {
     overlay.hidden = true;
     document.body.classList.remove("intro-open");
     markIntroductionSeen();
-    const target = previousFocus || openButton;
+    const target =
+      previousFocus && previousFocus !== document.body
+        ? previousFocus
+        : openButton;
     if (target) target.focus();
   }
 
@@ -57,8 +64,8 @@ function initializeIntroduction() {
   }
 
   closeButton.addEventListener("click", closeIntroduction);
-  nextButton.addEventListener("click", () => showSlide(1));
-  previousButton.addEventListener("click", () => showSlide(0));
+  nextButton.addEventListener("click", () => showSlide(1, true));
+  previousButton.addEventListener("click", () => showSlide(0, true));
   finishButton.addEventListener("click", closeIntroduction);
   openButton.addEventListener("click", openIntroduction);
 
@@ -244,27 +251,27 @@ form.addEventListener("submit", async (event) => {
   submitButton.textContent = "Submitting…";
 
   try {
-    const intersectionId = await createIntersectionIdea({
-      lat: selectedCoordinates.lat,
-      lng: selectedCoordinates.lng,
-      title,
-      description,
-      interventionTypes,
-    });
-
-    incrementLocalSubmissionCount();
-
     const providedResidencyInformation =
       homeAddress.length > 0 || livesNearby !== "unsure";
+    const privateResidencyDetails = providedResidencyInformation
+      ? { homeAddress, livesNearby, addressConsent }
+      : null;
 
-    if (providedResidencyInformation) {
-      await savePrivateResidencyDetails(intersectionId, {
-        homeAddress,
-        livesNearby,
-        addressConsent,
-      });
-    }
+    // The public suggestion and any private resident details are written in
+    // one Firestore batch, so a failed private write cannot leave a partial
+    // public submission behind.
+    await createIntersectionIdea(
+      {
+        lat: selectedCoordinates.lat,
+        lng: selectedCoordinates.lng,
+        title,
+        description,
+        interventionTypes,
+      },
+      privateResidencyDetails
+    );
 
+    incrementLocalSubmissionCount();
     form.reset();
     clearSelectedLocation();
     setFormStatus("Thank you. Your suggestion has been added to the map.");
