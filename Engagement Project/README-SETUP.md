@@ -50,10 +50,10 @@ Open the local URL printed in the terminal. Alternatively, use the Visual Studio
 Open `index.html` and find the section marked `INTRODUCTION`.
 
 - Edit the headings and paragraphs inside `intro-slide-1` and `intro-slide-2`.
-- Add your images to `images/intro/`.
-- Replace the empty `data-image-src` values with paths such as `images/intro/daylighting-example.jpg`.
+- Add your images to `images/intro/` using the suggested filenames in that folder's README.
+- The image slots already point to those filenames. When a matching image exists, it replaces the placeholder automatically.
 - Update each figure's caption, alt text, and photo-credit text.
-- Leave `data-image-src` empty to keep the photo placeholder visible.
+- If you want to use a different filename, change the matching image's `data-image-src` value.
 
 See `images/intro/README.md` for suggested filenames and photo guidance. Use images you have permission to publish and include attribution.
 
