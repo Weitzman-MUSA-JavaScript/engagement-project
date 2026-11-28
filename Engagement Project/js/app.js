@@ -2,12 +2,117 @@ import {
   startAnonymousSession,
   subscribeToIntersections,
   createIntersectionIdea,
+  savePrivateResidencyDetails,
   upvoteIntersection,
   getCurrentUserId,
 } from "./firebase.js";
 
 const PHILADELPHIA_CENTER = [39.9526, -75.1636];
 const MAX_IDEAS_PER_BROWSER = 5;
+const INTRO_SEEN_KEY = "daylighting-intro-seen-v1";
+
+function initializeIntroduction() {
+  const overlay = document.querySelector("#intro-overlay");
+  const slides = [...document.querySelectorAll("[data-intro-slide]")];
+  const openButton = document.querySelector("#open-intro");
+  const closeButton = document.querySelector("#intro-close");
+  const nextButton = document.querySelector("[data-intro-next]");
+  const previousButton = document.querySelector("[data-intro-previous]");
+  const finishButton = document.querySelector("[data-intro-finish]");
+  let previousFocus = null;
+
+  function showSlide(index) {
+    const activeSlide = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((slide, slideIndex) => {
+      slide.hidden = slideIndex !== activeSlide;
+    });
+    overlay.setAttribute(
+      "aria-labelledby",
+      activeSlide === 0 ? "intro-slide-1-title" : "intro-slide-2-title"
+    );
+  }
+
+  function markIntroductionSeen() {
+    try {
+      localStorage.setItem(INTRO_SEEN_KEY, "true");
+    } catch (error) {
+      console.warn("Could not save the introduction preference:", error);
+    }
+  }
+
+  function closeIntroduction() {
+    overlay.hidden = true;
+    document.body.classList.remove("intro-open");
+    markIntroductionSeen();
+    const target = previousFocus || openButton;
+    if (target) target.focus();
+  }
+
+  function openIntroduction() {
+    previousFocus = document.activeElement;
+    showSlide(0);
+    overlay.hidden = false;
+    document.body.classList.add("intro-open");
+    closeButton.focus();
+  }
+
+  closeButton.addEventListener("click", closeIntroduction);
+  nextButton.addEventListener("click", () => showSlide(1));
+  previousButton.addEventListener("click", () => showSlide(0));
+  finishButton.addEventListener("click", closeIntroduction);
+  openButton.addEventListener("click", openIntroduction);
+
+  overlay.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeIntroduction();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+    const focusable = [...overlay.querySelectorAll(
+      "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled])"
+    )].filter((element) => !element.closest("[hidden]"));
+
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  // Add a photo by setting data-image-src in index.html to a file under images/intro/.
+  document.querySelectorAll("[data-image-src]").forEach((image) => {
+    const imagePath = image.dataset.imageSrc.trim();
+    if (!imagePath) return;
+
+    image.addEventListener("load", () => {
+      image.hidden = false;
+      image.closest(".intro-photo").querySelector("[data-photo-placeholder]").hidden = true;
+    });
+    image.addEventListener("error", () => {
+      image.hidden = true;
+      image.closest(".intro-photo").querySelector("[data-photo-placeholder]").hidden = false;
+    });
+    image.src = imagePath;
+  });
+
+  let alreadySeen = false;
+  try {
+    alreadySeen = localStorage.getItem(INTRO_SEEN_KEY) === "true";
+  } catch (error) {
+    console.warn("Could not read the introduction preference:", error);
+  }
+
+  if (!alreadySeen) openIntroduction();
+}
+
+initializeIntroduction();
 
 const map = L.map("map").setView(PHILADELPHIA_CENTER, 13);
 
@@ -19,7 +124,6 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 const ideasLayer = L.layerGroup().addTo(map);
 let selectedMarker = null;
 let selectedCoordinates = null;
-let currentIdeas = [];
 let unsubscribeIdeas = null;
 
 const form = document.querySelector("#suggestion-form");
@@ -29,19 +133,6 @@ const selectionStatus = document.querySelector("#selection-status");
 const formStatus = document.querySelector("#form-status");
 const ideasList = document.querySelector("#ideas-list");
 const ideaCount = document.querySelector("#idea-count");
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, (character) => {
-    const replacements = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;",
-    };
-    return replacements[character];
-  });
-}
 
 function setFormStatus(message, isError = false) {
   formStatus.textContent = message;
@@ -64,7 +155,7 @@ function selectLocation(latitude, longitude) {
   }).addTo(map);
 
   selectionStatus.textContent =
-    `Selected location: ${latitude.toFixed(5)}, ${longitude.toFixed(5)}.`;
+    "Selected location: " + latitude.toFixed(5) + ", " + longitude.toFixed(5) + ".";
   submitButton.disabled = false;
 }
 
@@ -90,7 +181,7 @@ function getLocalSubmissionCount() {
   const uid = getCurrentUserId();
   if (!uid) return 0;
 
-  const key = `daylighting-submission-count-${uid}`;
+  const key = "daylighting-submission-count-" + uid;
   return Number.parseInt(localStorage.getItem(key) || "0", 10);
 }
 
@@ -98,7 +189,7 @@ function incrementLocalSubmissionCount() {
   const uid = getCurrentUserId();
   if (!uid) return;
 
-  const key = `daylighting-submission-count-${uid}`;
+  const key = "daylighting-submission-count-" + uid;
   localStorage.setItem(key, String(getLocalSubmissionCount() + 1));
 }
 
@@ -124,9 +215,28 @@ form.addEventListener("submit", async (event) => {
   const title = form.elements.title.value.trim();
   const description = form.elements.description.value.trim();
   const interventionTypes = selectedInterventionTypes();
+  const homeAddress = form.elements.homeAddress.value.trim();
+  const livesNearby = form.elements.livesNearby.value;
+  const addressConsent = form.elements.addressConsent.checked;
 
   if (interventionTypes.length === 0) {
     setFormStatus("Please select at least one intervention type.", true);
+    return;
+  }
+
+  if (homeAddress && !addressConsent) {
+    setFormStatus(
+      "Please check the address-sharing consent box, or remove the home address.",
+      true
+    );
+    return;
+  }
+
+  if (!homeAddress && addressConsent) {
+    setFormStatus(
+      "Please enter a home address or uncheck the address-sharing consent box.",
+      true
+    );
     return;
   }
 
@@ -134,7 +244,7 @@ form.addEventListener("submit", async (event) => {
   submitButton.textContent = "Submitting…";
 
   try {
-    await createIntersectionIdea({
+    const intersectionId = await createIntersectionIdea({
       lat: selectedCoordinates.lat,
       lng: selectedCoordinates.lng,
       title,
@@ -143,13 +253,25 @@ form.addEventListener("submit", async (event) => {
     });
 
     incrementLocalSubmissionCount();
+
+    const providedResidencyInformation =
+      homeAddress.length > 0 || livesNearby !== "unsure";
+
+    if (providedResidencyInformation) {
+      await savePrivateResidencyDetails(intersectionId, {
+        homeAddress,
+        livesNearby,
+        addressConsent,
+      });
+    }
+
     form.reset();
     clearSelectedLocation();
     setFormStatus("Thank you. Your suggestion has been added to the map.");
   } catch (error) {
-    console.error("Could not submit suggestion:", error);
+    console.error("Could not complete suggestion submission:", error);
     setFormStatus(
-      "We couldn't save your suggestion. Check your connection and Firebase setup, then try again.",
+      "We could not complete every part of your submission. Check your connection and Firebase rules. If this happened after saving the public suggestion, check the database before submitting again.",
       true
     );
   } finally {
@@ -158,8 +280,67 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
+function makeIdeaCard(idea) {
+  const card = document.createElement("article");
+  card.className = "idea-card";
+
+  const title = document.createElement("h3");
+  title.textContent = idea.title || "Unnamed intersection";
+  card.append(title);
+
+  const types = document.createElement("p");
+  types.textContent = Array.isArray(idea.interventionTypes)
+    ? idea.interventionTypes.join(", ")
+    : "Intervention not specified";
+  card.append(types);
+
+  if (idea.description) {
+    const description = document.createElement("p");
+    description.textContent = idea.description;
+    card.append(description);
+  }
+
+  const coordinates = document.createElement("p");
+  coordinates.className = "idea-meta";
+  coordinates.textContent =
+    Number(idea.lat).toFixed(4) + ", " + Number(idea.lng).toFixed(4);
+  card.append(coordinates);
+
+  const actions = document.createElement("div");
+  actions.className = "idea-actions";
+
+  const count = document.createElement("span");
+  count.className = "idea-meta";
+  count.textContent = (Number(idea.upvotes) || 0) + " upvotes";
+  actions.append(count);
+
+  const voteButton = document.createElement("button");
+  voteButton.className = "vote-button";
+  voteButton.type = "button";
+  voteButton.textContent = "Support this idea";
+  voteButton.addEventListener("click", async () => {
+    voteButton.disabled = true;
+    voteButton.textContent = "Saving…";
+
+    try {
+      await upvoteIntersection(idea.id);
+      voteButton.textContent = "Supported";
+    } catch (error) {
+      console.error("Could not record vote:", error);
+      voteButton.disabled = false;
+      voteButton.textContent = "Try again";
+      if (error.code === "permission-denied") {
+        setFormStatus("You may already have supported this idea.", true);
+      }
+    }
+  });
+  actions.append(voteButton);
+  card.append(actions);
+
+  return card;
+}
+
 function renderIdeas(ideas) {
-  currentIdeas = ideas;
   ideasLayer.clearLayers();
   ideasList.replaceChildren();
   ideaCount.textContent = String(ideas.length);
@@ -188,53 +369,13 @@ function renderIdeas(ideas) {
       });
     }
 
-    const card = document.createElement("article");
-    card.className = "idea-card";
-
-    const title = idea.title || "Unnamed intersection";
-    const types = Array.isArray(idea.interventionTypes)
-      ? idea.interventionTypes.join(", ")
-      : "Intervention not specified";
-
-    card.innerHTML = `
-      <h3>${escapeHTML(title)}</h3>
-      <p>${escapeHTML(types)}</p>
-      ${idea.description ? `<p>${escapeHTML(idea.description)}</p>` : ""}
-      <p class="idea-meta">${Number(idea.lat).toFixed(4)}, ${Number(idea.lng).toFixed(4)}</p>
-      <div class="idea-actions">
-        <span class="idea-meta">${Number(idea.upvotes) || 0} upvotes</span>
-        <button class="vote-button" type="button" data-idea-id="${escapeHTML(idea.id)}">
-          Support this idea
-        </button>
-      </div>
-    `;
-
-    const voteButton = card.querySelector(".vote-button");
-    voteButton.addEventListener("click", async () => {
-      voteButton.disabled = true;
-      voteButton.textContent = "Saving…";
-
-      try {
-        await upvoteIntersection(idea.id);
-        voteButton.textContent = "Supported";
-      } catch (error) {
-        console.error("Could not record vote:", error);
-        voteButton.disabled = false;
-        voteButton.textContent = "Try again";
-        if (error.code === "permission-denied") {
-          setFormStatus("You may already have supported this idea.", true);
-        }
-      }
-    });
-
-    ideasList.append(card);
+    ideasList.append(makeIdeaCard(idea));
   });
 }
 
 async function initializeApp() {
   try {
     await startAnonymousSession();
-
     submitButton.disabled = !selectedCoordinates;
 
     unsubscribeIdeas = subscribeToIntersections(
