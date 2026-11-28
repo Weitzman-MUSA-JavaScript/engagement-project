@@ -424,22 +424,12 @@ fieldset legend {
   font-size: clamp(1.7rem, 4vw, 2.35rem);
 }
 
-.intro-copy > p:not(.slide-kicker):not(.intro-edit-note) {
+.intro-copy > p:not(.slide-kicker) {
   max-width: 760px;
   margin-bottom: 0.8rem;
   color: #394a53;
   font-size: 1.02rem;
   line-height: 1.65;
-}
-
-.intro-edit-note {
-  margin-bottom: 1rem;
-  padding: 0.65rem 0.75rem;
-  border-left: 3px solid #c58c1b;
-  color: #596770;
-  background: #faf7ef;
-  font-size: 0.82rem;
-  line-height: 1.45;
 }
 
 .intro-photo {
