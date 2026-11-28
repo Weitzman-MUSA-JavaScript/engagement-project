@@ -1,9 +1,13 @@
-// Bring in initMap from map.js
+// Bring in the functions the other files share
+import { loadReferenceData } from './data.js';
 import { initMap } from './map.js';
 
-// Find the map's <div> and create the map in it
-const mapEl = document.querySelector('#map');
-const map = initMap(mapEl);
+// Load the data files (wait until they are all downloaded)
+const data = await loadReferenceData();
 
-// Make the map reachable from the browser console, for checking
-Object.assign(window, { map });
+// Create the map and draw the layers
+const mapEl = document.querySelector('#map');
+const map = initMap(mapEl, data);
+
+// Make these reachable from the browser console, for checking
+Object.assign(window, { map, data });
