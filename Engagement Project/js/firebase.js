@@ -10,7 +10,6 @@ import {
 import {
   getFirestore,
   collection,
-  addDoc,
   onSnapshot,
   query,
   orderBy,
@@ -18,7 +17,6 @@ import {
   doc,
   writeBatch,
   increment,
-  setDoc,
 } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -63,54 +61,46 @@ export function subscribeToIntersections(onIdeas, onError) {
   );
 }
 
-export async function createIntersectionIdea(idea) {
+export async function createIntersectionIdea(idea, residencyDetails = null) {
   const user = auth.currentUser;
   if (!user) {
     throw new Error("The anonymous session is not ready. Please try again.");
   }
 
-  const payload = {
+  const suggestionRef = doc(collection(db, INTERSECTIONS_COLLECTION));
+  const batch = writeBatch(db);
+
+  batch.set(suggestionRef, {
     ...idea,
     createdBy: user.uid,
     status: "suggested",
     upvotes: 0,
     createdAt: serverTimestamp(),
-  };
-
-  const docRef = await addDoc(
-    collection(db, INTERSECTIONS_COLLECTION),
-    payload
-  );
-
-  return docRef.id;
-}
-
-// Address and proximity information is stored in a private subcollection,
-// never in the public intersection document.
-export async function savePrivateResidencyDetails(intersectionId, details) {
-  const user = auth.currentUser;
-  if (!user) {
-    throw new Error("The anonymous session is not ready. Please try again.");
-  }
-
-  const residencyRef = doc(
-    db,
-    INTERSECTIONS_COLLECTION,
-    intersectionId,
-    "residentDetails",
-    user.uid
-  );
-
-  await setDoc(residencyRef, {
-    userId: user.uid,
-    homeAddress: details.homeAddress,
-    livesNearby: details.livesNearby,
-    addressConsent: details.addressConsent,
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
   });
 
-  return true;
+  // Keep address and proximity information out of the public suggestion.
+  // Both documents are committed atomically in the same batch.
+  if (residencyDetails) {
+    const residencyRef = doc(
+      db,
+      INTERSECTIONS_COLLECTION,
+      suggestionRef.id,
+      "residentDetails",
+      user.uid
+    );
+
+    batch.set(residencyRef, {
+      userId: user.uid,
+      homeAddress: residencyDetails.homeAddress,
+      livesNearby: residencyDetails.livesNearby,
+      addressConsent: residencyDetails.addressConsent,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  }
+
+  await batch.commit();
+  return suggestionRef.id;
 }
 
 // A user may vote once per idea. The vote document and increment are committed
