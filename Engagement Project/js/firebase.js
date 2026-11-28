@@ -18,17 +18,18 @@ import {
   doc,
   writeBatch,
   increment,
+  setDoc,
 } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyB7WNu_GcGBYCHyU5lUux2Tv0xchGHTv98",
-    authDomain: "tactical-urbanism-philadelphia.firebaseapp.com",
-    projectId: "tactical-urbanism-philadelphia",
-    storageBucket: "tactical-urbanism-philadelphia.firebasestorage.app",
-    messagingSenderId: "435913082058",
-    appId: "1:435913082058:web:f180572ef0148bd09ae033",
-    measurementId: "G-2JG8PWT7Q6"
-  };
+  apiKey: "AIzaSyB7WNu_GcGBYCHyU5lUux2Tv0xchGHTv98",
+  authDomain: "tactical-urbanism-philadelphia.firebaseapp.com",
+  projectId: "tactical-urbanism-philadelphia",
+  storageBucket: "tactical-urbanism-philadelphia.firebasestorage.app",
+  messagingSenderId: "435913082058",
+  appId: "1:435913082058:web:f180572ef0148bd09ae033",
+  measurementId: "G-2JG8PWT7Q6",
+};
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -82,6 +83,34 @@ export async function createIntersectionIdea(idea) {
   );
 
   return docRef.id;
+}
+
+// Address and proximity information is stored in a private subcollection,
+// never in the public intersection document.
+export async function savePrivateResidencyDetails(intersectionId, details) {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error("The anonymous session is not ready. Please try again.");
+  }
+
+  const residencyRef = doc(
+    db,
+    INTERSECTIONS_COLLECTION,
+    intersectionId,
+    "residentDetails",
+    user.uid
+  );
+
+  await setDoc(residencyRef, {
+    userId: user.uid,
+    homeAddress: details.homeAddress,
+    livesNearby: details.livesNearby,
+    addressConsent: details.addressConsent,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+
+  return true;
 }
 
 // A user may vote once per idea. The vote document and increment are committed
