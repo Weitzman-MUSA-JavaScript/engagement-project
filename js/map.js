@@ -7,28 +7,28 @@ const MEASURES = {
     title: 'Median household income',
     property: 'median_household_income',
     breaks: [
-      { max: 40000, color: '#F2E6D5', label: 'Under $40,000' },
-      { max: 55000, color: '#DFC0A6', label: '$40,000 to $54,999' },
-      { max: 70000, color: '#CD9786', label: '$55,000 to $69,999' },
-      { max: 90000, color: '#BF6E79', label: '$70,000 to $89,999' },
-      { max: Infinity, color: '#AD4565', label: '$90,000 or more' },
+      { max: 40000, color: '#d2f2d4', label: 'Under $40,000' },
+      { max: 55000, color: '#7be382', label: '$40,000 to $54,999' },
+      { max: 70000, color: '#26cc00', label: '$55,000 to $69,999' },
+      { max: 90000, color: '#22b600', label: '$70,000 to $89,999' },
+      { max: Infinity, color: '#009c1a', label: '$90,000 or more' },
     ],
   },
   crime: {
     title: 'Crimes per sq km (2026)',
     property: 'crimes_per_km2',
     breaks: [
-      { max: 200, color: '#F2E6D5', label: 'Under 200' },
-      { max: 450, color: '#DFC0A6', label: '200 to under 450' },
-      { max: 650, color: '#CD9786', label: '450 to under 650' },
-      { max: 950, color: '#BF6E79', label: '650 to under 950' },
-      { max: Infinity, color: '#AD4565', label: '950 or more' },
+      { max: 200, color: '#d2f2d4', label: 'Under 200' },
+      { max: 450, color: '#7be382', label: '200 to under 450' },
+      { max: 650, color: '#26cc00', label: '450 to under 650' },
+      { max: 950, color: '#22b600', label: '650 to under 950' },
+      { max: Infinity, color: '#009c1a', label: '950 or more' },
     ],
   },
 };
 
 // Color of the affordable housing dots
-const HOUSING_COLOR = '#55C6A9';
+const HOUSING_COLOR = '#a90505';
 
 let tractMeasure = 'income';
 
@@ -133,7 +133,7 @@ function initMap(el, data) {
     evt.layer.setStyle({
       stroke: true,
       weight: 7,
-      color: '#f7f746',
+      color: '#64e0f6',
       opacity: 1,
     });
   });
@@ -149,19 +149,19 @@ function initMap(el, data) {
     interactive: false,
     style: {
       fill: false,
-      color: '#f4fafb',
+      color: '#d7f5d4',
       weight: 1.5,
-      opacity: 0.5,
+      opacity: 5,
     },
   });
 
   // Show affordable housing as green dots
   const housingLayer = L.geoJSON(data.housing, {
     pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
-      radius: 6,
+      radius: 4,
       fillColor: HOUSING_COLOR,
       color: 'white',
-      weight: 2,
+      weight: 0.35,
       opacity: 1,
       fillOpacity: 1,
     }),
@@ -180,12 +180,67 @@ function initMap(el, data) {
     `;
   });
 
+// Add the map legend using the Week 2 example
+function legendHTML() {
+  // Get the measure the map is showing
+  const measure = MEASURES[tractMeasure];
+
+  return `
+    <h2 id= "legend-title">${measure.title}</h2>
+    <ul class = "legend-entries">
+      ${measure.breaks.map((group) => `
+        <li class="legend-entry">
+          <span class="legend-icon" style="background-color :${group.color};"></span>
+          <span class="legend-label">${group.label.replace(/ /g,'&nbsp;')}</span>
+        </li>
+      `).join('')}
+    </ul>
+
+    <p class="legend-description"><em>
+    Tracts with no data are left blank.
+    </em></p>
+
+    <h2>Other layers</h2>
+    <ul class="legend-entries">
+        <li class="legend-entry">
+        <span class="legend-icon point" style="background-color: ${HOUSING_COLOR};"></span>
+        <span class="legend-label">Affordable&nbsp;housing&nbsp;project</span>
+        </li>
+    </ul>
+    `;
+      }
+
   tractsLayer.addTo(map);
   hoodsLayer.addTo(map);
   housingLayer.addTo(map);
 
   // Zoom so all the neighborhoods fit on the map
   map.fitBounds(hoodsLayer.getBounds(), { padding: [20, 20] });
+
+  function initLegend() {
+    const legend = L.control({ position:
+        'bottomright'});
+        legend.onAdd = (map) => {
+            const div = L.DomUtil.create('div','info legend');
+            div.id = 'map-legend';
+            div.setAttribute('aria-labelledby', 'legend-title');
+            div.setAttribute ('role', 'region');
+            div.setAttribute('aria-roledescription','Legend');
+            div.setAttribute ('tabindex', 0);
+
+            div.innerHTML = legendHTML();
+
+            return div;
+
+        };
+
+        
+
+        return legend;
+  }
+
+    const legend = initLegend();
+    legend.addTo(map);
 
   // Give the map back to main.js
   return map;

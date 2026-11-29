@@ -124,7 +124,7 @@ main {
 /*putting the color square next to its label with a little space between them*/
 .legend-entry {
     display: flex;
-    gap: 0.25rem;
+    gap: 1rem;
 }
 
 /*making a small square for the legend color with a thin white outline*/
@@ -140,6 +140,9 @@ main {
     border-radius: 50%;
 }
 
+.legend {
+  color: white;
+}
 /*putting the sidebar above the map and making the title and legend text smaller on narrow screens*/
 @media (width <= 768px) {
     .sidebar-layout {
