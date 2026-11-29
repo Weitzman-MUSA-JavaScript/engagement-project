@@ -75,7 +75,7 @@ function calcTractStyle(feature) {
  * @param {{hoods: object, tracts: object, housing: object}} data The map data
  * @returns {L.Map} The map
  */
-function initMap(el, data) {
+function initMap(el, data, events) {
   // Start the map over Philly
   const map = L.map(el, { maxZoom: 18, zoomSnap: 0 })
     .setView([39.95, -75.16], 12);
@@ -126,7 +126,7 @@ function initMap(el, data) {
         <dd>${crimes}</dd>
       </dl>
     `;
-  });
+  }, { offset: [45,0]});
 
   // Give the tract a border when the tooltip opens
   tractsLayer.on('tooltipopen', (evt) => {
@@ -149,9 +149,9 @@ function initMap(el, data) {
     interactive: false,
     style: {
       fill: false,
-      color: '#d7f5d4',
-      weight: 1.5,
-      opacity: 5,
+      color: '#f9fcfd',
+      weight: 0.71,
+      opacity: 1,
     },
   });
 
@@ -241,6 +241,30 @@ function legendHTML() {
 
     const legend = initLegend();
     legend.addTo(map);
+
+    //adapted from week 6 dom_manipulation and week 2 accessibility
+    //now giving each layer a name to match the value in the checkboxes on panel
+    const layers = { tracts: tractsLayer, hoods: hoodsLayer, housing: housingLayer };
+
+    //connecting whether something is checked with the box checked
+    events.addEventListener('layer-visibility', (evt) => {
+        const { name, visible } = evt.detail;
+        if (visible) {
+            layers[name].addTo(map);
+            //ENSURING LAYERS STAY IN PLACE and dont move front back etc. this is a claude's original contribution
+            tractsLayer.bringToBack();
+            housingLayer.bringToFront();
+        } else {
+            map.removeLayer(layers[name]);
+        }
+    });
+
+    //change color with change in dropdown
+    events.addEventListener('tract-measure-changed', (evt) => {
+        tractMeasure = evt.detail.measure;
+        tractsLayer.resetStyle();
+        document.querySelector( '#map-legend').innerHTML = legendHTML();
+    });
 
   // Give the map back to main.js
   return map;

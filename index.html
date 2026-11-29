@@ -26,7 +26,46 @@
         <main>
             <!--putting the sidebar and map in one box so they can sit next to each other-->
             <div class="sidebar-layout">
+                <!--using/adapting week 6dom_manipulation and week9 global_vibe_atlas week 11 usgs_earthquakes_vanilla-->
+                <!--adding controls on sidebar-->
                 <aside class="sidebar">
+                    <form id="layer-controls" class="controls">
+                        <h2>Map Layers</h2>
+
+                        <!--adding checkbox for each layer-->
+                        <fieldset>
+                            <legend>Show on map</legend>
+                            <ul class="layer-list">
+                                <li>
+                                    <label>
+                                        <input name="layer" type="checkbox" value="tracts" checked>
+                                        Census tracts
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input name="layer" type="checkbox" value="hoods" checked>
+                                        Neighborhood boundaries
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input name="layer" type="checkbox" value="housing" checked>
+                                        Affordable housing projects
+                                    </label>
+                                </li>
+                            </ul>
+                        </fieldset>
+
+                        <!--dropdown menu and color by selection-->
+                        <div class="form-group">
+                            <label for="tract-measure-select">Color tracts by:</label>
+                            <select id="tract-measure-select">
+                                <option value="income">Median household income</option>
+                                <option value="crime">Crimes per sq km (2026)</option>
+                            </select>
+                        </div>
+                    </form>
                 </aside>
 
                 <!--making a spot for the map and telling screen readers what it shows week 2 accessibility-->
@@ -40,6 +79,18 @@
         </main>
 
         <footer>
+            <!-- this will be the footer for data citation-->
+             <p>
+                Data Source: 
+                Neighborhood boundaries: OpenDataPhilly;
+                2010 census tracts, OpenDataPhilly;
+                Media Household Income (B19013) and poverty (S1701), US Census Bureau ACS 2020-2024 5 year estimates;
+                Crime Incidents (2026), OpenDataPhilly;
+                AffordableHousingProduction, OpenDataPhilly;
+             </p>
+             <p>
+                Data Analysis: Python by Shubhanga Satyal
+             </p>
         </footer>
 
         <!--loading Leaflet from the week 6 dom_manipulation example so my code can use L-->
