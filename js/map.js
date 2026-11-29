@@ -1,4 +1,6 @@
 // Set up how the map colors income and crime
+//written and adapted code on my own using lecture examples and internet resources
+// Claude and chat have helped decipher understand and correct the codes as appropriate and in an iterative way
 // Adapted from the Week 2, 3, and 11 examples
 const MEASURES = {
   income: {
@@ -44,7 +46,7 @@ function calcTractStyle(feature) {
   const measure = MEASURES[tractMeasure];
   const value = feature.properties[measure.property];
 
-  // Hide the tract if it doesn't have a usable number
+  // Hide the tract if its number is missing
   if (value === null || value === undefined) {
     return {
       fill: false,
@@ -88,7 +90,58 @@ function initMap(el, data) {
   ).addTo(map);
 
   // Draw the census tracts using the current measure
-  L.geoJSON(data.tracts, { style: calcTractStyle }).addTo(map);
+  const tractsLayer = L.geoJSON(data.tracts, {
+    style: calcTractStyle,
+  }).addTo(map);
+
+  // Show tract info when hovering
+  // Adapted from the Week 2 and Week 4 examples
+  tractsLayer.bindTooltip((layer) => {
+    const p = layer.feature.properties;
+
+    // Format the numbers or show a message if they're missing
+    const income = p.median_household_income === null || p.median_household_income === undefined
+      ? 'No Estimate'
+      : `$${p.median_household_income.toLocaleString()}`;
+
+    const poverty = p.poverty_rate === null || p.poverty_rate === undefined
+      ? 'No Estimate'
+      : `${p.poverty_rate.toFixed(1)}%`;
+
+    const missingCrimeCount = p.crime_count === null || p.crime_count === undefined;
+    const missingCrimeRate = p.crimes_per_km2 === null || p.crimes_per_km2 === undefined;
+    const crimes = missingCrimeCount || missingCrimeRate
+      ? 'No data'
+      : `${p.crime_count.toLocaleString()} (${p.crimes_per_km2.toFixed(1)} per sq km)`;
+
+    return `
+      <dl>
+        <dt>Tract:</dt>
+        <dd>${p.NAMELSAD10}</dd>
+        <dt>Median household income:</dt>
+        <dd>${income}</dd>
+        <dt>Poverty Rate:</dt>
+        <dd>${poverty}</dd>
+        <dt>Crimes in 2026:</dt>
+        <dd>${crimes}</dd>
+      </dl>
+    `;
+  });
+
+  // Give the tract a border when the tooltip opens
+  tractsLayer.on('tooltipopen', (evt) => {
+    evt.layer.setStyle({
+      stroke: true,
+      weight: 2,
+      color: '#3b9499',
+      opacity: 1,
+    });
+  });
+
+  // Put the tracts back to normal when the tooltip closes
+  tractsLayer.on('tooltipclose', () => {
+    tractsLayer.resetStyle();
+  });
 
   // Draw the neighborhood borders and let clicks go through
   // Adapted from Week 6 dom_manipulation
@@ -99,13 +152,7 @@ function initMap(el, data) {
       color: '#fff',
       weight: 1,
     },
-  })
-
-  const tractsLayer = L.geoJSON(data.tracts, {
-    style: calcTractStyle,
-  });
-
-   hoodsLayer.addTo(map);
+  }).addTo(map);
 
   // Zoom so all the neighborhoods fit on the map
   map.fitBounds(hoodsLayer.getBounds(), { padding: [20, 20] });

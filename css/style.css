@@ -161,3 +161,11 @@ main {
         font-size: 1.2rem;
     }
 }
+
+.leaflet-tooltip {
+  text-align: left;
+}
+
+.leaflet-tooltip dd {
+  margin-inline-start: 0;
+}
