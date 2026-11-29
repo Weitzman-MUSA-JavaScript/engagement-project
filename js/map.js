@@ -180,6 +180,14 @@ function initMap(el, data, events) {
     `;
   });
 
+  //projectselected notification
+  //adapted from week 9 global_vibe_atlas
+  housingLayer.on('click', (evt) => {
+    events.dispatchEvent(new CustomEvent('project-selected', {
+        detail: { project: evt.layer.feature },
+    }));
+  });
+
 // Add the map legend using the Week 2 example
 function legendHTML() {
   // Get the measure the map is showing
@@ -265,6 +273,8 @@ function legendHTML() {
         tractsLayer.resetStyle();
         document.querySelector( '#map-legend').innerHTML = legendHTML();
     });
+
+
 
   // Give the map back to main.js
   return map;

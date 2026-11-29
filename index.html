@@ -2,18 +2,29 @@
 <!--code derived from lecture examples for week 11-->
 <html lang="en">
     <head>
-        <!--setting up special characters, mobile viewing, and the browser tab title-->
+        <!-- Set up characters, mobile viewing, and the tab title -->
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Philadelphia Affordable Housing Rent Map</title>
 
-        <!--href loads Leaflet's styles, integrity checks the file, and crossorigin lets the browser check it across sites-->
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        <!-- Load Leaflet's styles and check the file -->
+        <link rel="stylesheet"
+              href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
               integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
               crossorigin="">
 
-        <!--linking my own stylesheet-->
+        <!-- Link my own stylesheet -->
         <link rel="stylesheet" href="css/style.css">
+
+        <!-- Tell the browser where to get Turf (from the Week 11 earthquake example) -->
+        <script type="importmap">
+            {
+                "imports": {
+                    "d3": "https://cdn.jsdelivr.net/npm/d3@7/+esm",
+                    "@turf/turf": "https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/+esm"
+                }
+            }
+        </script>
     </head>
 
     <body>
@@ -66,6 +77,12 @@
                             </select>
                         </div>
                     </form>
+                    <!--adding rent box-->
+                    <!-- used week 11 usgs_earthquakes_vanilla and week 9 global_vibe_atlas examples; using rent-form.js to fill the empty box -->
+                     <section id="rent panel" class="controls" aria-labelledby="rent-panel-title">
+                        <h2 id="rent-panel-title">Add Rent Record</h2>
+                        <div id="rent-panel-body" aria-live="polite"></div>
+                     </section>
                 </aside>
 
                 <!--making a spot for the map and telling screen readers what it shows week 2 accessibility-->
@@ -102,4 +119,6 @@
         <script type="module" src="js/main.js"></script>
 
     </body>
+
+    
 </html>
