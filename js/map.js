@@ -1,6 +1,6 @@
 // Set up how the map colors income and crime
-//written and adapted code on my own using lecture examples and internet resources
-// Claude and chat have helped decipher understand and correct the codes as appropriate and in an iterative way
+// Written and adapted on my own using lecture examples and internet resources
+// Claude and ChatGPT helped explain and correct the code as I worked through it
 // Adapted from the Week 2, 3, and 11 examples
 const MEASURES = {
   income: {
@@ -54,13 +54,13 @@ function calcTractStyle(feature) {
     };
   }
 
+  // Use the same solid color for the tract and its outline
   const color = getColor(value, measure.breaks);
-  const opacity = 0.8;
   return {
     fillColor: color,
-    fillOpacity: opacity,
+    fillOpacity: 1,
     stroke: true,
-    opacity: opacity / 2,
+    opacity: 1,
     color: color,
     weight: 1,
   };
@@ -72,7 +72,7 @@ function calcTractStyle(feature) {
  * Create the map.
  *
  * @param {HTMLElement} el The map box
- * @param {{hoods: object, tracts: object}} data The neighborhood and tract data
+ * @param {{hoods: object, tracts: object, housing: object}} data The map data
  * @returns {L.Map} The map
  */
 function initMap(el, data) {
@@ -92,7 +92,7 @@ function initMap(el, data) {
   // Draw the census tracts using the current measure
   const tractsLayer = L.geoJSON(data.tracts, {
     style: calcTractStyle,
-  }).addTo(map);
+  });
 
   // Show tract info when hovering
   // Adapted from the Week 2 and Week 4 examples
@@ -132,8 +132,8 @@ function initMap(el, data) {
   tractsLayer.on('tooltipopen', (evt) => {
     evt.layer.setStyle({
       stroke: true,
-      weight: 2,
-      color: '#3b9499',
+      weight: 7,
+      color: '#f7f746',
       opacity: 1,
     });
   });
@@ -149,10 +149,40 @@ function initMap(el, data) {
     interactive: false,
     style: {
       fill: false,
-      color: '#fff',
-      weight: 1,
+      color: '#f4fafb',
+      weight: 1.5,
+      opacity: 0.5,
     },
-  }).addTo(map);
+  });
+
+  // Show affordable housing as green dots
+  const housingLayer = L.geoJSON(data.housing, {
+    pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
+      radius: 6,
+      fillColor: HOUSING_COLOR,
+      color: 'white',
+      weight: 2,
+      opacity: 1,
+      fillOpacity: 1,
+    }),
+  });
+
+  // From the Week 11 USGS earthquake example
+  housingLayer.bindPopup((layer) => {
+    const p = layer.feature.properties;
+
+    return `
+      <strong>${p.project_name || 'Unnamed'}</strong><br>
+      ${p.address || 'Not Listed'}<br>
+      Developer: ${p.developer_name || 'Not Listed'}<br>
+      Type: ${p.project_type || 'Not Listed'}<br>
+      Status: ${p.status || 'Not Listed'}
+    `;
+  });
+
+  tractsLayer.addTo(map);
+  hoodsLayer.addTo(map);
+  housingLayer.addTo(map);
 
   // Zoom so all the neighborhoods fit on the map
   map.fitBounds(hoodsLayer.getBounds(), { padding: [20, 20] });

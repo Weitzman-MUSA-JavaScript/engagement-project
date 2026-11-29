@@ -17,6 +17,10 @@ async function loadReferenceData() {
   const crimeResponse = await fetch('data/crime_counts_by_tract.json');
   const crimeByGeoid = await crimeResponse.json();
 
+  //loading affordable housing points
+  const housingResponse = await fetch('data/Affordable_Housing.json');
+  const housing = await housingResponse.json();
+
   // Use the tract ID to match each tract with its numbers
   // Add numbers to each tract's properties like in the Week 6 and Week 4 examples
   for (const tract of tracts.features) {
@@ -24,8 +28,8 @@ async function loadReferenceData() {
     Object.assign(tract.properties, acsByGeoid[geoid], crimeByGeoid[geoid]);
   }
 
-  // Give back the neighborhoods and the updated tracts
-  return { hoods, tracts };
+  // Give back the neighborhoods and the updated tracts and housing points
+  return { hoods, tracts, housing };
 }
 
 // Let main.js use this function
