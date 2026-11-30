@@ -55,36 +55,3 @@ Each observation is planned to contain:
 | Comments | Optional context, such as a lack of shade or wind between buildings. |
 
 Participants can report thermal feeling, wind, or both. An exact time fills in the month and period automatically. Morning starts at 5 a.m., midday at 11 a.m., afternoon at 2 p.m., and night at 6 p.m. Firestore assigns a separate timestamp when a submission is saved. Shared records include the selected coordinates and optional public comments.
-
-## Technical Details
-
-Vue manages the form and filters, Leaflet renders the map, and Vite runs and builds the web app. With Firebase configured, the app listens to the 250 newest records in Firestore and signs users in anonymously when they submit an observation.
-
-### Run locally
-
-Use Node.js 24 and run these commands from the project directory:
-
-```sh
-npm ci
-npm run dev
-```
-
-Open the Local URL printed by Vite. To try the same interface with observations saved only in your own browser, run `npm run dev -- --mode demo`. Without Firebase configuration, the app also opens in local demo mode.
-
-### Connect Firestore
-
-1. Copy `.env.example` to `.env.local` and fill in the Firebase Web app configuration. Restart Vite after you edit this file.
-2. Enable Anonymous sign-in and create the default Firestore database in the same Firebase project.
-3. In Firebase Console, open **Firestore → Rules**, paste the contents of [`firestore.rules`](firestore.rules), and publish them. The rules allow public reads of observations and validated anonymous submissions. To check sharing, submit a clearly labeled test observation and open the site in another browser session. Test observations can be removed from the Firebase Console.
-
-If you published the original rules, publish the updated rules to accept the month and time-of-day fields. Existing observations with only an exact timestamp are still readable.
-
-### Build and check
-
-Run `npm run build`, `npm run js-lint`, and `npm run css-lint`. Vite builds the site into `dist/`.
-
-### Deploy on GitHub Pages
-
-1. In the GitHub repository, open **Settings → Pages** and select **GitHub Actions** as the publishing source. Enable workflows from the **Actions** tab if they are disabled on your fork.
-2. Under **Settings → Secrets and variables → Actions → Variables**, add the four `VITE_FIREBASE_*` names from [`.env.example`](.env.example) as repository variables. Use their values from your local `.env.local`.
-3. Push the project to `main`. The **Deploy static content to Pages** workflow builds the app and publishes `dist/`. The deployment URL appears under **Settings → Pages** when the workflow succeeds.
