@@ -17,9 +17,10 @@ service cloud.firestore {
         && (data.observedAt == '' || validExactTime(data.observedAt, months[data.observedMonth - 1], hours[data.observedPeriod]));
     }
 
-    function validObservation(data) {
+    function validObservation(data, extraFields) {
       let fields = ['lat', 'lng', 'temperature', 'wind', 'observedAt', 'travelMode', 'comment', 'createdAt'];
-      return data.keys().hasAll(fields) && data.keys().hasOnly(fields.concat(['observedMonth', 'observedPeriod']))
+      let allowed = fields.concat(extraFields);
+      return data.keys().hasAll(fields) && data.keys().hasOnly(allowed.concat(['observedMonth', 'observedPeriod']))
         && data.lat is number && data.lat >= 39.84 && data.lat <= 40.16
         && data.lng is number && data.lng >= -75.29 && data.lng <= -74.93
         && data.temperature in ['', 'hot', 'comfortable', 'cold']
@@ -27,16 +28,45 @@ service cloud.firestore {
         && (data.temperature != '' || data.wind != '')
         && data.observedAt is string
         && (validReportedTime(data)
-          || (data.keys().hasOnly(fields) && validExactTime(data.observedAt, '(0[1-9]|1[0-2])', '([01][0-9]|2[0-3])')))
+          || (data.keys().hasOnly(allowed) && validExactTime(data.observedAt, '(0[1-9]|1[0-2])', '([01][0-9]|2[0-3])')))
         && data.travelMode in ['walking', 'biking', 'waiting', 'other']
-        && data.comment is string && data.comment.size() <= 500
-        && data.createdAt == request.time;
+        && data.comment is string && data.comment.size() <= 500;
+    }
+
+    function observationPath(id) {
+      return /databases/$(database)/documents/observations/$(id);
+    }
+
+    function ownerPath(id) {
+      return /databases/$(database)/documents/observationOwners/$(id);
+    }
+
+    function ownsObservation(id) {
+      return request.auth != null && get(ownerPath(id)).data.uid == request.auth.uid;
     }
 
     match /observations/{observationId} {
       allow get: if true;
       allow list: if request.query.limit <= 250;
-      allow create: if request.auth != null && validObservation(request.resource.data);
+      allow create: if request.auth != null
+        && validObservation(request.resource.data, [])
+        && request.resource.data.createdAt == request.time;
+      allow update: if ownsObservation(observationId)
+        && validObservation(request.resource.data, ['updatedAt'])
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if ownsObservation(observationId) && !existsAfter(ownerPath(observationId));
+    }
+
+    match /observationOwners/{observationId} {
+      allow get, list: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && !exists(observationPath(observationId))
+        && existsAfter(observationPath(observationId));
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid
+        && !existsAfter(observationPath(observationId));
     }
   }
 }

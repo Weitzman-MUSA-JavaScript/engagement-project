@@ -218,6 +218,7 @@ textarea { resize: vertical; }
 }
 
 .text-button:hover { text-decoration: underline; }
+.text-button:disabled { opacity: 0.6; }
 
 .map-frame {
   position: relative;
@@ -576,6 +577,23 @@ textarea { resize: vertical; }
 }
 
 .record-detail .street-view { margin-top: 0.65rem; }
+
+.record-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  margin-top: 0.55rem;
+}
+
+.record-actions p {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+}
+
+.delete-button { color: var(--red-dark); }
+
+.record-feedback { margin: 0.75rem 1.2rem 0; }
 
 .site-footer {
   padding-block: 1.1rem 1.6rem;

@@ -5,22 +5,25 @@ import { coarseObservationTime, COMMENT_LIMIT, DAY_PERIODS, MONTHS, philadelphia
 
 const props = defineProps({
   position: { type: Object, default: null },
+  observation: { type: Object, default: null },
   busy: { type: Boolean, default: false },
-  submissionVersion: { type: Number, required: true },
 });
-const emit = defineEmits(['submit', 'clear-position']);
+const emit = defineEmits(['submit', 'clear-position', 'cancel']);
 const error = ref('');
-const initialFields = () => ({ temperature: '', wind: '', observedMonth: null, observedPeriod: '', observedAt: '', travelMode: '', comment: '' });
-const fields = reactive(initialFields());
+const initialTime = coarseObservationTime(props.observation?.observedAt);
+const fields = reactive({
+  temperature: props.observation?.temperature ?? '',
+  wind: props.observation?.wind ?? '',
+  observedMonth: props.observation?.observedMonth ?? initialTime?.observedMonth ?? null,
+  observedPeriod: props.observation?.observedPeriod ?? initialTime?.observedPeriod ?? '',
+  observedAt: props.observation?.observedAt ?? '',
+  travelMode: props.observation?.travelMode ?? '',
+  comment: props.observation?.comment ?? '',
+});
 
 watch(() => fields.observedAt, (value) => {
   const coarseTime = coarseObservationTime(value);
   if (coarseTime) Object.assign(fields, coarseTime);
-});
-
-watch(() => props.submissionVersion, () => {
-  Object.assign(fields, initialFields());
-  error.value = '';
 });
 
 function submit() {
@@ -103,7 +106,7 @@ function submit() {
             </button>
           </div>
         </fieldset>
-        <details class="exact-time">
+        <details class="exact-time" :open="Boolean(observation?.observedAt)">
           <summary>Add exact date and time <span class="optional">Optional</span></summary>
           <label for="observed-at">Exact date and time <span class="optional">Philadelphia time</span></label>
           <input id="observed-at" v-model="fields.observedAt" type="datetime-local">
@@ -120,7 +123,8 @@ function submit() {
       <textarea id="comment" v-model="fields.comment" :maxlength="COMMENT_LIMIT" rows="2" placeholder="e.g. No shade near the bus stop"></textarea>
       <p v-if="error" class="feedback feedback-error" role="alert">{{ error }}</p>
       <p class="privacy-note">Your observation, location, and comments will be displayed on the map. Please leave out personal details.</p>
-      <button type="submit" class="primary-button">{{ busy ? 'Saving…' : 'Submit observation' }}</button>
+      <button type="submit" class="primary-button">{{ busy ? 'Saving…' : observation ? 'Save changes' : 'Submit observation' }}</button>
+      <button v-if="observation" type="button" class="text-button" @click="emit('cancel')">Cancel editing</button>
     </fieldset>
   </form>
 </template>
