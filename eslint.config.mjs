@@ -1,9 +1,12 @@
 import js from '@eslint/js';
 import globals from 'globals';
 import stylistic from '@stylistic/eslint-plugin';
+import vue from 'eslint-plugin-vue';
 import { defineConfig } from 'eslint/config';
 
 export default defineConfig([
+  { ignores: ['dist/**'] },
+  ...vue.configs['flat/essential'],
   stylistic.configs.customize({
     indent: 2,
     quotes: 'single',
@@ -11,7 +14,7 @@ export default defineConfig([
     jsx: false,
   }),
   {
-    files: ['**/*.{js,mjs,cjs}'],
+    files: ['**/*.{js,mjs,cjs,vue}'],
     plugins: { js, '@stylistic': stylistic },
     extends: ['js/recommended'],
     ignores: ['examples/**/*.js', 'dist/**'],

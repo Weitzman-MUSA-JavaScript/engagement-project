@@ -1,37 +1,57 @@
-# Project Name
+# Philadelphia Microclimate Experience Map
 
-A brief title and one-line description of your project.
+A participatory map for sharing how heat, cold, and wind feel in different places around Philadelphia.
 
 ## Project Proposal
 
-Complete the following guiding statements to define the purpose and audience for your participation tool:
-
 1. **The specific participants/community I want to engage are...**
-   <!-- Describe the specific participants or community members you want to invite to participate. Be more specific than "the general public". -->
+
+   People who walk, bike, or wait for public transportation in Philadelphia and experience outdoor conditions as part of their daily outdoor trips. 
 
 2. **The contributions/input I am inviting them to make are...**
-   <!-- Describe what data, annotations, suggestions, or reports participants will contribute. -->
+
+   Participants can select a location on a map and share how warm or cold and/or how windy it felt (categories like warm, cold, hot, etc.), when they experienced it (time, month, season ), how they were traveling (walk, bike, stand), and any optional addtional comments about the place.
 
 3. **The participants will benefit from contributing their input by...**
-   <!-- Explain how the participants themselves benefit from taking part. -->
+
+   Sharing local experiences and seeing observations from other people. These observations can help participants become aware of places where people have experienced heat, cold, or wind during particular times and seasons. Also, these perception data can be used to validate the micro-climate model's result like UTCI map.
 
 4. **The users that will use the collected data are...**
-   <!-- Identify who will use the resulting data (these could be the same as the contributors, or a different group such as planners, organizers, or dispatchers). -->
+
+   Philadelphia walkers, cyclists, and transit riders exploring others' experiences, as well as community organizations or planners interested in understanding where people report uncomfortable outdoor conditions. Also for micro-climate researchers to validate their models.
 
 5. **The collected data will benefit those users by...**
-   <!-- (Optional, if the users of the data are different from the participants contributing the input) Explain how the data will help those users make decisions or take action. -->
+
+   Providing place-based observations that can help people explore patterns and identify locations for further investigation. Help researcher to improve their models.
 
 ## Overview
 
-<!-- Provide a high-level overview of the application, how it works, and how users interact with the map and interface. -->
+The proposed application will display participant observations on a map centered on Philadelphia. A participant can choose a location, fill in an observation form, and submit a report. After submission, the application will confirm the result and make saved observations available for others to explore. Selecting an observation will show its details, including when it was experienced.
+
+Participants can click the map or use its center to choose a location, submit an observation, view details, and filter observations by thermal feeling and wind. The map supports scroll zoom and a choice of street or satellite imagery. A dashed line shows Philadelphia's city limits. The study area is a bounding box around Philadelphia. The recent observations list provides a way to browse records without clicking markers.
 
 ## Data & Citations
 
-<!-- List all data sources used by your application and include citations. -->
+### Reference data
 
-* **Reference Data:** <!-- Describe any reference layers (e.g. basemaps, boundaries, transit lines) and cite their sources. -->
-* **Participant Contributed Data:** <!-- Describe the schema/structure of the data that participants generate or contribute. -->
+- **Street basemap** uses [OpenStreetMap](https://www.openstreetmap.org/copyright).
+- **Satellite basemap** uses [Sentinel-2 cloudless 2016](https://cloudless.eox.at/) by [EOX IT Services GmbH](https://eox.at/), containing modified Copernicus Sentinel data from 2016 and 2017, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Imagery is displayed at its native detail through zoom 14 and enlarged at closer zooms.
+- **Philadelphia city limits** come from the project-provided `philly_boundary.shp` in [`data/source/`](data/source/). The web map displays a [GeoJSON conversion](src/data/philly-boundary.geojson) reprojected from NAD83 Pennsylvania South State Plane to WGS 84.
 
-## Technical Details
+Observation points are reports contributed by participants. They represent personal experiences at a given time and place. Comparing them with a model such as UTCI would require matching conditions and times and accounting for how the reports were collected.
 
-<!-- Document key technical choices (e.g. Vanilla JS or Vue + Vite, Firebase/Firestore configuration, mapping libraries, external APIs, and instructions for running or deploying the project). -->
+### Participant-contributed data
+
+Each observation is planned to contain:
+
+| Field | Description |
+| --- | --- |
+| Location | Map-selected coordinates in the Philadelphia area. |
+| Thermal feeling | Hot, comfortable, or cold, if reported. |
+| Wind feeling | Low, moderate, or strong, if reported. |
+| Observation month and time of day | Pick a month and Morning, Midday, Afternoon, or Night. |
+| Exact observation date and time | Optional, in Philadelphia local time. |
+| Travel mode | For example, walking, biking, waiting for transit, or other. |
+| Comments | Optional context, such as a lack of shade or wind between buildings. |
+
+Participants can report thermal feeling, wind, or both. An exact time fills in the month and period automatically. Morning starts at 5 a.m., midday at 11 a.m., afternoon at 2 p.m., and night at 6 p.m. Firestore assigns a separate timestamp when a submission is saved. Shared records include the selected coordinates and optional public comments.
