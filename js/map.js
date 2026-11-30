@@ -191,6 +191,33 @@ function initMap(el, data, events) {
     }));
   });
 
+  // week 11 bikeshare_station_suggestions
+  // Listen for a project picked from the search
+  events.addEventListener('project-selected', (e) => {
+    if (e.detail.source === 'search') {
+      setSelectedProject(e.detail.project);
+    }
+  });
+
+  function setSelectedProject(project) {
+    const latlng = [
+      project.geometry.coordinates[1], // lat
+      project.geometry.coordinates[0], // lng
+    ];
+
+    // From Week 4 scrollytelly slidedeck.js
+    // Show the project's name on its dot
+    housingLayer.eachLayer((l) => {
+      if (l.feature === project) {
+        l.bindTooltip(l.feature.properties.project_name, { permanent: true });
+        l.openTooltip();
+      }
+    });
+
+    // Center the map on the location
+    map.setView(latlng, Math.max(map.getZoom(), 16));
+  }
+
   // Add the map legend using the Week 2 example
   function legendHTML() {
   // Get the measure the map is showing
@@ -249,6 +276,25 @@ function initMap(el, data, events) {
 
   const legend = initLegend();
   legend.addTo(map);
+  // claude and chat helped with thiscode chunk
+  // Add a reset button under the zoom buttons (from Week 2 accessibility).
+  const resetControl = L.control({ position: 'topleft' });
+  resetControl.onAdd = () => {
+    const div = L.DomUtil.create('div', 'reset-control');
+    div.innerHTML = `<button type="button" id="reset-map-btn">Reset map</button>`;
+    return div;
+  };
+  resetControl.addTo(map);
+
+  document.querySelector('#reset-map-btn').addEventListener('click', () => {
+    // Zoom back out to all of Philly (from Week 6 dom_manipulation).
+    map.fitBounds(hoodsLayer.getBounds(), { padding: [20, 20] });
+    // Claude helped clear the search labels and close the popup.
+    housingLayer.eachLayer((l) => {
+      l.unbindTooltip();
+    });
+    map.closePopup();
+  });
 
   // adapted from week 6 dom_manipulation and week 2 accessibility
   // now giving each layer a name to match the value in the checkboxes on panel

@@ -329,7 +329,20 @@ select:focus-visible {
   padding: 0;
 }
 
-/* adding some space above the rent section */
+/* adding some space above the search and rent sections */
+#housing-search,
 #rent-panel {
-    margin-top: 2.5rem;
+    margin-top: 1rem;
+}
+
+#housing-suggestions {
+  list-style: none;
+  padding: 0;
+  border: 1px solid rgb(42, 252, 42);
+}
+
+#housing-suggestions button {
+  border: none;
+  background: none;
+  border-bottom: 1px solid rgb(70, 247, 16);
 }
