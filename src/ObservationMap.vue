@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import L from 'leaflet';
 import boundaryData from './data/philly-boundary.geojson?raw';
-import { observationColor, observationLabel, STUDY_BOUNDS } from './observations.js';
+import { isInStudyArea, observationColor, observationLabel, STUDY_BOUNDS } from './observations.js';
 
 const props = defineProps({
   records: { type: Array, required: true },
@@ -18,19 +18,71 @@ const container = ref(null);
 const basemapControl = ref(null);
 const tileUnavailable = ref(false);
 const basemap = ref('street');
+const locating = ref(false);
+const locationMessage = ref('');
 const tileLayers = {};
 let map;
 let cityBoundary;
 let recordsLayer;
 let positionLayer;
 let resizeObserver;
+let locationRequest = 0;
 const markers = new Map();
 
+function cancelLocationRequest() {
+  locationRequest += 1;
+  locating.value = false;
+  locationMessage.value = '';
+}
+
+function pickLocation(latlng) {
+  cancelLocationRequest();
+  emit('pick', latlng);
+}
+
 function pickCenter() {
-  if (map) emit('pick', map.getCenter());
+  if (map) pickLocation(map.getCenter());
+}
+
+function useCurrentLocation() {
+  if (!map || locating.value) return;
+  if (!navigator.geolocation) {
+    locationMessage.value = 'Device location is unavailable. Pick a spot on the map.';
+    return;
+  }
+
+  const request = ++locationRequest;
+  locating.value = true;
+  locationMessage.value = 'Finding your location…';
+  navigator.geolocation.getCurrentPosition(
+    ({ coords }) => {
+      if (request !== locationRequest) return;
+      locating.value = false;
+      const point = { lat: coords.latitude, lng: coords.longitude };
+      if (!isInStudyArea(point)) {
+        locationMessage.value = 'Your location is outside the Philadelphia study area. Pick a spot on the map.';
+        return;
+      }
+
+      emit('pick', point);
+      map.setView(point, Math.max(map.getZoom(), 16));
+      locationMessage.value = coords.accuracy > 100
+        ? 'Your location is approximate. Select another spot on the map to adjust it.'
+        : 'Current location selected.';
+    },
+    ({ code }) => {
+      if (request !== locationRequest) return;
+      locating.value = false;
+      locationMessage.value = code === 1
+        ? 'Location permission was denied. Pick a spot on the map instead.'
+        : 'Could not find your location. Try again or pick a spot on the map.';
+    },
+    { enableHighAccuracy: true, timeout: 12000 },
+  );
 }
 
 function resetView() {
+  cancelLocationRequest();
   map?.fitBounds(cityBoundary.getBounds(), { padding: [20, 20], maxZoom: 12 });
 }
 
@@ -123,7 +175,7 @@ onMounted(() => {
   }).addTo(map);
   recordsLayer = L.layerGroup().addTo(map);
   positionLayer = L.layerGroup().addTo(map);
-  map.on('click', ({ latlng }) => emit('pick', latlng));
+  map.on('click', ({ latlng }) => pickLocation(latlng));
   map.setMaxBounds(L.latLngBounds(STUDY_BOUNDS).pad(0.45));
   resetView();
   resizeObserver = new ResizeObserver(() => map.invalidateSize({ pan: false }));
@@ -133,21 +185,31 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  locationRequest += 1;
   resizeObserver?.disconnect();
   map?.remove();
 });
 
 watch(() => props.records, renderRecords);
 watch(() => props.selected, highlightSelection);
-watch(() => props.position, renderPosition);
+watch(() => props.position, (position) => {
+  if (!position) cancelLocationRequest();
+  renderPosition();
+});
 </script>
 
 <template>
   <div class="map-frame">
     <div ref="container" class="map" aria-label="Philadelphia observations map"></div>
     <div class="map-actions">
-      <button class="map-button" type="button" @click="pickCenter">Use map center</button>
-      <button class="map-button" type="button" @click="resetView">Reset view</button>
+      <div class="map-action-buttons">
+        <button class="map-button" type="button" :disabled="locating" @click="useCurrentLocation">
+          {{ locating ? 'Locating…' : 'Use current location' }}
+        </button>
+        <button class="map-button" type="button" @click="pickCenter">Use map center</button>
+        <button class="map-button" type="button" @click="resetView">Reset view</button>
+      </div>
+      <p class="map-location-status" role="status">{{ locationMessage }}</p>
     </div>
     <Teleport v-if="basemapControl" :to="basemapControl">
       <div class="basemap-options" role="group" aria-label="Basemap">

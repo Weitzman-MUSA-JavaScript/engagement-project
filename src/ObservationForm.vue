@@ -60,7 +60,7 @@ function submit() {
         <span class="location-symbol" aria-hidden="true"><span class="target-icon"></span></span>
         <div>
           <strong>{{ position ? 'Location selected' : 'Select a location' }}</strong>
-          <p class="location-caption">{{ position ? `${position.lat.toFixed(5)}, ${position.lng.toFixed(5)}` : 'Click the map or use its center.' }}</p>
+          <p class="location-caption">{{ position ? `${position.lat.toFixed(5)}, ${position.lng.toFixed(5)}` : 'Pick a spot on the map or use your current location.' }}</p>
         </div>
         <button v-if="position" type="button" class="text-button" @click="emit('clear-position')">Clear</button>
         <StreetViewLink v-if="position" :lat="position.lat" :lng="position.lng" />

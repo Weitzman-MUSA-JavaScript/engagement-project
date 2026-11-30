@@ -237,11 +237,29 @@ textarea { resize: vertical; }
 .map-actions {
   position: absolute;
   top: 0.75rem;
+  right: 0.75rem;
   left: 0.75rem;
   z-index: 700;
+  pointer-events: none;
+}
+
+.map-action-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
+}
+
+.map-location-status:not(:empty) {
+  width: fit-content;
+  max-width: 22rem;
+  margin-top: 0.35rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.35;
 }
 
 .map-button {
@@ -257,6 +275,9 @@ textarea { resize: vertical; }
 }
 
 .map-button:hover { background: var(--blue-soft); }
+
+.map-actions .map-button { pointer-events: auto; }
+.map-button:disabled { cursor: wait; }
 
 .basemap-options {
   display: grid;
