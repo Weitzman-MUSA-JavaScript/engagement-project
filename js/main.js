@@ -3,6 +3,7 @@ import { loadReferenceData } from './data.js';
 import { initPanel } from './panel.js';
 import { initMap } from './map.js';
 import { initRentForm } from './rent-form.js';
+import { initHousingSearch } from './housing-search.js';
 
 // message shown
 const events = new EventTarget();
@@ -24,3 +25,7 @@ const map = initMap(mapEl, data, events);
 
 // Make these reachable from the browser console, for checking
 Object.assign(window, { map, data, events });
+
+// Set up the housing search 
+const searchEl = document.querySelector('#housing-search');
+initHousingSearch(searchEl, data.housing, events);
