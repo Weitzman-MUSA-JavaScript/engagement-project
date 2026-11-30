@@ -55,22 +55,86 @@
         </section>
     </section>
 
-    <section class="view" id="view-check" aria-labelledby="check-heading" hidden>
+        <section class="view" id="view-check" aria-labelledby="check-heading" hidden>
         <button class="back" type="button" data-view="home">Back</button>
         <h2 class="view-title" id="check-heading" tabindex="-1">Check a store</h2>
-        <p class="note">Select a store on the map to see what neighbors have reported.</p>
+        <p class="note">Select a store on the map (or find it by name) to see what neighbors have reported.</p>
+        <label class="field-label" for="check-store">Find a store</label>
+        <input class="text-input" id="check-store" type="search" list="store-list" placeholder="Store name or address" autocomplete="off">
+        <div class="store-card" id="check-card" aria-live="polite" hidden></div>
     </section>
 
     <section class="view" id="view-shop" aria-labelledby="shop-heading" hidden>
         <button class="back" type="button" data-view="home">Back</button>
         <h2 class="view-title" id="shop-heading" tabindex="-1">Log where you shop</h2>
         <p class="note">Select the store where you shop on the map, and tell us about it.</p>
+        <label class="field-label" for="shop-store">Find a store</label>
+        <input class="text-input" id="shop-store" type="search" list="store-list" placeholder="Store name or address" autocomplete="off">
+
+        <form class="log-form" id="log-form" hidden>
+            <div class="store-pick" id="log-store"></div>
+
+            <fieldset class="field">
+                <legend>Does this store sell fresh fruits or vegetables?</legend>
+                <label class="pick"><input type="radio" name="fresh" value="yes" required>Yes</label>
+                <label class="pick"><input type="radio" name="fresh" value="no">No</label>
+            </fieldset>
+
+            <fieldset class="field">
+                <legend>What else does it sell? <span class="optional">Check any</span></legend>
+                <label class="pick"><input type="checkbox" name="items" value="meat">Fresh meat</label>
+                <label class="pick"><input type="checkbox" name="items" value="milk">Milk</label>
+                <label class="pick"><input type="checkbox" name="items" value="eggs">Eggs</label>
+            </fieldset>
+
+            <fieldset class="field">
+                <legend>Does it take SNAP or WIC? <span class="optional">Check any</span></legend>
+                <label class="pick"><input type="checkbox" name="takes" value="snap">SNAP</label>
+                <label class="pick"><input type="checkbox" name="takes" value="wic">WIC</label>
+            </fieldset>
+
+            <fieldset class="field">
+                <legend>How do you usually get there?</legend>
+                <label class="pick"><input type="radio" name="mode" value="car" required>Drive</label>
+                <label class="pick"><input type="radio" name="mode" value="bus">Bus</label>
+                <label class="pick"><input type="radio" name="mode" value="walk">Walk</label>
+                <label class="pick"><input type="radio" name="mode" value="bike">Bike</label>
+                <label class="pick"><input type="radio" name="mode" value="ride">Ride from someone</label>
+                <label class="pick"><input type="radio" name="mode" value="other">Other</label>
+            </fieldset>
+
+            <fieldset class="field">
+                <legend>How long does it take you to get there?</legend>
+                <label class="pick"><input type="radio" name="time" value="under15" required>Under 15 minutes</label>
+                <label class="pick"><input type="radio" name="time" value="to30">15 to 30 minutes</label>
+                <label class="pick"><input type="radio" name="time" value="to60">30 minutes to an hour</label>
+                <label class="pick"><input type="radio" name="time" value="over60">Over an hour</label>
+            </fieldset>
+
+            <button class="btn primary" type="submit">Submit</button>
+        </form>
+
+        <div class="thanks" id="log-thanks" role="status" hidden>
+            <p id="log-thanks-text"></p>
+            <button class="btn" type="button" id="log-again">Log another store</button>
+        </div>
     </section>
 
     <section class="view" id="view-request" aria-labelledby="request-heading" hidden>
         <button class="back" type="button" data-view="home">Back</button>
         <h2 class="view-title" id="request-heading" tabindex="-1">Request a store</h2>
         <p class="note">Click the map where a new store would help you.</p>
+        <button class="btn" type="button" id="request-center">Use the middle of the map</button>
+
+        <div class="store-card" id="request-card" aria-live="polite" hidden>
+            <p class="card-title" id="request-place"></p>
+            <p class="note" id="request-nearby"></p>
+            <button class="btn primary" type="submit" id="request-submit">Submit a store request here</button>
+        </div>
+
+        <div class="thanks" id="request-thanks" role="status" hidden>
+            <p id="request-thanks-text"></p>
+        </div>
     </section>
 </aside>
 
@@ -78,6 +142,7 @@
         <form class="map-search" id="search" role="search">
             <label class="visually-hidden" for="search-input">Search for a neighborhood</label>
             <input id="search-input" type="search" list="hood-list" placeholder="Search a neighborhood" autocomplete="off">
+            <datalist id="store-list"></datalist>
             <datalist id="hood-list"></datalist>
             <button class="search-go" type="submit">Go</button>
             <p class="search-message" id="search-message" role="status"></p>
