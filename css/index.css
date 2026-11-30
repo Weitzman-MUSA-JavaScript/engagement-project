@@ -959,6 +959,110 @@ label.btn:has(+ input:focus-visible) {
   font-weight: 600;
 }
 
+/* Resident input step */
+.review-count {
+  color: #545e58;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Long lists scroll inside the table instead of pushing the rest of the rail down. */
+.review-wrap {
+  max-height: 22rem;
+  margin-top: 0.75rem;
+  overflow-y: auto;
+  border-top: 1px solid rgb(18 26 22 / 13%);
+}
+
+.review {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.review thead th {
+  position: sticky;
+  top: 0;
+  padding: 0.4rem 0.3rem;
+  background-color: #f8f9f6;
+  color: #545e58;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.review td {
+  padding: 0.45rem 0.3rem;
+  border-top: 1px solid rgb(18 26 22 / 13%);
+  vertical-align: top;
+}
+
+.review td:last-child {
+  text-align: right;
+}
+
+.review-date {
+  display: block;
+  color: #545e58;
+  font-size: 0.72rem;
+}
+
+.review-where {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #14525e;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.review tr.is-hidden td:not(:last-child) {
+  color: #8a8f96;
+  text-decoration: line-through;
+}
+
+.review tr.is-hidden .review-where {
+  color: #8a8f96;
+}
+
+.demand-heading {
+  margin-top: 1.5rem;
+}
+
+.demand {
+  border-top: 1px solid rgb(18 26 22 / 13%);
+  font-size: 0.85rem;
+}
+
+.demand:last-child {
+  border-bottom: 1px solid rgb(18 26 22 / 13%);
+}
+
+.demand summary {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.15rem;
+  color: #545e58;
+  cursor: pointer;
+}
+
+.demand-hood {
+  flex: 1 1 auto;
+  color: #1a211d;
+  font-weight: 700;
+}
+
+.demand ol {
+  margin: 0 0 0.6rem;
+  padding-left: 1.6rem;
+  color: #545e58;
+  font-size: 0.8rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .budget-fill {
     transition: none;

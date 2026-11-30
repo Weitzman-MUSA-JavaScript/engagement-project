@@ -31,16 +31,29 @@ async function loadRequests() {
   return read(REQUESTS_KEY);
 }
 
+// Each item gets an id so a planner can hide it later. Firestore will make
+// these ids itself.
+function stamp(item) {
+  return { ...item, id: crypto.randomUUID(), hidden: false, createdAt: new Date().toISOString() };
+}
+
 async function addLog(log) {
-  const saved = { ...log, createdAt: new Date().toISOString() };
+  const saved = stamp(log);
   write(LOGS_KEY, [...read(LOGS_KEY), saved]);
   return saved;
 }
 
 async function addRequest(request) {
-  const saved = { ...request, createdAt: new Date().toISOString() };
+  const saved = stamp(request);
   write(REQUESTS_KEY, [...read(REQUESTS_KEY), saved]);
   return saved;
+}
+
+// Planners hide input that looks wrong, like a joke or an accidental submission
+// Hidden input stays saved so it can be shown again if the planner changes their mind.
+async function setHidden(kind, id, hidden) {
+  const key = kind === 'request' ? REQUESTS_KEY : LOGS_KEY;
+  write(key, read(key).map((item) => (item.id === id ? { ...item, hidden } : item)));
 }
 
 // Sums up every log for one store: how many people logged it / what they
@@ -67,4 +80,4 @@ function summarize(logs) {
   };
 }
 
-export { loadLogs, loadRequests, addLog, addRequest, summarize };
+export { loadLogs, loadRequests, addLog, addRequest, summarize, setHidden };

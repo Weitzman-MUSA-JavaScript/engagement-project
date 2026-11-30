@@ -194,8 +194,25 @@
             </section>
 
             <section class="panel" id="panel-resident-input" role="tabpanel" aria-labelledby="tab-resident-input" hidden>
-                <h2>Resident input</h2>
-                <p class="note">Store checks, requests, and popularity will appear here.</p>
+                <h2 id="review-heading">Resident input to review <span class="review-count" id="review-count"></span></h2>
+                <p class="note">Newest first. Select a neighborhood to find it on the map. Hidden input stays saved but comes off the public map and out of the counts.</p>
+                <div class="review-wrap">
+                    <table class="review" aria-labelledby="review-heading">
+                        <thead>
+                            <tr>
+                                <th scope="col">Type</th>
+                                <th scope="col">Where</th>
+                                <th scope="col">Note</th>
+                                <th scope="col"><span class="visually-hidden">Hide or show</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="review-rows"></tbody>
+                    </table>
+                </div>
+                <p class="note" id="review-empty" hidden>No resident input yet.</p>
+
+                <h2 class="demand-heading">Store demand by neighborhood</h2>
+                <div id="demand-list"></div>
             </section>
 
             <section class="panel profile" id="profile" aria-labelledby="profile-heading" aria-live="polite">
@@ -204,7 +221,7 @@
                 <div id="profile-body" hidden></div>
             </section>
 
-            <section class="panel" aria-labelledby="layers-heading">
+            <section class="panel" id="layers-panel" aria-labelledby="layers-heading">
                 <h2 id="layers-heading">Map layers</h2>
                 <ul class="layer-list">
                     <li>

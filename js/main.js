@@ -6,6 +6,7 @@ import { int } from './format.js';
 import { showProfile } from './profile.js';
 import { createRanking } from './rank.js';
 import { createPlanner } from './plan.js';
+import { createResidentInput } from './input.js';
 
 const state = {
   mode: 'access',
@@ -116,17 +117,24 @@ for (const el of document.querySelectorAll('[data-count]')) {
   el.textContent = int(counts[el.dataset.count] || 0);
 }
 
-for (const input of document.querySelectorAll('input[name="layer"]')) {
-  const layer = storeLayers[input.value];
-  if (input.checked) { layer.addTo(map); }
-  input.addEventListener('change', () => {
-    if (input.checked) {
+const layerInputs = [...document.querySelectorAll('input[name="layer"]')];
+
+function syncStoreLayers() {
+  for (const input of layerInputs) {
+    const layer = storeLayers[input.value];
+    if (input.checked && state.mode !== 'input') {
       layer.addTo(map);
     } else {
       layer.remove();
     }
-  });
+  }
+  document.getElementById('layers-panel').hidden = state.mode === 'input';
 }
+
+for (const input of layerInputs) {
+  input.addEventListener('change', syncStoreLayers);
+}
+syncStoreLayers();
 
 const headlineStats = { grocery: summarize(tracts, 'grocery'), usda: summarize(tracts, 'usda') };
 
@@ -172,6 +180,7 @@ const ranking = createRanking({
 });
 
 const planner = createPlanner({ map, tracts, blocks: blocks.rows, stops, city });
+const residentInput = await createResidentInput({ map, tracts, stores, stops });
 
 // A click that lands on a store dot still places a store.
 map.on('click', (e) => {
@@ -187,9 +196,11 @@ function setMode(tab) {
     t.tabIndex = active ? 0 : -1;
     document.getElementById(t.getAttribute('aria-controls')).hidden = !active;
   }
-  state.mode = { 'tab-rank': 'rank', 'tab-plan': 'plan' }[tab.id] || 'access';
+  state.mode = { 'tab-rank': 'rank', 'tab-plan': 'plan', 'tab-resident-input': 'input' }[tab.id] || 'access';
   ranking.show(state.mode === 'rank');
   planner.show(state.mode === 'plan');
+  residentInput.show(state.mode === 'input');
+  syncStoreLayers();
   tractLayer.restyle();
   renderLegend(legendEl, state.mode);
 }

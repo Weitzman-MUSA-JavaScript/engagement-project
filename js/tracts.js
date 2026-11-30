@@ -47,6 +47,9 @@ function tractStyle(p, state) {
   if (state.mode === 'rank') {
     return { ...outline, fillColor: scoreFill(p.score), fillOpacity: 0.8 };
   }
+  if (state.mode === 'input') {
+    return { ...outline, fillColor: p.lila_grocery ? FILLS.lila : UNSCORED, fillOpacity: p.lila_grocery ? 0.3 : 0.15 };
+  }
   const cls = accessClass(p, state.definition);
   return { ...outline, fillColor: FILLS[cls], fillOpacity: cls === 'ok' ? 0.35 : 0.78 };
 }

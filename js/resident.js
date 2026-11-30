@@ -140,8 +140,11 @@ try {
   throw err;
 }
 statusEl.hidden = true;
-const [tracts, stores, mask, boundary, logs, requests] = data;
+const [tracts, stores, mask, boundary, allLogs, allRequests] = data;
 
+// Input a planner has hidden stays off the public map.
+const logs = allLogs.filter((log) => !log.hidden);
+const requests = allRequests.filter((request) => !request.hidden);
 const maskRenderer = L.svg({ padding: 3, pane: 'maskPane' });
 
 L.geoJSON(mask, {
