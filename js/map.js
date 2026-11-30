@@ -1,6 +1,7 @@
 // Set up how the map colors income and crime
 // Written and adapted on my own using lecture examples and internet resources
-// Claude and ChatGPT helped explain and correct the code as I worked through it
+// Claude and ChatGPT helped explain and correct the code as I worked through it + suggested what was needed. if there was logical flaw etc
+// AI use has been an iterative process and has been used as a guide in this process
 // Adapted from the Week 2, 3, and 11 examples
 const MEASURES = {
   income: {
@@ -10,19 +11,21 @@ const MEASURES = {
       { max: 40000, color: '#d2f2d4', label: 'Under $40,000' },
       { max: 55000, color: '#7be382', label: '$40,000 to $54,999' },
       { max: 70000, color: '#26cc00', label: '$55,000 to $69,999' },
-      { max: 90000, color: '#22b600', label: '$70,000 to $89,999' },
-      { max: Infinity, color: '#009c1a', label: '$90,000 or more' },
+      { max: 80000, color: '#22b600', label: '$70,000 to $79,999' },
+      { max: 90000, color: '#009c1a', label: '$80,000 to $89,999' },
+      { max: Infinity, color: '#043f03', label: '$90,000 or more' },
     ],
   },
   crime: {
     title: 'Crimes per sq km (2026)',
     property: 'crimes_per_km2',
     breaks: [
-      { max: 200, color: '#d2f2d4', label: 'Under 200' },
-      { max: 450, color: '#7be382', label: '200 to under 450' },
-      { max: 650, color: '#26cc00', label: '450 to under 650' },
-      { max: 950, color: '#22b600', label: '650 to under 950' },
-      { max: Infinity, color: '#009c1a', label: '950 or more' },
+      { max: 50, color: '#d2f2d4', label: 'Under 50' },
+      { max: 250, color: '#7be382', label: '50 to under 250' },
+      { max: 450, color: '#26cc00', label: '250 to under 450' },
+      { max: 650, color: '#22b600', label: '450 to under 650' },
+      { max: 850, color: '#009c1a', label: '650 to under 850' },
+      { max: Infinity, color: '#043f03', label: '850 or more' },
     ],
   },
 };
@@ -86,7 +89,7 @@ function initMap(el, data, events) {
     {
       maxZoom: 18,
       attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors, and the GIS user community',
-    }
+    },
   ).addTo(map);
 
   // Draw the census tracts using the current measure
@@ -126,7 +129,7 @@ function initMap(el, data, events) {
         <dd>${crimes}</dd>
       </dl>
     `;
-  }, { offset: [45,0]});
+  }, { offset: [45, 0] });
 
   // Give the tract a border when the tooltip opens
   tractsLayer.on('tooltipopen', (evt) => {
@@ -180,26 +183,26 @@ function initMap(el, data, events) {
     `;
   });
 
-  //projectselected notification
-  //adapted from week 9 global_vibe_atlas
+  // projectselected notification
+  // adapted from week 9 global_vibe_atlas
   housingLayer.on('click', (evt) => {
     events.dispatchEvent(new CustomEvent('project-selected', {
-        detail: { project: evt.layer.feature },
+      detail: { project: evt.layer.feature },
     }));
   });
 
-// Add the map legend using the Week 2 example
-function legendHTML() {
+  // Add the map legend using the Week 2 example
+  function legendHTML() {
   // Get the measure the map is showing
-  const measure = MEASURES[tractMeasure];
+    const measure = MEASURES[tractMeasure];
 
-  return `
+    return `
     <h2 id= "legend-title">${measure.title}</h2>
     <ul class = "legend-entries">
       ${measure.breaks.map((group) => `
         <li class="legend-entry">
           <span class="legend-icon" style="background-color :${group.color};"></span>
-          <span class="legend-label">${group.label.replace(/ /g,'&nbsp;')}</span>
+          <span class="legend-label">${group.label.replace(/ /g, '&nbsp;')}</span>
         </li>
       `).join('')}
     </ul>
@@ -216,7 +219,7 @@ function legendHTML() {
         </li>
     </ul>
     `;
-      }
+  }
 
   tractsLayer.addTo(map);
   hoodsLayer.addTo(map);
@@ -227,54 +230,49 @@ function legendHTML() {
 
   function initLegend() {
     const legend = L.control({ position:
-        'bottomright'});
-        legend.onAdd = (map) => {
-            const div = L.DomUtil.create('div','info legend');
-            div.id = 'map-legend';
-            div.setAttribute('aria-labelledby', 'legend-title');
-            div.setAttribute ('role', 'region');
-            div.setAttribute('aria-roledescription','Legend');
-            div.setAttribute ('tabindex', 0);
+        'bottomright' });
+    legend.onAdd = (map) => {
+      const div = L.DomUtil.create('div', 'info legend');
+      div.id = 'map-legend';
+      div.setAttribute('aria-labelledby', 'legend-title');
+      div.setAttribute ('role', 'region');
+      div.setAttribute('aria-roledescription', 'Legend');
+      div.setAttribute ('tabindex', 0);
 
-            div.innerHTML = legendHTML();
+      div.innerHTML = legendHTML();
 
-            return div;
+      return div;
+    };
 
-        };
-
-        
-
-        return legend;
+    return legend;
   }
 
-    const legend = initLegend();
-    legend.addTo(map);
+  const legend = initLegend();
+  legend.addTo(map);
 
-    //adapted from week 6 dom_manipulation and week 2 accessibility
-    //now giving each layer a name to match the value in the checkboxes on panel
-    const layers = { tracts: tractsLayer, hoods: hoodsLayer, housing: housingLayer };
+  // adapted from week 6 dom_manipulation and week 2 accessibility
+  // now giving each layer a name to match the value in the checkboxes on panel
+  const layers = { tracts: tractsLayer, hoods: hoodsLayer, housing: housingLayer };
 
-    //connecting whether something is checked with the box checked
-    events.addEventListener('layer-visibility', (evt) => {
-        const { name, visible } = evt.detail;
-        if (visible) {
-            layers[name].addTo(map);
-            //ENSURING LAYERS STAY IN PLACE and dont move front back etc. this is a claude's original contribution
-            tractsLayer.bringToBack();
-            housingLayer.bringToFront();
-        } else {
-            map.removeLayer(layers[name]);
-        }
-    });
+  // connecting whether something is checked with the box checked
+  events.addEventListener('layer-visibility', (evt) => {
+    const { name, visible } = evt.detail;
+    if (visible) {
+      layers[name].addTo(map);
+      // ENSURING LAYERS STAY IN PLACE and dont move front back etc. this is a claude's original contribution
+      tractsLayer.bringToBack();
+      housingLayer.bringToFront();
+    } else {
+      map.removeLayer(layers[name]);
+    }
+  });
 
-    //change color with change in dropdown
-    events.addEventListener('tract-measure-changed', (evt) => {
-        tractMeasure = evt.detail.measure;
-        tractsLayer.resetStyle();
-        document.querySelector( '#map-legend').innerHTML = legendHTML();
-    });
-
-
+  // change color with change in dropdown
+  events.addEventListener('tract-measure-changed', (evt) => {
+    tractMeasure = evt.detail.measure;
+    tractsLayer.resetStyle();
+    document.querySelector('#map-legend').innerHTML = legendHTML();
+  });
 
   // Give the map back to main.js
   return map;

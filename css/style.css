@@ -1,8 +1,10 @@
 /* setting up style.css based on code from weeks 2 lecture examples accessibility and 11 usgs_earthquakes_vanilla */
-/* adapted code on my own with own thinking - utilized claude to correct it and explain the code for my understanding */
-/*used week 9 styling extensively - also took claudes help for color selection to macth my green map*/
 
-/* removing the space around the page and setting the font*/
+/* adapted code on my own with own thinking - utilized claude to correct it and explain the code for my understanding */
+
+/* used week 9 styling extensively - also took claudes help for color selection to macth my green map */
+
+/* removing the space around the page and setting the font */
 html,
 body {
     padding: 0;
@@ -12,53 +14,53 @@ body {
     color: white;
 }
 
-/*making the page one screen tall*/
+/* making the page one screen tall */
 body {
     display: flex;
     flex-direction: column;
     height: 100vh;
 }
 
-/*adding space inside the header and footer so the text doesn't touch the edges*/
+/* adding space inside the header and footer so the text doesn't touch the edges */
 header,
 footer {
     padding: 0.5rem 1rem;
     text-align:center
 }
 
-/*removing the space around the title and setting its size*/
+/* removing the space around the title and setting its size */
 header h1 {
     margin: 0;
     font-size: 2.5rem;
     text-align:center;
 }
 
-/*keeping the subtitle close to the title*/
+/* keeping the subtitle close to the title */
 header .info {
     margin: 0.25rem 0 0;
 }
 
-/*making the footer text smaller and adding a line above it*/
+/* making the footer text smaller and adding a line above it */
 footer {
     font-size: 0.8rem;
     border-top: 1px solid white;
 }
 
-/*filling the leftover space and hiding overflow*/
+/* filling the leftover space and hiding overflow */
 main {
     flex: 1;
     min-height: 0;
     overflow: hidden;
 }
 
-/*putting the sidebar and map next to each other*/
+/* putting the sidebar and map next to each other */
 .sidebar-layout {
     display: flex;
     height: 100%;
     width: 100%;
 }
 
-/*giving the sidebar a width and letting it scroll if needed*/
+/* giving the sidebar a width and letting it scroll if needed */
 .sidebar {
     box-sizing: border-box;
     width: 30rem;
@@ -67,73 +69,74 @@ main {
     padding: 1rem;
 }
 
-/*putting the filters one below the other with some space between them*/
+/* putting the filters one below the other with some space between them */
 .controls {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
 
-/*setting the sidebar heading size and removing extra space around it*/
+/* setting the sidebar heading size and removing extra space around it */
 .controls h2 {
     margin: 0;
     font-size: 1.2rem;
 }
 
-/*removing the bullets and extra space so the checkboxes line up on the left*/
+/* removing the bullets and extra space so the checkboxes line up on the left */
 .layer-list {
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-/*putting the label above the dropdown with a little space between them*/
+/* putting the label above the dropdown with a little space between them */
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
 }
 
-/*letting the map section fill the space next to the sidebar*/
+/* letting the map section fill the space next to the sidebar */
 .map-section {
     flex-grow: 1;
     min-width: 0;
     height: 100%;
 }
 
-/*making the map as tall as its section so it shows up*/
+/* making the map as tall as its section so it shows up */
 #map {
     height: 100%;
 }
 
-/*giving the legend box a dark gray background and a white outline*/
+/* giving the legend box a dark gray background and a white outline */
 .legend {
+    color: white;
     background-color: #353537;
     border: 1px solid white;
     border-radius: 0.25rem;
     padding: 0 1rem 0.5rem;
 }
 
-/*setting the legend heading size and leaving a little space below it*/
+/* setting the legend heading size and leaving a little space below it */
 .legend h2 {
     font-size: 1em;
     margin-bottom: 0.25rem;
 }
 
-/*removing bullets and extra space from the legend list*/
+/* removing bullets and extra space from the legend list */
 .legend-entries {
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-/*putting the color square next to its label with a little space between them*/
+/* putting the color square next to its label with a little space between them */
 .legend-entry {
     display: flex;
     gap: 1rem;
 }
 
-/*making a small square for the legend color with a thin white outline*/
+/* making a small square for the legend color with a thin white outline */
 .legend-icon {
     display: inline-block;
     width: 1rem;
@@ -141,16 +144,13 @@ main {
     border: 1px solid white;
 }
 
-/*turning the housing squares into dots*/
+/* turning the housing squares into dots */
 .legend-icon.point {
     border-radius: 50%;
 }
 
-.legend {
-  color: white;
-}
 
-/*putting the sidebar above the map and making the title and legend text smaller on narrow screens*/
+/* putting the sidebar above the map and making the title and legend text smaller on narrow screens */
 @media (width <= 768px) {
     .sidebar-layout {
         flex-direction: column;
@@ -180,9 +180,11 @@ main {
   margin-inline-start: 0;
 }
 
-/*styling for the form*/
-/*week 9 style.css*/
-/* putting the form and unit list in a column with some space in between*/
+/* styling for the form */
+
+/* week 9 style.css */
+
+/* putting the form and unit list in a column with some space in between */
 .rent-form,
 .unit-list,
 .unit-list li {
@@ -191,14 +193,14 @@ main {
   gap: 1rem;
 }
 
-/*name of field*/
+/* name of field */
 .form-group label {
   font-size: 0.85rem;
   font-weight: 700;
   color: white;
 }
 
-/*styling th einput boxes, with number and date added. week 9 styling again*/
+/* styling th einput boxes, with number and date added. week 9 styling again */
 input[type="text"],
 input[type="number"],
 input[type="date"],
@@ -217,10 +219,10 @@ input[type="text"]:focus,
 input[type="number"]:focus,
 input[type="date"]:focus,
 select:focus {
-  border-color: #24C900;
+  border-color: #24c900;
 }
 
-/*styling the button*/
+/* styling the button */
 button,
 .btn {
   background-color: #454545;
@@ -237,34 +239,34 @@ button,
   gap: 0.4rem;
 }
 
-/*changing the button color when you hover over it */
+/* changing the button color when you hover over it */
 button:hover,
 .btn:hover {
   background-color: white;
   color: black;
 }
 
-/*adding outline when selecting using keyboard*/
+/* adding outline when selecting using keyboard */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid #24C900;
+  outline: 2px solid #24c900;
   outline-offset: 2px;
 }
 
-/*making thr main button green*/
+/* making thr main button green */
 .btn-primary {
-  background-color: #24C900;
-  border-color: #24C900;
+  background-color: #24c900;
+  border-color: #24c900;
   color: black;
 }
 
 .btn-primary:hover {
-  background-color: #CDEED0;
+  background-color: #cdeed0;
   color: black;
 }
 
-/*secondary button plain*/
+/* secondary button plain */
 .btn-secondary {
   background-color: transparent;
   color: white;
@@ -276,14 +278,14 @@ select:focus-visible {
   color: white;
 }
 
-/*submit and cancel buttons next to eachother*/
+/* submit and cancel buttons next to eachother */
 .form-actions {
   display: flex;
   gap: 0.75rem;
   margin-top: 0.5rem;
 }
 
-/*box where info will go from week 11 bikeshare*/
+/* box where info will go from week 11 bikeshare */
 .info-section {
   padding: 16px;
   background: #353537;
@@ -297,11 +299,11 @@ select:focus-visible {
 }
 
 .info-section p {
-  color: #DDDDDD;
+  color: #ddd;
   line-height: 1.4;
 }
 
-/*making message green if it works and red if it doesn -- week 11 bikeshare*/
+/* making message green if it works and red if it doesn -- week 11 bikeshare */
 .message {
   padding: 12px;
   border-radius: 8px;
@@ -309,25 +311,25 @@ select:focus-visible {
 }
 
 .message.success {
-  background: #CDEED0;
+  background: #cdeed0;
   color: black;
-  border: 1px solid #24C900;
+  border: 1px solid #24c900;
 }
 
 .message.error {
-  background: #CC0000;
+  background: #c00;
   color: white;
-  border: 1px solid #CC0000;
+  border: 1px solid #c00;
 }
 
-/*removing bullet and extra space from list*/
+/* removing bullet and extra space from list */
 .unit-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-/*adding some space above the rent section*/
+/* adding some space above the rent section */
 #rent-panel {
     margin-top: 2.5rem;
 }

@@ -1,21 +1,20 @@
 // Bring in the functions the other files share
 import { loadReferenceData } from './data.js';
-import { initPanel } from './panel.js'
+import { initPanel } from './panel.js';
 import { initMap } from './map.js';
 import { initRentForm } from './rent-form.js';
 
-
-//message shown
+// message shown
 const events = new EventTarget();
 
 // Load the data files (wait until they are all downloaded)
 const data = await loadReferenceData();
 
-//sidebar controls
+// sidebar controls
 const panelEl = document.querySelector('#layer-controls');
 initPanel(panelEl, events);
 
-//rent form
+// rent form
 const rentPanelEl = document.querySelector('#rent-panel');
 initRentForm(rentPanelEl, data.hoods, events);
 
@@ -25,4 +24,3 @@ const map = initMap(mapEl, data, events);
 
 // Make these reachable from the browser console, for checking
 Object.assign(window, { map, data, events });
-

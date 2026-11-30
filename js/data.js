@@ -17,7 +17,7 @@ async function loadReferenceData() {
   const crimeResponse = await fetch('data/crime_counts_by_tract.json');
   const crimeByGeoid = await crimeResponse.json();
 
-  //loading affordable housing points
+  // loading affordable housing points
   const housingResponse = await fetch('data/Affordable_Housing.json');
   const housing = await housingResponse.json();
 
