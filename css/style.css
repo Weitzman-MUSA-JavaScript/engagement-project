@@ -1,12 +1,15 @@
 /* setting up style.css based on code from weeks 2 lecture examples accessibility and 11 usgs_earthquakes_vanilla */
 /* adapted code on my own with own thinking - utilized claude to correct it and explain the code for my understanding */
- 
+/*used week 9 styling extensively - also took claudes help for color selection to macth my green map*/
+
 /* removing the space around the page and setting the font*/
 html,
 body {
     padding: 0;
     margin: 0;
-    font-family: 'Times New Roman', Times, serif;
+    font-family: sans-serif;
+    background-color: #242426;
+    color: white;
 }
 
 /*making the page one screen tall*/
@@ -20,12 +23,14 @@ body {
 header,
 footer {
     padding: 0.5rem 1rem;
+    text-align:center
 }
 
 /*removing the space around the title and setting its size*/
 header h1 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 2.5rem;
+    text-align:center;
 }
 
 /*keeping the subtitle close to the title*/
@@ -56,9 +61,10 @@ main {
 /*giving the sidebar a width and letting it scroll if needed*/
 .sidebar {
     box-sizing: border-box;
-    width: 16rem;
+    width: 30rem;
     max-width: 40%;
     overflow: auto;
+    padding: 1rem;
 }
 
 /*putting the filters one below the other with some space between them*/
@@ -100,9 +106,9 @@ main {
     height: 100%;
 }
 
-/*giving the legend box a gray background and a white outline*/
+/*giving the legend box a dark gray background and a white outline*/
 .legend {
-    background-color: gray;
+    background-color: #353537;
     border: 1px solid white;
     border-radius: 0.25rem;
     padding: 0 1rem 0.5rem;
@@ -143,6 +149,7 @@ main {
 .legend {
   color: white;
 }
+
 /*putting the sidebar above the map and making the title and legend text smaller on narrow screens*/
 @media (width <= 768px) {
     .sidebar-layout {
@@ -153,7 +160,7 @@ main {
         width: 100%;
         max-width: 100%;
         height: 50%;
-        border-bottom: 2px solid #011f5b;
+        border-bottom: 2px solid white;
     }
 
     .map-section {
@@ -171,4 +178,156 @@ main {
 
 .leaflet-tooltip dd {
   margin-inline-start: 0;
+}
+
+/*styling for the form*/
+/*week 9 style.css*/
+/* putting the form and unit list in a column with some space in between*/
+.rent-form,
+.unit-list,
+.unit-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/*name of field*/
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: white;
+}
+
+/*styling th einput boxes, with number and date added. week 9 styling again*/
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+  background-color: #454545;
+  border: 1px solid white;
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  color: white;
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease;
+}
+
+/* changing the border color when the user selects a box -- week 9  */
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus {
+  border-color: #24C900;
+}
+
+/*styling the button*/
+button,
+.btn {
+  background-color: #454545;
+  color: white;
+  border: 1px solid white;
+  border-radius: 0.25rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+/*changing the button color when you hover over it */
+button:hover,
+.btn:hover {
+  background-color: white;
+  color: black;
+}
+
+/*adding outline when selecting using keyboard*/
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #24C900;
+  outline-offset: 2px;
+}
+
+/*making thr main button green*/
+.btn-primary {
+  background-color: #24C900;
+  border-color: #24C900;
+  color: black;
+}
+
+.btn-primary:hover {
+  background-color: #CDEED0;
+  color: black;
+}
+
+/*secondary button plain*/
+.btn-secondary {
+  background-color: transparent;
+  color: white;
+  border: 1px solid white;
+}
+
+.btn-secondary:hover {
+  background-color: #454545;
+  color: white;
+}
+
+/*submit and cancel buttons next to eachother*/
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+/*box where info will go from week 11 bikeshare*/
+.info-section {
+  padding: 16px;
+  background: #353537;
+  border-radius: 8px;
+}
+
+.info-section h3 {
+  margin-bottom: 8px;
+  color: white;
+  font-size: 16px;
+}
+
+.info-section p {
+  color: #DDDDDD;
+  line-height: 1.4;
+}
+
+/*making message green if it works and red if it doesn -- week 11 bikeshare*/
+.message {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.message.success {
+  background: #CDEED0;
+  color: black;
+  border: 1px solid #24C900;
+}
+
+.message.error {
+  background: #CC0000;
+  color: white;
+  border: 1px solid #CC0000;
+}
+
+/*removing bullet and extra space from list*/
+.unit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*adding some space above the rent section*/
+#rent-panel {
+    margin-top: 2.5rem;
 }
