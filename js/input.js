@@ -24,7 +24,8 @@ async function createResidentInput({ map, tracts, stores, stops }) {
   const emptyEl = document.getElementById('review-empty');
   const demandEl = document.getElementById('demand-list');
 
-  const [logs, requests] = await Promise.all([loadLogs(), loadRequests()]);
+  // true: planners get hidden input so they can review and manage it.
+  const [logs, requests] = await Promise.all([loadLogs(true), loadRequests(true)]);
 
   // Same ids as the resident page
   const storeList = stores.features.map((feature, i) => {
@@ -206,8 +207,10 @@ async function createResidentInput({ map, tracts, stores, stops }) {
     }
     if (hide) {
       const row = rows[hide.dataset.hide];
-      row.item.hidden = !row.item.hidden;
-      await setHidden(row.kind, row.item.id, row.item.hidden);
+      // Save first so the row only changes once Firestore has it
+      const hidden = !row.item.hidden;
+      await setHidden(row.kind, row.item.id, hidden);
+      row.item.hidden = hidden;
       refresh();
       rowsEl.querySelector(`[data-hide="${hide.dataset.hide}"]`).focus();
     }

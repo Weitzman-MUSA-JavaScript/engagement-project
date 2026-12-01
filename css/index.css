@@ -16,12 +16,61 @@ body {
   color: #1a211d;
   font-family: 'Public Sans', system-ui, sans-serif;
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
 }
 
 .app-content {
   display: grid;
+  flex: 1;
   grid-template-columns: 25rem 1fr;
-  height: 100vh;
+  min-height: 0;
+}
+
+.app-content[hidden],
+.sign-in[hidden] {
+  display: none;
+}
+
+/* Same header as the resident page */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid rgb(18 26 22 / 13%);
+  background-color: #fff;
+}
+
+.brand {
+  color: #1a211d;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background-color: transparent;
+  color: #1d5fa8;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  background-color: #eef3fa;
 }
 
 /* Positioned so hidden inputs sit inside the rail's scroll instead of stretching the page. */
@@ -1117,4 +1166,73 @@ label.btn:has(+ input:focus-visible) {
   .row-actions .btn {
     min-width: 2.75rem;
   }
+}
+
+/* Planner sign-in stuff */
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(18 26 22 / 13%);
+}
+
+.demo h2 {
+  margin: 0;
+}
+
+.demo .btn {
+  align-self: flex-start;
+}
+
+.sign-in {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+
+.sign-in-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 22rem;
+  padding: 1.5rem;
+  border: 1px solid rgb(18 26 22 / 13%);
+  border-radius: 0.5rem;
+  background-color: #f8f9f6;
+}
+
+.sign-in-form .note {
+  margin: 0 0 0.75rem;
+}
+
+.sign-in-form label {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sign-in-form input {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid rgb(18 26 22 / 25%);
+  border-radius: 0.35rem;
+  background-color: #fff;
+  color: #1a211d;
+  font: inherit;
+}
+
+.sign-in-error {
+  min-height: 1.3rem;
+  margin: 0.25rem 0 0;
+  color: #9b2c12;
+  font-size: 0.82rem;
+}
+
+.sign-in-form .btn {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
 }

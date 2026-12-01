@@ -1,59 +1,48 @@
 // Where residents' logs and store requests are saved.
 
-// For now this keeps them in the browser's local storage, so they only
-// exist on this computer. 
-// Set up Firebase later and then change these functions so they can 
-// read and write Firestore. They are already async
-// so the rest of the app shouldn't need to change.
-
 // co-created alongside Claude Opus 5.5.
 
-const LOGS_KEY = 'ground-truth-logs';
-const REQUESTS_KEY = 'ground-truth-requests';
+// Where residents' logs and store requests are saved: two collections in
+// Cloud Firestore, "logs" and "requests".
 
-function read(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) || [];
-  } catch {
-    return [];
-  }
+import { addDoc, collection, doc, getDocs, query, updateDoc, where } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+import { db } from './firebase.js';
+
+// Residents only get input a planner hasn't hidden; signed in planners get all of it
+async function load(name, includeHidden) {
+  const ref = collection(db, name);
+  const snapshot = await getDocs(includeHidden ? ref : query(ref, where('hidden', '==', false)));
+  return snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
 }
 
-function write(key, items) {
-  localStorage.setItem(key, JSON.stringify(items));
+async function loadLogs(includeHidden = false) {
+  return load('logs', includeHidden);
 }
 
-async function loadLogs() {
-  return read(LOGS_KEY);
+async function loadRequests(includeHidden = false) {
+  return load('requests', includeHidden);
 }
 
-async function loadRequests() {
-  return read(REQUESTS_KEY);
-}
-
-// Each item gets an id so a planner can hide it later. Firestore will make
-// these ids itself.
-function stamp(item) {
-  return { ...item, id: crypto.randomUUID(), hidden: false, createdAt: new Date().toISOString() };
+// Firestore makes the id. It comes back with the saved item so a planner
+// can hide it later.
+async function add(name, item) {
+  const saved = { ...item, hidden: false, createdAt: new Date().toISOString() };
+  const ref = await addDoc(collection(db, name), saved);
+  return { id: ref.id, ...saved };
 }
 
 async function addLog(log) {
-  const saved = stamp(log);
-  write(LOGS_KEY, [...read(LOGS_KEY), saved]);
-  return saved;
+  return add('logs', log);
 }
 
 async function addRequest(request) {
-  const saved = stamp(request);
-  write(REQUESTS_KEY, [...read(REQUESTS_KEY), saved]);
-  return saved;
+  return add('requests', request);
 }
 
-// Planners hide input that looks wrong, like a joke or an accidental submission
-// Hidden input stays saved so it can be shown again if the planner changes their mind.
+// Planners hide input that looks wrong, like a joke or a duplicate. Hidden
+// input stays saved, so it can be shown again.
 async function setHidden(kind, id, hidden) {
-  const key = kind === 'request' ? REQUESTS_KEY : LOGS_KEY;
-  write(key, read(key).map((item) => (item.id === id ? { ...item, hidden } : item)));
+  await updateDoc(doc(db, kind === 'request' ? 'requests' : 'logs', id), { hidden });
 }
 
 // Sums up every log for one store: how many people logged it / what they

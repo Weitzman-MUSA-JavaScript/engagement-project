@@ -12,7 +12,32 @@
     <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-    <main class="app-content">
+    <header class="site-header">
+        <a class="brand" href="./">Ground Truth Groceries</a>
+        <nav class="site-nav" aria-label="Site">
+            <button class="nav-link" type="button" id="sign-out" hidden>Sign out</button>
+        </nav>
+    </header>
+
+    <main class="sign-in" id="sign-in" hidden>
+        <form class="sign-in-form" id="sign-in-form">
+            <h1>Planner sign in</h1>
+            <p class="note">Sign in to use the grocery gap tool and review what residents have reported.</p>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="username" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <p class="sign-in-error" id="sign-in-error" role="alert"></p>
+            <button class="btn primary" type="submit">Sign in</button>
+
+            <div class="demo">
+                <h2>Just checking the app out?</h2>
+                <p class="note">Use the demo planner account: <b>houstonplanner@example.com</b>, password <b>supersecretpassword</b>. In a real launch, only accounts the city sets up would be able to sign in.</p>
+                <button class="btn" type="button" id="demo-sign-in">Sign in as the demo planner</button>
+            </div>
+        </form>
+    </main>
+    <main class="app-content" id="app" hidden>
         <aside class="rail" aria-label="Controls and tract details">
             <header class="rail-header">
                 <h1>Where should Houston's next grocery stores go?</h1>

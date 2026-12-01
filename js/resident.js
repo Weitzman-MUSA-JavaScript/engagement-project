@@ -418,24 +418,35 @@ function showLogForm(store) {
   logThanks.hidden = true;
 }
 
-// The browser checks the required questions before this runs
+// The browser checks the required questions before this runs.
+// The button is off while saving, so a double click can't save twice.
 logForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const store = selectedStore;
   const answers = new FormData(logForm);
-  const saved = await addLog({
-    storeId: store.id,
-    fresh: answers.get('fresh'),
-    items: answers.getAll('items'),
-    takes: answers.getAll('takes'),
-    mode: answers.get('mode'),
-    time: answers.get('time'),
-  });
+  const button = logForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+  let saved;
+  try {
+    saved = await addLog({
+      storeId: store.id,
+      fresh: answers.get('fresh'),
+      items: answers.getAll('items'),
+      takes: answers.getAll('takes'),
+      mode: answers.get('mode'),
+      time: answers.get('time'),
+    });
+  } catch {
+    window.alert("Your answers didn't save. Check your connection and try again.");
+    return;
+  } finally {
+    button.disabled = false;
+  }
   store.logs.push(saved);
   refreshStore(store);
   updateArea();
   // Updates the popup with the new count. This also reopens the form,
-  // so the thank-you note replaces it after
+  // so the thank-you note replaces it after.
   selectStore(store);
 
   logForm.hidden = true;
@@ -491,15 +502,24 @@ map.on('click', (e) => {
 
 document.getElementById('request-center').addEventListener('click', () => placePin(map.getCenter()));
 
-// The pin is rounded to about 100 meters, so a request can't point to someone's home
+// The pin is rounded to about 100 meters, so a request can't point to someone's home.
 requestSubmit.addEventListener('click', async () => {
   const { lat, lng } = requestPin.getLatLng();
   const tract = tractAt(lng, lat);
-  const saved = await addRequest({
-    lat: Math.round(lat * 1000) / 1000,
-    lon: Math.round(lng * 1000) / 1000,
-    hood: tract.properties.hood,
-  });
+  requestSubmit.disabled = true;
+  let saved;
+  try {
+    saved = await addRequest({
+      lat: Math.round(lat * 1000) / 1000,
+      lon: Math.round(lng * 1000) / 1000,
+      hood: tract.properties.hood,
+    });
+  } catch {
+    window.alert("Your request didn't save. Check your connection and try again.");
+    return;
+  } finally {
+    requestSubmit.disabled = false;
+  }
   requests.push(saved);
   const asked = within(L.latLng(saved.lat, saved.lon), requests, (r) => [r.lat, r.lon]).length;
 

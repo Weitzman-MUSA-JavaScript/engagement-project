@@ -7,6 +7,10 @@ import { showProfile } from './profile.js';
 import { createRanking } from './rank.js';
 import { createPlanner } from './plan.js';
 import { createResidentInput } from './input.js';
+import { requireSignIn } from './auth.js';
+
+// Nothing below runs until a planner signs in
+await requireSignIn();
 
 const state = {
   mode: 'access',
