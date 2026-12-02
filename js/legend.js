@@ -7,8 +7,8 @@ function row(fill, label) {
   return `<p class="legend-row"><span class="swatch fill" style="background-color: ${fill}"></span>${label}</p>`;
 }
 
-function dot(fill, label) {
-  return `<p class="legend-row"><span class="swatch dot" style="background-color: ${fill}"></span>${label}</p>`;
+function dot(fill, label, opacity = 1) {
+  return `<p class="legend-row"><span class="swatch dot" style="background-color: ${fill}; opacity: ${opacity}"></span>${label}</p>`;
 }
 
 function renderLegend(el, mode) {
@@ -16,7 +16,7 @@ function renderLegend(el, mode) {
     el.innerHTML = `
       <p class="legend-title">Stores</p>
       ${dot(STATUS_COLORS.fresh, 'Sells fresh food')}
-      ${dot(STATUS_COLORS.unknown, 'Unknown')}
+      ${dot(STATUS_COLORS.unknown, 'Unknown', 0.35)}
       ${dot(STATUS_COLORS.none, 'No fresh food')}
       ${dot(DEMAND_COLOR, 'Store request')}
       ${row(FILLS.lila, 'Food desert tract')}`;

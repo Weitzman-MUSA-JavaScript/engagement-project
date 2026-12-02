@@ -13,6 +13,7 @@ function weightShare(weights, factor) {
 
 function itemHtml(p, i) {
   const zone = p.oz_nominated ? 'zone nominee' : (p.oz_eligible ? 'zone eligible' : '');
+    const asked = p.requests ? `, ${p.requests} store ${p.requests === 1 ? 'request' : 'requests'} nearby` : '';
   return `
     <li>
       <button class="pick" type="button" data-geoid="${p.geoid}">
@@ -21,10 +22,11 @@ function itemHtml(p, i) {
           <span class="pick-name">${p.hood} <span class="pick-tract">tract ${p.name}</span></span>
           <span class="pick-score"><span class="visually-hidden">Score </span>${Math.round(p.score)}</span>
         </span>
-        <span class="pick-facts">${int(p.far_grocery)} beyond reach, ${dollars(p.market)} unserved${zone ? `, ${zone}` : ''}</span>
+        <span class="pick-facts">${int(p.far_grocery)} beyond reach, ${dollars(p.market)} unserved${zone ? `, ${zone}` : ''}${asked}</span>
       </button>
     </li>`;
 }
+
 
 function createRanking({ map, tracts, state, onSelect, onChange }) {
   const spacingEl = document.getElementById('opt-spacing');
@@ -94,7 +96,7 @@ function createRanking({ map, tracts, state, onSelect, onChange }) {
   }
 
   update();
-  return { show };
+  return { show, update };
 }
 
 export { createRanking, weightShare };

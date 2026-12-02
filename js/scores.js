@@ -1,8 +1,9 @@
 // Weighted site scores and the ranked shortlist.
 
-const FACTORS = ['need', 'viability', 'leverage'];
+const FACTORS = ['need', 'viability', 'leverage', 'demand'];
+const DEMAND_MI = 1;
 
-// Weighted average of the three factor scores, each already 0 to 100. Tracts
+// Weighted average of the 4 factor scores, each already 0 to 100. Tracts
 // with no need score (too few residents, or mostly group quarters) stay unscored.
 function scoreTract(p, weights) {
   if (p.need == null) { return null; }
@@ -27,6 +28,19 @@ function milesBetween(a, b) {
   return 7917.5 * Math.asin(Math.sqrt(h));
 }
 
+// Store requests within a mile of each tract's center,scaled so the most requested tract gets 100.
+// No requests = 0
+function applyDemand(tracts, requests) {
+  const props = tracts.features.map((f) => f.properties);
+  for (const p of props) {
+    p.requests = requests.filter((r) => milesBetween(p, r) <= DEMAND_MI).length;
+  }
+  const most = Math.max(0, ...props.map((p) => p.requests));
+  for (const p of props) {
+    p.demand = most ? (p.requests / most) * 100 : 0;
+  }
+}
+
 // Highest scores first; with spacing on, skip any tract whose center sits
 // within `spacingMi` of a something already on the list, since a store would
 // serve both of those tracts.
@@ -45,4 +59,4 @@ function shortlist(tracts, { size = 10, spacingMi = 0, desertsOnly = false } = {
   return picks;
 }
 
-export { FACTORS, applyScores, shortlist, scoreTract, milesBetween };
+export { FACTORS, applyScores, shortlist, scoreTract, milesBetween, applyDemand };

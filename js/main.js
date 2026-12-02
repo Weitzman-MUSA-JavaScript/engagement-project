@@ -8,6 +8,7 @@ import { createRanking } from './rank.js';
 import { createPlanner } from './plan.js';
 import { createResidentInput } from './input.js';
 import { requireSignIn } from './auth.js';
+import { applyDemand } from './scores.js';
 
 // Nothing below runs until a planner signs in
 await requireSignIn();
@@ -16,7 +17,7 @@ const state = {
   mode: 'access',
   definition: 'grocery',
   selected: null,
-  weights: { need: 3, viability: 3, leverage: 3 },
+  weights: { need: 3, viability: 3, leverage: 3, demand: 3 },
 };
 
 const NOTES = {
@@ -173,6 +174,20 @@ for (const input of document.querySelectorAll('input[name="definition"]')) {
   });
 }
 
+// Resident requests feed the demand factor, so load before ranking
+// Hiding a request in the resident input step takes it out of the ranking
+const residentInput = await createResidentInput({
+  map,
+  tracts,
+  stores,
+  stops,
+  onRequestsChange: (requests) => {
+    applyDemand(tracts, requests);
+    ranking.update();
+  },
+});
+applyDemand(tracts, residentInput.requests());
+
 const ranking = createRanking({
   map,
   tracts,
@@ -184,7 +199,6 @@ const ranking = createRanking({
 });
 
 const planner = createPlanner({ map, tracts, blocks: blocks.rows, stops, city });
-const residentInput = await createResidentInput({ map, tracts, stores, stops });
 
 // A click that lands on a store dot still places a store.
 map.on('click', (e) => {

@@ -112,9 +112,10 @@ async function createResidentInput({ map, tracts, stores, stops }) {
     }
     for (const store of storeList) {
       const summary = summarize(store.logs);
+      const opacity = summary.status === 'unknown' ? 0.35 : 1;
       const logged = summary.total ? `, logged by ${summary.total}` : '';
       store.marker
-        .setStyle({ fillColor: STATUS_COLORS[summary.status], fillOpacity: summary.total ? 1 : 0.6 })
+        .setStyle({ fillColor: STATUS_COLORS[summary.status], fillOpacity: opacity, opacity })
         .setRadius(dotRadius(store))
         .bindTooltip(`<b>${store.name}</b><span class="tip-type">${statusText(summary)}${logged}</span>`);
       if (summary.total && map.hasLayer(storeLayer)) { store.marker.bringToFront(); }
@@ -212,6 +213,7 @@ async function createResidentInput({ map, tracts, stores, stops }) {
       await setHidden(row.kind, row.item.id, hidden);
       row.item.hidden = hidden;
       refresh();
+      if (row.kind === 'request') { onRequestsChange(shownRequests()); }
       rowsEl.querySelector(`[data-hide="${hide.dataset.hide}"]`).focus();
     }
   });
@@ -230,8 +232,12 @@ async function createResidentInput({ map, tracts, stores, stops }) {
     }
   }
 
+  function shownRequests() {
+    return requests.filter((request) => !request.hidden);
+  }
+
   refresh();
-  return { show };
+  return { show, requests: shownRequests };
 }
 
 export { createResidentInput, STATUS_COLORS, DEMAND_COLOR };

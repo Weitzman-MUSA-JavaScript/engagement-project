@@ -231,7 +231,8 @@ function dotRadius(store) {
 
 function refreshStore(store) {
   store.status = summarize(store.logs).status;
-  store.marker.setStyle({ fillColor: STATUS_COLORS[store.status] });
+  const opacity = store.status === 'unknown' ? 0.35 : 1;
+  store.marker.setStyle({ fillColor: STATUS_COLORS[store.status], fillOpacity: opacity, opacity });
 }
 
 for (const store of storeList) {
