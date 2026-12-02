@@ -12,3 +12,6 @@ The public intersection document is kept separate from private resident details.
 - `data/intersections.json` — compact local Street Nodes data; the browser searches the intersection names and uses their stored coordinates without an external geocoding service.
 
 - `data/city-limits.geojson` — archived City of Philadelphia boundary polygon, used for the map outline and browser-side location validation.
+
+- `data/mapbox-config.json` — generated during Pages deployment from the `MAPBOX_PUBLIC_TOKEN` Actions secret; never committed. The public browser token is visible in the deployed site.
+- `images/mapbox-logo.svg` — official Mapbox logo for map attribution.

@@ -4,7 +4,7 @@ The website files are located in the repository root directory.
 
 ## What this app does
 
-- Displays a Leaflet map with scroll-wheel zoom, citywide reset, a City Limits outline, and highlighted community suggestions.
+- Displays a Leaflet map using Mapbox Light, with scroll-wheel zoom, citywide reset, a City Limits outline, a shaded exterior, and highlighted community suggestions.
 - Shows a three-page introduction on first visit, with a daylighting diagram and eight intervention photographs.
 - Uses a map-first desktop layout and stacked mobile layout, with separate Suggest an Intersection and Community Ideas views.
 - Lets visitors click the map or use a local intersection autocomplete backed by Philadelphia's [Street Nodes dataset](https://opendataphilly.org/datasets/street-nodes/). Search terms stay in the browser; there is no external geocoding request.
@@ -79,6 +79,12 @@ Firebase project administrators with database access can also access Firestore d
 ## 6. GitHub Pages deployment
 
 The GitHub Pages workflow publishes the repository root directory, where index.html is located. Commit changes to the main branch and confirm the deployment in the GitHub Actions tab.
+
+### Mapbox basemap setup
+
+In the GitHub repository, open Settings → Secrets and variables → Actions → New repository secret. Name it `MAPBOX_PUBLIC_TOKEN` and paste a public Mapbox token (starts with `pk.`). The Pages deployment workflow creates `data/mapbox-config.json` from that setting before uploading the site. Do not commit a token or use an `sk.` secret token. The deployed public token is visible to browsers by design; restrict it to the Pages URL and approved local development URLs in Mapbox, and monitor usage and charges. If no token is configured, the app displays OpenStreetMap with a status message.
+
+For local testing, create an untracked `data/mapbox-config.json` containing a JSON object with a `publicToken` property set to your public token. Never commit that file. The Mapbox logo is from [Mapbox GL JS](https://github.com/mapbox/mapbox-gl-js/blob/main/src/css/svg/mapboxgl-ctrl-logo.svg); the map includes the required logo and linked text attribution. The mask uses the same local City Limits geometry as validation.
 
 ## 7. Current data model
 
