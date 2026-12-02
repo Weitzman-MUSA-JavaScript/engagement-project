@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library of People · Outdoor Classroom Map</title>
+  <meta name="description" content="A participatory map for hosting and joining outdoor classes at the old Polacca Day School, matched to the site's slope, sun, wind, runoff and facing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#panel">Skip to the controls</a>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Library of People</h1>
+      <p>Outdoor classes at the old Polacca Day School</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="about-btn" class="btn btn-ghost btn-small" type="button">About</button>
+      <div id="account-area" class="account-area"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside id="panel" class="panel" tabindex="-1" aria-label="Controls">
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="tab-teach" aria-controls="view-teach" aria-selected="true"><span data-icon="teach"></span>Teach</button>
+        <button type="button" role="tab" id="tab-learn" aria-controls="view-learn" aria-selected="false" tabindex="-1"><span data-icon="learn"></span>Learn</button>
+        <button type="button" role="tab" id="tab-insights" aria-controls="view-insights" aria-selected="false" tabindex="-1"><span data-icon="insights"></span>Insights</button>
+      </div>
+      <div id="mine" class="mine" aria-live="polite"></div>
+      <section id="view-teach" class="view" role="tabpanel" aria-labelledby="tab-teach"></section>
+      <section id="view-learn" class="view" role="tabpanel" aria-labelledby="tab-learn" hidden>
+        <div class="segmented" role="group" aria-label="Learn">
+          <button type="button" class="seg" id="seg-join" aria-pressed="true">Join a class</button>
+          <button type="button" class="seg" id="seg-ask" aria-pressed="false">Ask for a class</button>
+        </div>
+        <div id="learn-join"></div>
+        <div id="learn-ask" hidden></div>
+      </section>
+      <section id="view-insights" class="view" role="tabpanel" aria-labelledby="tab-insights" hidden></section>
+      <footer class="panel-foot">
+        Studio site analysis · sample data is simulated · <button type="button" class="link-btn" id="sources-btn">Sources</button>
+      </footer>
+    </aside>
+
+    <section class="map-area" aria-label="Site map">
+      <details class="map-settings" id="map-settings">
+        <summary class="ms-summary"><span class="ms-icon" data-icon="layers"></span>Map</summary>
+        <div class="map-settings-body">
+          <span class="base-control" id="base-control" hidden>
+            <label for="base-select">Basemap</label>
+            <select id="base-select"></select>
+          </span>
+          <label for="layer-select">Analysis layer</label>
+          <select id="layer-select">
+            <option value="">None</option>
+            <option value="slope">Slope</option>
+            <option value="sun">Sun</option>
+            <option value="wind">Wind</option>
+            <option value="runoff">Runoff</option>
+            <option value="aspect">Facing (aspect)</option>
+          </select>
+        </div>
+      </details>
+      <div id="map" aria-label="Map of the site. Use the panel for keyboard-friendly lists of everything on the map."></div>
+      <details id="legend-box" class="legend" hidden>
+        <summary class="key-summary">Key</summary>
+        <div id="legend" class="legend-body"></div>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="dialog-body">
+      <h2 id="about-title">About this map</h2>
+      <p><strong>Library of People</strong> imagines the old Polacca Day School, at the foot of First Mesa, as a place where knowledge is shared by making, growing and working together outdoors. This map lets community members host and request outdoor classes. Each class is placed where the site can support it.</p>
+
+      <h3>How places are matched</h3>
+      <p>Each need a host picks maps to one layer of the studio site analysis:</p>
+      <table>
+        <thead><tr><th scope="col">Need</th><th scope="col">Analysis layer</th><th scope="col">Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Ground</td><td>Slope</td><td>Flat ≤ 5% (the studio's planting threshold); gentle ≤ 10%</td></tr>
+          <tr><td>Sun</td><td>Hours of direct sun on 1 December</td><td>Plenty: sunniest quarter of the site; shade: shadiest quarter</td></tr>
+          <tr><td>Wind</td><td>Wind speed on a windy south-west day</td><td>Out of the wind: calmest quarter of the site</td></tr>
+          <tr><td>Rainwater</td><td>Runoff (flow accumulation)</td><td>Avoid: outside the top 10% of flow; receive: above-median flow but outside the main paths</td></tr>
+          <tr><td>Facing</td><td>Aspect</td><td>Within 45° of north or south; nearly level ground counts as either</td></tr>
+        </tbody>
+      </table>
+      <p>A Required need removes every spot that misses it; other needs only change the colour (Great meets every need, OK meets the Required ones). Each class also needs enough connected space for its group.</p>
+
+      <h3>Data sources</h3>
+      <ul>
+        <li><strong>Terrain:</strong> the studio's terrain mesh of the Polacca Wash area around the old Polacca Day School (Rhino model, feet, local coordinates). Slope and aspect are derived from it on a 25 ft grid; runoff is D8 flow accumulation on the depression-filled terrain.</li>
+        <li><strong>Sun:</strong> hours of direct sun on 1 December 2026 (whole day, 5-minute steps, 0.5 m above ground, shading by terrain and buildings in the mesh), from the author's studio sun script on an 11.35 m grid. It is a single winter day, so it is used for every season and time of day in this prototype.</li>
+        <li><strong>Wind:</strong> wind speed on a windy day from the prevailing south-west (10 m/s reference), from the author's studio wind script: a diagnostic mass-consistent wind model with a Winstral shelter index, on a 35 ft grid. It shows spatial patterns, not measured speeds.</li>
+        <li><strong>Contributions</strong> (classes, requests, notes): entered by participants and stored in Cloud Firestore. Entries marked “sample” are simulated for this prototype and are not real community input.</li>
+        <li><strong>Basemaps:</strong> Esri World Imagery (Esri, Maxar, Earthstar Geographics); OpenStreetMap (shown in grey); and a shaded relief made from the terrain mesh. The model is placed on the map from two reference points, so imagery may be off by several metres.</li>
+        <li><strong>Map library</strong>: <a href="https://leafletjs.com">Leaflet</a>.</li>
+      </ul>
+
+      <h3>Data ethics</h3>
+      <p>Knowledge about land and craft in Hopi communities may be culturally sensitive, and how it is shared is for the community to decide. Following the <a href="https://www.gida-global.org/care">CARE Principles for Indigenous Data Governance</a>, this prototype only collects information about places within the mapped site, asks for no home locations, shows your contact details only to hosts of classes you join, and would need community consent and review before real use.</p>
+      <div class="dialog-actions"><button type="button" class="btn btn-primary" data-close>Close</button></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
