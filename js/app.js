@@ -338,7 +338,7 @@ function openForm(pin) {
 }
 function showSaveReceipt(pin) {
   const receipt = document.createElement('section');
-  receipt.className = 'notice';
+  receipt.className = 'notice save-receipt';
   receipt.setAttribute('aria-labelledby', 'receipt-heading');
   receipt.innerHTML = `<h3 id="receipt-heading" tabindex="-1">Practice contribution saved</h3>
     <p>Your contribution is saved to shared demo storage. Reference: <span class="receipt-reference">${esc(pin.id)}</span> · Version ${pin.version}.</p>

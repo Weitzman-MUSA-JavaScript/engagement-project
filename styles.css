@@ -19,13 +19,15 @@
 :root {
   --theme-ink: #2b3337;
   --theme-navy: #294554;
-  --theme-blue: #355e79;
+  --theme-blue: #2e607b;
   --theme-accent: #eac770;
   --theme-accent-hover: #deb65f;
   --theme-warm: #faf1d7;
   --theme-surface: #edf2f4;
   --theme-paper: #fdfbf6;
   --theme-tint: #e2edf2;
+  --theme-sage: #e9efdf;
+  --theme-sage-ink: #435c4b;
   --theme-muted: #52616a;
   --theme-line: #ccd5d7;
   --theme-border: #697d87;
@@ -421,6 +423,15 @@ legend {
   background: #fff4f1;
 }
 
+.save-receipt {
+  border-inline-start-color: var(--theme-sage-ink);
+  background: var(--theme-sage);
+}
+
+.save-receipt h3 {
+  color: var(--theme-sage-ink);
+}
+
 .error-summary h3, .field-error {
   color: var(--theme-error);
 }
@@ -684,7 +695,7 @@ details {
   margin-bottom: 0.4rem;
   border: 1px solid var(--theme-line);
   border-radius: 8px;
-  background: var(--theme-surface);
+  background: var(--theme-sage);
 }
 
 .guide-steps ol {
@@ -699,7 +710,7 @@ details {
 }
 
 .usage-guide li::marker {
-  color: var(--theme-blue);
+  color: var(--theme-sage-ink);
   font-weight: 600;
 }
 
