@@ -453,6 +453,17 @@ fieldset legend {
   transform: rotate(45deg);
 }
 
+.selected-map-marker::after {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 2px;
+  border: 3px solid #a33b20;
+  background: #f2a27d;
+  transform: rotate(45deg);
+}
+
 .legend-idea {
   border-color: #14566a;
   border-radius: 50%;
@@ -573,6 +584,15 @@ fieldset legend {
 
 .idea-actions {
   flex-wrap: wrap;
+}
+
+.panel {
+  min-width: 0;
+}
+
+#map .leaflet-control-attribution {
+  max-width: 100%;
+  white-space: normal;
 }
 
 .idea-card:focus,
