@@ -69,6 +69,8 @@ body {
 }
 
 .rail {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding: 1.4rem 1.25rem;
   overflow-y: auto;
@@ -570,6 +572,12 @@ h1 {
   outline-offset: 2px;
 }
 
+.sample-note {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  font-size: 0.75rem;
+}
+
 @media (width <= 760px) {
   body {
     height: auto;
@@ -603,6 +611,9 @@ h1 {
   }
 
   .rail {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     overflow-y: visible;
     border-right: 0;
     border-top: 1px solid rgb(18 26 22 / 13%);

@@ -1236,3 +1236,20 @@ label.btn:has(+ input:focus-visible) {
   align-self: flex-start;
   padding: 0.5rem 1rem;
 }
+
+.back {
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+  color: #1d5fa8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back::before {
+  content: '\2190\00a0';
+}
+
+.back:hover {
+  text-decoration: underline;
+}
