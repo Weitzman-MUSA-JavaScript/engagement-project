@@ -486,7 +486,7 @@ h1 {
 }
 
 .dot[data-status='fresh'] { background-color: #1f7a4d; }
-.dot[data-status='unknown'] { background-color: rgb(224 165 38 / 50%); }
+.dot[data-status='unknown'] { background-color: rgb(224 165 38 / 35%); }
 .dot[data-status='none'] { background-color: #8a8f96; }
 
 .map-status {
