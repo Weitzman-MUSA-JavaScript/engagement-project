@@ -201,11 +201,39 @@ function validCoordinates(latitude, longitude) {
 }
 
 // The local City Limits polygon is used for both map clicks and street search.
-function ringContains(ring, longitude, latitude) {
-  let inside = false;
+// Cache edge buckets by latitude to keep the first autocomplete search fast.
+const ringCache = new WeakMap();
+
+function indexRing(ring) {
+  const bucketCount = 128;
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+  for (const point of ring) {
+    minLat = Math.min(minLat, point[1]);
+    maxLat = Math.max(maxLat, point[1]);
+  }
+  const span = maxLat - minLat;
+  const buckets = Array.from({ length: bucketCount }, () => []);
+  const bucketFor = (latitude) => Math.max(0, Math.min(bucketCount - 1, Math.floor((latitude - minLat) / (span || 1) * bucketCount)));
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
     const [xi, yi] = ring[i];
     const [xj, yj] = ring[j];
+    const low = bucketFor(Math.min(yi, yj));
+    const high = bucketFor(Math.max(yi, yj));
+    for (let b = low; b <= high; b += 1) {
+      buckets[b].push([xi, yi, xj, yj]);
+    }
+  }
+  const indexed = { minLat, maxLat, buckets, bucketFor };
+  ringCache.set(ring, indexed);
+  return indexed;
+}
+
+function ringContains(ring, longitude, latitude) {
+  const indexed = ringCache.get(ring) || indexRing(ring);
+  if (latitude < indexed.minLat || latitude > indexed.maxLat) return false;
+  let inside = false;
+  for (const [xi, yi, xj, yj] of indexed.buckets[indexed.bucketFor(latitude)]) {
     if ((yi > latitude) !== (yj > latitude)) {
       const crossing = (xj - xi) * (latitude - yi) / (yj - yi) + xi;
       if (longitude < crossing) inside = !inside;
