@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wireframes · Library of People</title>
+<style>
+  body { margin: 0; padding: 28px; background: #fff; color: #333; font: 13px/1.35 system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  .sub { margin: 0 0 20px; color: #666; }
+  .grid { display: grid; grid-template-columns: repeat(2, 640px); gap: 28px; }
+  .frame h2 { margin: 0 0 6px; font-size: 15px; }
+  .screen { display: grid; grid-template-rows: 30px 1fr; height: 430px; border: 2px solid #444; border-radius: 6px; overflow: hidden; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: #444; color: #fff; font-weight: 600; }
+  .body { display: grid; grid-template-columns: 250px 1fr; min-height: 0; }
+  .panel { padding: 8px; border-right: 2px solid #999; overflow: hidden; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); margin: -8px -8px 8px; border-bottom: 2px solid #999; }
+  .tabs span { padding: 6px 0; text-align: center; color: #888; }
+  .tabs .on { border-bottom: 3px solid #222; color: #222; font-weight: 700; }
+  .box { margin-bottom: 6px; padding: 6px; border: 1.5px solid #999; border-radius: 4px; }
+  .box b { display: block; margin-bottom: 3px; }
+  .chips span { display: inline-block; margin: 1px; padding: 1px 6px; border: 1px solid #999; border-radius: 10px; font-size: 11px; }
+  .chips .on { background: #333; color: #fff; }
+  .line { height: 7px; margin: 4px 0; border-radius: 3px; background: #ddd; }
+  .btn { display: inline-block; padding: 3px 8px; border: 1.5px solid #333; border-radius: 4px; font-weight: 600; font-size: 11px; }
+  .btn.dark { background: #333; color: #fff; }
+  .map { position: relative; background: repeating-linear-gradient(45deg, #f3f3f3 0 8px, #ececec 8px 16px); }
+  .zone { position: absolute; border: 2px dashed #555; border-radius: 30% 40% 35% 45%; }
+  .zone.ok { background: rgb(0 0 0 / 18%); }
+  .zone.part { background: rgb(0 0 0 / 8%); }
+  .pin { position: absolute; display: grid; width: 22px; height: 22px; border-radius: 50%; background: #333; color: #fff; font-weight: 700; font-size: 11px; place-items: center; }
+  .note { position: absolute; max-width: 170px; padding: 4px 6px; border: 1.5px solid #c33; border-radius: 4px; background: #fff; color: #a22; font-size: 11px; }
+  .legend { position: absolute; right: 8px; bottom: 8px; padding: 4px 6px; border: 1.5px solid #999; background: #fff; font-size: 10.5px; }
+  .tool { position: absolute; top: 8px; left: 8px; padding: 3px 6px; border: 1.5px solid #999; background: #fff; font-size: 11px; }
+  .num { display: inline-grid; width: 15px; height: 15px; margin-right: 4px; border-radius: 50%; background: #333; color: #fff; font-size: 10px; place-items: center; }
+  .caption { margin-top: 6px; color: #555; }
+</style>
+</head>
+<body>
+<h1>Library of People: wireframes</h1>
+<p class="sub">Desktop layout: side panel with four tabs, map of the site on the right. On phones the map sits above the panel. Red notes explain the interaction.</p>
+<div class="grid">
+
+  <div class="frame">
+    <h2>1. Explore: what's happening, when</h2>
+    <div class="screen">
+      <div class="bar"><span>Library of People</span><span class="btn" style="color:#fff;border-color:#fff">About &amp; data</span></div>
+      <div class="body">
+        <div class="panel">
+          <div class="tabs"><span class="on">Explore</span><span>Teach</span><span>Learn</span><span>Insights</span></div>
+          <div class="chips"><b>Season</b> <span>All</span><span class="on">Spring</span><span>Summer</span><span>Fall</span><span>Winter</span></div>
+          <div class="chips" style="margin-top:4px"><b>Time</b> <span>All day</span><span class="on">Morning</span><span>Midday</span><span>Afternoon</span></div>
+          <div class="box" style="margin-top:8px"><b>Hand-building pots</b>Pottery · Spring morning · 7 joined<br><span class="btn">Show on map</span> <span class="btn dark">Join</span></div>
+          <div class="box"><b>Planting corn</b>Corn · Spring morning · kids<div class="line"></div></div>
+          <div class="box" style="border-style:dashed"><b>Know something about a spot?</b><span class="btn">Leave a note on the map</span></div>
+        </div>
+        <div class="map">
+          <div class="tool">Show analysis: [None ▾]</div>
+          <div class="pin" style="left:120px;top:120px">P</div>
+          <div class="pin" style="left:250px;top:250px">C</div>
+          <div class="pin" style="left:300px;top:90px;background:#777">i</div>
+          <div class="note" style="left:150px;top:160px">Click a pin: class details + Join</div>
+          <div class="note" style="left:200px;top:300px">Note mode: click a spot, tick tags (windier, wet after rain...)</div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Filters by season and time; classes appear as pins and coloured footprints. Notes check the analysis against experience.</p>
+  </div>
+
+  <div class="frame">
+    <h2>2. Teach: describe the class, the map filters live</h2>
+    <div class="screen">
+      <div class="bar"><span>Library of People</span><span></span></div>
+      <div class="body">
+        <div class="panel">
+          <div class="tabs"><span>Explore</span><span class="on">Teach</span><span>Learn</span><span>Insights</span></div>
+          <div class="box"><span class="num">1</span><b style="display:inline">Activity cards</b><div class="chips"><span class="on">Pottery</span><span>Weaving</span><span>Corn</span><span>Dance</span>…</div></div>
+          <div class="box"><span class="num">2</span><b style="display:inline">When</b> <span class="chips"><span class="on">Summer</span><span class="on">Afternoon</span></span></div>
+          <div class="box"><span class="num">3</span><b style="display:inline">Need cards (one per analysis layer)</b>
+            <div class="chips">Ground <span class="on">Flat</span> · Sun <span class="on">Shade</span> · Wind <span class="on">Sheltered</span> · Rain <span class="on">Avoid runoff</span> · Facing <span>Any</span></div>
+            <div>☑ Must have / ☐ nice to have</div></div>
+          <div class="box"><span class="num">4</span><b style="display:inline">Candidate areas</b><div>(A) 0.8 acres · meets every need</div><div>(B) 0.3 acres · must-haves only</div></div>
+          <div class="box"><span class="num">5</span><b style="display:inline">Title, host role</b> <span class="btn dark">Post</span></div>
+        </div>
+        <div class="map">
+          <div class="zone ok" style="left:60px;top:70px;width:140px;height:90px"></div>
+          <div class="zone part" style="left:220px;top:220px;width:120px;height:80px"></div>
+          <div class="pin" style="left:120px;top:105px">A</div>
+          <div class="pin" style="left:270px;top:250px">B</div>
+          <div class="note" style="left:170px;top:20px">Every card change re-runs the filter: dark = meets every need, light = must-haves, blank = misses one</div>
+          <div class="note" style="left:20px;top:330px">Click a dimmed spot: "misses Sun: 10.9 h, needs ≤ 9.9 h"</div>
+          <div class="legend">■ every need ▨ must-haves ▢ booked</div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">The need cards map one-to-one to slope, sun, wind, runoff and aspect, so every candidate area is backed by the studio analysis.</p>
+  </div>
+
+  <div class="frame">
+    <h2>3. Learn: ask for a class</h2>
+    <div class="screen">
+      <div class="bar"><span>Library of People</span><span></span></div>
+      <div class="body">
+        <div class="panel">
+          <div class="tabs"><span>Explore</span><span>Teach</span><span class="on">Learn</span><span>Insights</span></div>
+          <div class="box"><b>Ask for a class</b>What? [Weaving ▾]<div class="chips">When <span class="on">Winter</span><span class="on">Afternoon</span></div><span class="btn dark">Send request</span>
+            <div class="line"></div><i>"Sent! 5 places could host this."</i></div>
+          <div class="box"><b>Request board</b>3 people want Weaving · Winter afternoon<br>5 places could host this <span class="btn">I can teach this</span></div>
+          <div class="box">1 person · Market, summer · <i>no place yet (shade, wind)</i></div>
+        </div>
+        <div class="map">
+          <div class="pin" style="left:140px;top:120px;width:40px;height:40px">3</div>
+          <div class="pin" style="left:280px;top:240px;width:28px;height:28px">1</div>
+          <div class="note" style="left:190px;top:110px">Bubble = requests, placed at the best spot for that activity and time; size = how many people</div>
+          <div class="note" style="left:30px;top:300px">"I can teach this" opens Teach, pre-filled</div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Learners don't need to know the site; their request is checked against it automatically.</p>
+  </div>
+
+  <div class="frame">
+    <h2>4. Insights: for the design team</h2>
+    <div class="screen">
+      <div class="bar"><span>Library of People</span><span></span></div>
+      <div class="body">
+        <div class="panel">
+          <div class="tabs"><span>Explore</span><span>Teach</span><span>Learn</span><span class="on">Insights</span></div>
+          <div class="box"><b>11 classes · 8 requests · 3 gaps · 6 notes</b></div>
+          <div class="box"><b>What the site can't host yet</b>Sun blocks 3 of 3 → add shade<br>Wind blocks 2 of 3 → windbreaks</div>
+          <div class="box"><b>When the site is busy</b>season × time table, shaded by count</div>
+          <div class="box"><b>Notes vs analysis</b>"Windier", but model says calm</div>
+          <div class="box"><span class="btn">Download data</span></div>
+        </div>
+        <div class="map">
+          <div class="zone ok" style="left:90px;top:100px;width:70px;height:50px"></div>
+          <div class="zone ok" style="left:240px;top:200px;width:60px;height:40px"></div>
+          <div class="pin" style="left:200px;top:90px;background:#a22">!</div>
+          <div class="note" style="left:20px;top:300px">Heat = how many classes use each spot; ! = note that disagrees with the analysis</div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Unmet needs become design moves (shade, windbreaks, terraces, drainage) for the phased plan.</p>
+  </div>
+
+</div>
+</body>
+</html>

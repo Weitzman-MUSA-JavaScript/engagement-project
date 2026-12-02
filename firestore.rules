@@ -1,0 +1,60 @@
+rules_version = '2';
+
+// Paste these rules into Firebase console > Firestore Database > Rules.
+// Public: classes, requests, notes (anyone reads; signed-in people add).
+// Private: users (only yourself), joins (the person who joined and the
+// class's host), messages (only the recipient).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function shortText(field, max) {
+      return !(field in request.resource.data) ||
+        (request.resource.data[field] is string && request.resource.data[field].size() <= max);
+    }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /classes/{id} {
+      allow read: if true;
+      allow create: if signedIn() &&
+        (request.resource.data.ownerId == request.auth.uid || request.resource.data.get('demo', false) == true) &&
+        request.resource.data.title is string && request.resource.data.title.size() > 0 &&
+        shortText('title', 80) && shortText('host', 60) && shortText('description', 300) &&
+        request.resource.data.spot.cells.size() <= 400;
+      // Anyone signed in may add one to the join count; nothing else changes.
+      allow update: if signedIn() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['joined']) &&
+        request.resource.data.joined == resource.data.get('joined', 0) + 1;
+    }
+
+    match /requests/{id} {
+      allow read: if true;
+      allow create: if signedIn() && shortText('note', 200);
+    }
+
+    match /notes/{id} {
+      allow read: if true;
+      allow create: if signedIn() && shortText('text', 240) &&
+        request.resource.data.tags is list && request.resource.data.tags.size() <= 7;
+    }
+
+    match /joins/{id} {
+      allow read: if signedIn() &&
+        (resource.data.userId == request.auth.uid || resource.data.hostId == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /messages/{id} {
+      allow read: if signedIn() && resource.data.to == request.auth.uid;
+      allow create: if signedIn();
+      allow update: if signedIn() && resource.data.to == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+    }
+  }
+}
