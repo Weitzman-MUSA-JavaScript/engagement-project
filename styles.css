@@ -481,7 +481,7 @@ fieldset legend {
 
 .intro-photo img {
   display: block;
-  object-fit: cover;
+  object-fit: contain;
   background: #edf3f4;
 }
 
@@ -495,7 +495,7 @@ fieldset legend {
 }
 
 .photo-credit {
-  color: #77838a;
+  color: #53616b;
   font-size: 0.72rem;
 }
 
@@ -504,6 +504,17 @@ fieldset legend {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin: 1rem 0;
+}
+
+.intro-dialog .button {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.intro-dialog :focus-visible {
+  outline: 3px solid #14566a;
+  outline-offset: 3px;
 }
 
 .intro-controls {
@@ -520,7 +531,7 @@ fieldset legend {
 
 .intro-footer {
   margin: 1rem 0 0;
-  color: #7a858b;
+  color: #53616b;
   font-size: 0.72rem;
   text-align: center;
 }
@@ -553,6 +564,7 @@ fieldset legend {
   .intro-topbar,
   .intro-controls {
     align-items: flex-start;
+    flex-wrap: wrap;
   }
 
   .intro-gallery {
@@ -561,7 +573,7 @@ fieldset legend {
 
   .intro-buttons {
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 }
 
