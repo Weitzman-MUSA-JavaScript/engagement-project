@@ -150,16 +150,19 @@
       <div class="section-heading">
         <div>
           <h2 id="map-heading">Explore the Map</h2>
-          <p id="map-instructions">Zoom in and click near an intersection, or find it by street name in the participation panel.</p>
+          <p id="map-instructions">Scroll to zoom, then click near an intersection. Select a circle to explore an existing suggestion.</p>
         </div>
-        <button id="clear-location" class="button button-secondary" type="button">Clear Selection</button>
+        <button id="reset-map" class="button button-secondary" type="button">Reset Map View</button>
       </div>
       <div id="map" role="region" aria-label="Interactive Map of Philadelphia" aria-describedby="map-instructions"></div>
       <div class="map-bottom">
+        <p id="boundary-status" class="map-help" role="status"></p>
         <p class="map-help" id="selection-status" role="status">No location selected yet.</p>
         <div class="map-legend" aria-label="Map Legend">
           <span><span class="legend-symbol legend-selected" aria-hidden="true"></span> Selected Location</span>
           <span><span class="legend-symbol legend-idea" aria-hidden="true"></span> Community Suggestion</span>
+          <span><span class="legend-symbol legend-highlight" aria-hidden="true"></span> Highlighted Idea</span>
+          <span><span class="legend-symbol legend-boundary" aria-hidden="true"></span> Philadelphia City Limits</span>
         </div>
       </div>
     </section>
@@ -167,7 +170,7 @@
     <aside class="sidebar" id="engagement-panel" tabindex="-1" aria-label="Participation Panel">
       <div class="participation-header">
         <p class="eyebrow">Make Your Voice Heard</p>
-        <p>Suggest an intersection where daylighting could improve visibility, safety, and public space. Explore and support ideas from your neighbors.</p>
+        <p>Suggest an intersection or support a community idea.</p>
         <div class="panel-switch" role="group" aria-label="Participation Options">
           <button id="show-suggest" class="panel-toggle" type="button" aria-pressed="true" aria-controls="suggest-panel">Suggest an Intersection</button>
           <button id="show-ideas" class="panel-toggle" type="button" aria-pressed="false" aria-controls="ideas-panel">Community Ideas</button>
@@ -178,7 +181,7 @@
         <p class="muted">Choose an intersection, then tell us what kind of improvement you'd like to see.</p>
         <div id="intersection-search" class="location-search">
           <label for="intersection-query">Find an Intersection</label>
-          <p class="form-note" id="search-help">Start typing one or two street names. Choose an intersection from the suggestions.</p>
+          <p class="form-note" id="search-help">Type street names or click the map.</p>
           <input id="intersection-query" type="search" maxlength="100" role="combobox"
             aria-autocomplete="list" aria-expanded="false" aria-controls="search-results"
             aria-describedby="search-help" autocomplete="off" placeholder="Broad St &amp; Washington Ave">
@@ -253,7 +256,7 @@
 
   <footer class="site-footer">
     <p>Community suggestions are intended to help inform discussion and prioritization. They are not official City of Philadelphia proposals or approvals.</p>
-    <p>Reference data and intervention context: <a href="https://opendataphilly.org/" target="_blank" rel="noreferrer">OpenDataPhilly</a>.</p>
+    <p>Reference data: City of Philadelphia <a href="https://opendataphilly.org/datasets/city-limits/" target="_blank" rel="noreferrer">City Limits</a> and <a href="https://opendataphilly.org/datasets/street-nodes/" target="_blank" rel="noreferrer">Street Nodes</a>.</p>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
