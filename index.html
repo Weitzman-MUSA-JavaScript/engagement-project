@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Help identify Philadelphia intersections that could benefit from daylighting.">
+  <title>Philadelphia Daylighting Ideas</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- INTRODUCTION: Project overview, daylighting background, and local examples. -->
+  <section id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true"
+    aria-labelledby="intro-slide-1-title" hidden>
+    <div class="intro-dialog">
+      <div class="intro-topbar">
+        <p class="eyebrow">Using Tactical Urbanism to Daylight Our Intersections</p>
+        <button id="intro-close" class="button button-secondary" type="button">Skip Introduction</button>
+      </div>
+
+      <div class="intro-slide" id="intro-slide-1" data-intro-slide="0">
+        <div class="intro-copy">
+          <p class="slide-kicker">Page 1 of 3</p>
+          <h2 id="intro-slide-1-title" tabindex="-1">About this Project</h2>
+
+          <p>Help identify intersections in Philadelphia that could benefit from daylighting. Use the map to suggest up to five locations, or support suggestions from your neighbors.</p>
+          <p>Tactical urbanism uses small, often low-cost or temporary changes to streets to test improvements. Your suggestions could help city agencies and local organizations identify places to invest in safer streets and public spaces.</p>
+          <p>In the future, organizations could propose improvements at suggested intersections, subject to city approval. This tool collects suggestions and votes; it does not authorize street changes.</p>
+        </div>
+        <div class="intro-controls">
+          <div class="intro-buttons">
+            <button class="button button-primary" type="button" data-intro-next>Next: What is Daylighting?</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-slide" id="intro-slide-2" data-intro-slide="1" hidden>
+        <div class="intro-copy">
+          <p class="slide-kicker">Page 2 of 3</p>
+          <h2 id="intro-slide-2-title" tabindex="-1">What is Daylighting?</h2>
+          <p>Daylighting is a street-safety strategy that keeps the area near a crosswalk or intersection clear of parked vehicles and other obstructions. Better sightlines can help drivers see people crossing—and help people crossing see approaching traffic.</p>
+
+        </div>
+        <figure class="intro-photo">
+          <img src="images/intro/daylighting-example.jpg" alt="Before and after diagram: parked cars next to the crosswalk narrow the driver's line of sight. Removing parking from 20- and 30-foot areas near the crossing widens the view of pedestrians." loading="lazy" decoding="async">
+          <figcaption>
+            <strong class="photo-caption">Daylighting Example</strong>
+            <span class="photo-credit">Photo Credit: Seattle Department of Transportation.</span>
+          </figcaption>
+        </figure>
+        <div class="intro-controls">
+          <div class="intro-buttons">
+            <button class="button button-secondary" type="button" data-intro-previous>Back: About this Project</button>
+            <button class="button button-primary" type="button" data-intro-next>Next: Examples of Daylighting</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-slide" id="intro-slide-3" data-intro-slide="2" hidden>
+        <div class="intro-copy">
+          <p class="slide-kicker">Page 3 of 3</p>
+          <h2 id="intro-slide-3-title" tabindex="-1">Examples of Daylighting</h2>
+          <p>Explore different types of street improvements that could help keep intersection corners clear. Each must be designed and located to preserve visibility and accessibility.</p>
+
+        </div>
+        <div class="intro-gallery">
+          <figure class="intro-photo">
+            <img src="images/intro/flex-posts-bollards.jpg" alt="White flexible posts line the curbside space beside a marked crosswalk, keeping vehicles away from the corner." loading="lazy" decoding="async">
+            <figcaption>
+              <strong class="photo-caption">Flex Posts at 16th and JFK</strong>
+              <span class="photo-credit">Photo Credit: Google Earth.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <img src="images/intro/painted-curb-extension.jpg" alt="A rounded concrete sidewalk extension projects into the street beside the crosswalk, shortening the crossing distance." loading="lazy" decoding="async">
+            <figcaption>
+              <strong class="photo-caption">Curb Extension at Thompson and Belgrade</strong>
+              <span class="photo-credit">Photo Credit: Google Earth.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <img src="images/intro/bus-bumpout.jpg" alt="A SEPTA bus stops alongside a widened sidewalk as a passenger boards from the curb." loading="lazy" decoding="async">
+            <figcaption>
+              <strong class="photo-caption">Bus Bumpout on Germantown Ave</strong>
+              <span class="photo-credit">Photo Credit: OTIS.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <img src="images/intro/planters.jpg" alt="Low planters line the roadway near the crosswalk, occupying space at the curb while pedestrians cross the street." loading="lazy" decoding="async">
+            <figcaption>
+              <strong class="photo-caption">Planters at 2nd and Market</strong>
+              <span class="photo-credit">Photo Credit: OTIS.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <img src="images/intro/green-stormwater-infrastructure.jpg" alt="A planted stormwater bed occupies a curb extension next to a stop sign and marked crosswalk." loading="lazy" decoding="async">
+            <figcaption>
+              <strong class="photo-caption">Green Stormwater Infrastructure at Thompson and Columbia</strong>
+              <span class="photo-credit">Photo Credit: Google Earth.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <img src="images/intro/bike-parking-indego.jpg" alt="Blue bike-share docks occupy curbside street space beside the crosswalk, with white posts separating them from traffic." loading="lazy" decoding="async">
+            <figcaption>
+              <strong class="photo-caption">Bike Parking / IndeGo Station at 15th and South</strong>
+              <span class="photo-credit">Photo Credit: Google Earth.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <img src="images/intro/public-art-paint.jpg" alt="Overhead view of colorful painted areas extending the corners around four marked crosswalks." loading="lazy" decoding="async">
+            <figcaption>
+              <strong class="photo-caption">Public Art at 20th and Catharine</strong>
+              <span class="photo-credit">Photo Credit: Google Earth.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <img src="images/intro/streetery.jpg" alt="A red curbside dining enclosure with tables, chairs and built-in planters." loading="lazy" decoding="async">
+            <figcaption>
+              <strong class="photo-caption">Streetery Design at LOVE Park</strong>
+              <span class="photo-credit">Photo Credit: Davis Cuffe/Billy Penn.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="intro-controls">
+          <div class="intro-buttons">
+            <button class="button button-secondary" type="button" data-intro-previous>Back: What is Daylighting?</button>
+            <button class="button button-primary" type="button" data-intro-finish>Explore the Map!</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="intro-footer">You can reopen this introduction at any time using the “What is this Project?” button.</p>
+    </div>
+  </section>
+
+  <a class="skip-link" href="#engagement-panel">Skip to Participation Panel</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-copy">
+        <p class="eyebrow">Incorporating Tactical Urbanism into Planning for Safer Streets</p>
+        <h1>Help Make Philadelphia's Intersections Safer!</h1>
+      </div>
+      <button id="open-intro" class="button button-header" type="button">What is this Project?</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-section" aria-labelledby="map-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="map-heading">Explore the Map</h2>
+          <p id="map-instructions">Scroll to zoom, then click near an intersection. You can also search by street name or browse Community Ideas without using the map.</p>
+        </div>
+        <button id="reset-map" class="button button-secondary" type="button">Reset Map View</button>
+      </div>
+      <div id="map" role="region" aria-label="Interactive Map of Philadelphia" aria-describedby="map-instructions"></div>
+      <div class="map-bottom">
+        <p id="basemap-status" class="map-help" role="status"></p>
+        <p id="boundary-status" class="map-help" role="status"></p>
+        <p class="map-help" id="selection-status" role="status">No location selected yet.</p>
+        <div class="map-legend" aria-label="Map Legend">
+          <span><span class="legend-symbol legend-selected" aria-hidden="true"></span> Selected Location</span>
+          <span><span class="legend-symbol legend-idea" aria-hidden="true"></span> Community Suggestion</span>
+          <span><span class="legend-symbol legend-highlight" aria-hidden="true"></span> Highlighted Idea</span>
+          <span><span class="legend-symbol legend-boundary" aria-hidden="true"></span> Philadelphia City Limits (shaded outside)</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar" id="engagement-panel" tabindex="-1" aria-label="Participation Panel">
+      <div class="participation-header">
+        <p class="eyebrow">Make Your Voice Heard</p>
+        <p>Suggest an intersection or support a community idea.</p>
+        <div class="panel-switch" role="group" aria-label="Participation Options">
+          <button id="show-suggest" class="panel-toggle" type="button" aria-pressed="true" aria-controls="suggest-panel">Suggest an Intersection</button>
+          <button id="show-ideas" class="panel-toggle" type="button" aria-pressed="false" aria-controls="ideas-panel">Community Ideas</button>
+        </div>
+      </div>
+      <section class="panel" id="suggest-panel" aria-labelledby="suggest-heading">
+        <h2 id="suggest-heading">Suggest an Intersection</h2>
+        <p class="muted">Choose an intersection, then tell us what kind of improvement you'd like to see.</p>
+        <div id="intersection-search" class="location-search">
+          <label for="intersection-query">Find an Intersection</label>
+          <p class="form-note" id="search-help">Type street names or click the map.</p>
+          <input id="intersection-query" type="search" maxlength="100" role="combobox"
+            aria-autocomplete="list" aria-expanded="false" aria-controls="search-results"
+            aria-describedby="search-help location-error" autocomplete="off" placeholder="Broad St &amp; Washington Ave">
+          <ul id="search-results" class="search-results" role="listbox" aria-label="Matching Intersections" hidden></ul>
+          <p id="search-status" class="status" role="status"></p>
+          <p id="location-error" class="field-error" hidden></p>
+        </div>
+        <div class="location-summary">
+          <p id="form-selection">No location selected yet.</p>
+          <button id="clear-form-location" class="button button-secondary" type="button">Clear Selection</button>
+        </div>
+        <form id="suggestion-form">
+          <label for="intersection-name">Intersection or Location Name <span class="optional">(optional)</span></label>
+          <input id="intersection-name" name="title" maxlength="120" placeholder="e.g. Broad St &amp; Washington Ave">
+
+          <fieldset id="intervention-options" aria-describedby="intervention-help intervention-error">
+            <legend>What Kind of Intervention Would You Like to See?</legend>
+            <p id="intervention-help" class="form-note">Choose one to six options.</p>
+            <p id="intervention-count" class="intervention-count" role="status">0 of 6 selected.</p>
+            <p id="intervention-error" class="field-error" hidden></p>
+            <label class="check-row"><input type="checkbox" name="intervention" aria-describedby="intervention-error" value="Flex posts"> Flex Posts / Bollards</label>
+            <label class="check-row"><input type="checkbox" name="intervention" aria-describedby="intervention-error" value="Curb extension"> Curb Extension</label>
+            <label class="check-row"><input type="checkbox" name="intervention" aria-describedby="intervention-error" value="Bus Bulb"> Bus Bumpout</label>
+            <label class="check-row"><input type="checkbox" name="intervention" aria-describedby="intervention-error" value="Planters"> Planters</label>
+            <label class="check-row"><input type="checkbox" name="intervention" aria-describedby="intervention-error" value="GSI"> Green Stormwater Infrastructure</label>
+            <label class="check-row"><input type="checkbox" name="intervention" aria-describedby="intervention-error" value="Bike parking or bikeshare"> Bike Parking / IndeGo Station</label>
+            <label class="check-row"><input type="checkbox" name="intervention" aria-describedby="intervention-error" value="Public art or paint"> Public Art / Paint</label>
+            <label class="check-row"><input type="checkbox" name="intervention" aria-describedby="intervention-error" value="Streetery"> Streetery</label>
+            <label class="check-row"><input type="checkbox" name="intervention" aria-describedby="intervention-error" value="Other"> Other / Not Sure</label>
+          </fieldset>
+
+          <label for="description">Why Should this Intersection be Daylighted? <span class="optional">(optional)</span></label>
+          <textarea id="description" name="description" rows="3" maxlength="500" placeholder="For example: drivers frequently park close to the crosswalk, making it difficult to see people crossing."></textarea>
+
+          <fieldset class="residency-fieldset">
+            <legend>Residency Information</legend>
+            <label for="home-address">Home Address <span class="optional">(optional)</span></label>
+            <input id="home-address" name="homeAddress" type="text" maxlength="250"
+              autocomplete="street-address" aria-describedby="address-privacy address-error" placeholder="Street address, Philadelphia, PA">
+
+            <label class="check-row consent-row" for="address-consent">
+              <input id="address-consent" name="addressConsent" type="checkbox" aria-describedby="address-privacy address-error">
+              I consent to store this address privately for possible future neighborhood-proximity analysis by authorized project planners.
+            </label>
+            <p id="address-error" class="field-error" hidden></p>
+            <p class="privacy-note" id="address-privacy">Your home address is optional. If you provide one and consent, it is stored separately from the public suggestion and is not shown on the public map or idea cards. Planner access is not currently enabled. Firebase project administrators may also access database records.</p>
+          </fieldset>
+
+          <p class="form-note">You can submit up to five suggestions from this browser. Please do not include personal or sensitive information in the public description.</p>
+          <button id="submit-suggestion" class="button button-primary" type="submit" disabled>Submit Suggestion</button>
+          <p id="form-status" class="status" role="status" tabindex="-1"></p>
+        </form>
+      </section>
+
+      <section class="panel ideas-panel" id="ideas-panel" aria-labelledby="ideas-heading" hidden>
+        <div class="ideas-heading">
+          <div>
+            <h2 id="ideas-heading">Community Ideas</h2>
+            <p class="muted">Support a location you'd like to see improved.</p>
+          </div>
+          <span id="idea-count" class="count" role="status" aria-label="Community suggestions">0</span>
+        </div>
+        <p id="vote-status" class="status" role="status"></p>
+        <div id="ideas-list" class="ideas-list">
+          <p class="muted">Connecting to the community database…</p>
+        </div>
+      </section>
+
+      <section class="panel future-panel">
+        <h2>Future Capability</h2>
+        <p class="muted">While Philadelphia does not yet have a comprehensive tactical urbanism permitting guide like Atlanta's, organizations can already apply to install a bike corral using the City's <a href="https://www.phila.gov/media/20250918111518/OTIS-bike-corral-application.pdf">Bike Corral Guidelines and Application (PDF)</a>.</p>
+        <p class="muted">In the future, this box could link to a permitting website where organizations can apply to implement one of the daylighting ideas suggested on the map!</p>
+        <p class="muted">To see how this could work, explore <a href="https://www.atlantaga.gov/home/showdocument?id=59856&amp;t=638282859229357017">Atlanta's Tactical Urbanism Guide (PDF)</a>.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Community suggestions are intended to help inform discussion and prioritization. They are not official City of Philadelphia proposals or approvals.</p>
+    <p>Reference data: City of Philadelphia <a href="https://metadata.phila.gov/#home/datasetdetails/5543868820583086178c4f89/" target="_blank" rel="noreferrer">City Limits</a> and <a href="https://opendataphilly.org/datasets/street-nodes/" target="_blank" rel="noreferrer">Street Nodes</a>.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .DS_Store
+.env
+
+# Local public Mapbox configuration (generated during Pages deployment)
+data/mapbox-config.json

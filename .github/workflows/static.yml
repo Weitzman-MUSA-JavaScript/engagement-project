@@ -33,10 +33,15 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Pages
         uses: actions/configure-pages@v6
+      - name: Configure public Mapbox token for deployed site
+        env:
+          MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+        run: |
+          node -e 'const token = process.env.MAPBOX_PUBLIC_TOKEN || ""; if (token && !token.startsWith("pk.")) throw new Error("Expected a public Mapbox token"); require("fs").writeFileSync("data/mapbox-config.json", JSON.stringify({publicToken: token}));'
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          # Upload entire repository
+          # The website files now live in the repository root.
           path: '.'
       - name: Deploy to GitHub Pages
         id: deployment
