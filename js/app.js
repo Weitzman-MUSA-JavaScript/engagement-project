@@ -121,6 +121,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 const ideasLayer = L.layerGroup().addTo(map);
 let selectedMarker = null;
 let selectedCoordinates = null;
+let autoLocationName = '';
 let unsubscribeIdeas = null;
 
 const form = document.querySelector('#suggestion-form');
@@ -203,13 +204,21 @@ function selectLocation(latitude, longitude, name = '') {
   const locationText = name || latitude.toFixed(5) + ', ' + longitude.toFixed(5);
   selectionStatus.textContent = 'Selected location: ' + locationText + '.';
   formSelection.textContent = selectionStatus.textContent;
-  if (name) form.elements.title.value = name.slice(0, 120);
+  if (name) {
+    autoLocationName = name.slice(0, 120);
+    form.elements.title.value = autoLocationName;
+  } else if (autoLocationName && form.elements.title.value === autoLocationName) {
+    form.elements.title.value = '';
+    autoLocationName = '';
+  }
   updateSubmitButton();
   return true;
 }
 
 function clearSelectedLocation() {
   selectedCoordinates = null;
+  if (autoLocationName && form.elements.title.value === autoLocationName) form.elements.title.value = '';
+  autoLocationName = '';
 
   if (selectedMarker) {
     map.removeLayer(selectedMarker);
@@ -241,7 +250,7 @@ function selectFoundLocation(latitude, longitude, name = '') {
 searchForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const query = searchInput.value.trim();
-  if (!query) return;
+  if (!query || searchButton.disabled) return;
   searchResults.replaceChildren();
   searchResults.hidden = true;
   if (!/\s(?:and|&)\s/i.test(query)) {
@@ -270,7 +279,7 @@ searchForm.addEventListener('submit', async (event) => {
       .filter((candidate) => validCoordinates(candidate.location?.y, candidate.location?.x))
       .filter((candidate) => {
         const type = candidate.attributes?.Addr_type;
-        return type ? /intersection/i.test(type) : /\s(?:and|&)\s/i.test(candidate.address || '');
+        return type ? /intersection|streetint/i.test(type) : /\s(?:and|&)\s/i.test(candidate.address || '');
       });
     if (candidates.length === 0) {
       searchStatus.textContent = 'No matching intersections found. Try full street names, use the map, or enter coordinates.';
@@ -501,8 +510,9 @@ function makeIdeaCard(idea) {
   voteButton.dataset.action = 'vote';
   voteButton.disabled = votedIdeas.has(idea.id) || pendingVotes.has(idea.id);
   voteButton.textContent = votedIdeas.has(idea.id) ? 'Supported' : pendingVotes.has(idea.id) ? 'Saving…' : 'Support this Idea';
-  voteButton.setAttribute('aria-label', 'Support this Idea: ' + title.textContent);
+  voteButton.setAttribute('aria-label', voteButton.textContent + ': ' + title.textContent);
   voteButton.addEventListener('click', async () => {
+    if (pendingVotes.has(idea.id) || votedIdeas.has(idea.id)) return;
     pendingVotes.add(idea.id);
     voteButton.disabled = true;
     voteButton.textContent = 'Saving…';
