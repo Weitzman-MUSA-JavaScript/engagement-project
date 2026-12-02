@@ -738,6 +738,12 @@ fieldset legend {
   text-align: center;
 }
 
+@media (height <= 650px) {
+  .map-section {
+    position: static;
+  }
+}
+
 @media (width <= 900px) {
   .layout {
     grid-template-columns: 1fr;
