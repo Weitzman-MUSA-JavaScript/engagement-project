@@ -474,7 +474,7 @@ fieldset legend {
   height: 0;
   width: 1.25rem;
   border: 0;
-  border-top: 3px dashed #263b73;
+  border-top: 3px solid #263b73;
 }
 
 .idea-highlighted {
@@ -483,6 +483,7 @@ fieldset legend {
   background: #f2f5ff;
 }
 
+#basemap-status:empty,
 #boundary-status:empty {
   display: none;
 }
@@ -801,4 +802,14 @@ fieldset legend {
     align-items: flex-start;
     flex-wrap: wrap;
   }
+}
+.mapbox-brand {
+  display: block;
+  background: rgb(255 255 255 / 90%);
+  border-radius: 3px;
+  padding: 2px;
+}
+
+.mapbox-brand img {
+  display: block;
 }
