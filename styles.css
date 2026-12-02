@@ -7,7 +7,7 @@
   color: #17212b;
   background: #f3f5f7;
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizelegibility;
 }
 
 body {
@@ -131,10 +131,6 @@ h1 {
 
 .panel {
   padding: 1rem;
-}
-
-.panel > p:last-child {
-  margin-bottom: 0;
 }
 
 label,
@@ -369,6 +365,10 @@ fieldset legend {
   margin-bottom: 0.35rem;
 }
 
+.panel > p:last-child {
+  margin-bottom: 0;
+}
+
 /* First-visit introduction */
 .intro-overlay {
   position: fixed;
@@ -525,7 +525,7 @@ fieldset legend {
   text-align: center;
 }
 
-@media (max-width: 900px) {
+@media (width <= 900px) {
   .layout {
     grid-template-columns: 1fr;
   }
@@ -540,7 +540,7 @@ fieldset legend {
   }
 }
 
-@media (max-width: 560px) {
+@media (width <= 560px) {
   .intro-overlay {
     padding: 0.5rem;
   }
@@ -565,7 +565,7 @@ fieldset legend {
   }
 }
 
-@media (max-width: 480px) {
+@media (width <= 480px) {
   .header-inner,
   .layout,
   .site-footer {

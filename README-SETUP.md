@@ -1,6 +1,6 @@
 # Philadelphia Daylighting Ideas — app setup
 
-The working website is in this folder (`Engagement Project/` in the repository).
+The website files are located in the repository root directory.
 
 ## What this app does
 
@@ -84,7 +84,7 @@ The 1/4-mile response is self-reported. The app does not currently geocode addre
 
 ## 6. GitHub Pages deployment
 
-The repository's Pages workflow is configured to publish this `Engagement Project/` folder. Commit changes to the repository's `main` branch and confirm the deployment in the GitHub Actions tab.
+The GitHub Pages workflow publishes the repository root directory, where index.html is located. Commit changes to the main branch and confirm the deployment in the GitHub Actions tab.
 
 ## 7. Current data model
 
