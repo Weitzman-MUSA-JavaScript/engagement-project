@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// Source: Claude Opus 5.5
+// Anyone can add a log or a request, but only in the shape the site sends.
+// Anyone can read input that isn't hidden. Only a signed-in planner can
+// read hidden input or hide something, and nothing can be deleted.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function planner() {
+      return request.auth != null;
+    }
+
+    // A planner can change the hidden flag and nothing else.
+    function onlyHiding() {
+      return planner() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hidden']) &&
+        request.resource.data.hidden is bool;
+    }
+
+    match /logs/{id} {
+      allow read: if resource.data.hidden == false || planner();
+      allow update: if onlyHiding();
+      allow create: if request.resource.data.keys().hasOnly(['storeId', 'fresh', 'items', 'takes', 'mode', 'time', 'hidden', 'createdAt']) &&
+        request.resource.data.keys().hasAll(['storeId', 'fresh', 'items', 'takes', 'mode', 'time', 'hidden', 'createdAt']) &&
+        request.resource.data.storeId is string &&
+        request.resource.data.storeId.matches('store-[0-9]+') &&
+        request.resource.data.fresh in ['yes', 'no'] &&
+        request.resource.data.items is list &&
+        request.resource.data.items.hasOnly(['meat', 'milk', 'eggs']) &&
+        request.resource.data.takes is list &&
+        request.resource.data.takes.hasOnly(['snap', 'wic']) &&
+        request.resource.data.mode in ['car', 'bus', 'walk', 'bike', 'ride', 'other'] &&
+        request.resource.data.time in ['under15', 'to30', 'to60', 'over60'] &&
+        request.resource.data.hidden == false &&
+        request.resource.data.createdAt is string;
+    }
+
+    // Requests have to land inside the Harris County area.
+    match /requests/{id} {
+      allow read: if resource.data.hidden == false || planner();
+      allow update: if onlyHiding();
+      allow create: if request.resource.data.keys().hasOnly(['lat', 'lon', 'hood', 'hidden', 'createdAt']) &&
+        request.resource.data.keys().hasAll(['lat', 'lon', 'hood', 'hidden', 'createdAt']) &&
+        request.resource.data.lat is number &&
+        request.resource.data.lat > 29.4 && request.resource.data.lat < 30.3 &&
+        request.resource.data.lon is number &&
+        request.resource.data.lon > -96.0 && request.resource.data.lon < -94.8 &&
+        request.resource.data.hood is string &&
+        request.resource.data.hood.size() < 100 &&
+        request.resource.data.hidden == false &&
+        request.resource.data.createdAt is string;
+    }
+  }
+}
