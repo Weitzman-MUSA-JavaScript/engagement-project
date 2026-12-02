@@ -1065,7 +1065,6 @@ function renderIdeas(ideas) {
   ideaMarkers.clear();
   ideasList.replaceChildren();
   ideaCount.textContent = String(ideas.length);
-  ideaCount.setAttribute('aria-label', ideas.length + ' community suggestions');
 
   if (ideas.length === 0) {
     const emptyMessage = document.createElement('p');
@@ -1078,7 +1077,7 @@ function renderIdeas(ideas) {
   ideas.forEach((idea) => {
     if (validCoordinates(idea.lat, idea.lng)) {
       const marker = L.circleMarker([idea.lat, idea.lng], {
-        radius: Math.min(10 + Math.sqrt(Math.max(0, Number(idea.upvotes) || 0)), 20),
+        radius: Math.min(12 + Math.sqrt(Math.max(0, Number(idea.upvotes) || 0)), 20),
         bubblingMouseEvents: false,
         color: '#14566a',
         weight: 3,
