@@ -9,6 +9,8 @@ import {
 const PHILADELPHIA_CENTER = [39.9526, -75.1636];
 const INTERSECTIONS_PATH = './data/intersections.json';
 const MAX_SEARCH_RESULTS = 8;
+const SNAP_DISTANCE_METERS = 40;
+const MIN_SNAP_ZOOM = 16;
 const MAX_IDEAS_PER_BROWSER = 5;
 const MAX_INTERVENTION_TYPES = 6;
 const INTRO_SEEN_KEY = 'daylighting-intro-seen-v2';
@@ -122,6 +124,8 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 const ideasLayer = L.layerGroup().addTo(map);
 let selectedMarker = null;
 let selectedCoordinates = null;
+let mapSelectionRequest = 0;
+let mapSelectionPending = false;
 let autoLocationName = '';
 let unsubscribeIdeas = null;
 
@@ -164,7 +168,10 @@ function setFormStatus(message, isError = false) {
 
 function switchPanel(panel) {
   const showingIdeas = panel === 'ideas';
-  if (showingIdeas) closeIntersectionDropdown();
+  if (showingIdeas) {
+    cancelMapSelection();
+    closeIntersectionDropdown();
+  }
   suggestPanel.hidden = showingIdeas;
   ideasPanel.hidden = !showingIdeas;
   showSuggest.setAttribute('aria-pressed', String(!showingIdeas));
@@ -175,7 +182,7 @@ showSuggest.addEventListener('click', () => switchPanel('suggest'));
 showIdeas.addEventListener('click', () => switchPanel('ideas'));
 
 function updateSubmitButton() {
-  submitButton.disabled = !sessionReady || !selectedCoordinates || submitting;
+  submitButton.disabled = !sessionReady || !selectedCoordinates || submitting || mapSelectionPending;
 }
 
 function validCoordinates(latitude, longitude) {
@@ -215,7 +222,17 @@ function selectLocation(latitude, longitude, name = '') {
   return true;
 }
 
+function cancelMapSelection() {
+  mapSelectionRequest += 1;
+  if (mapSelectionPending) {
+    mapSelectionPending = false;
+    selectionStatus.textContent = formSelection.textContent;
+    updateSubmitButton();
+  }
+}
+
 function clearSelectedLocation() {
+  cancelMapSelection();
   resetIntersectionSearch();
   selectedCoordinates = null;
   if (autoLocationName && form.elements.title.value === autoLocationName) form.elements.title.value = '';
@@ -231,10 +248,50 @@ function clearSelectedLocation() {
   updateSubmitButton();
 }
 
-map.on('click', (event) => {
+function mapSelectionMessage(message) {
+  selectionStatus.textContent = selectedCoordinates
+    ? message + ' Current selection unchanged.'
+    : message;
+}
+
+map.on('click', async (event) => {
+  if (submitting) return;
+  cancelMapSelection();
+  if (map.getZoom() < MIN_SNAP_ZOOM) {
+    mapSelectionMessage('Zoom in closer to select an intersection.');
+    return;
+  }
+
   switchPanel('suggest');
   resetIntersectionSearch();
-  selectLocation(event.latlng.lat, event.latlng.lng);
+  const request = ++mapSelectionRequest;
+  mapSelectionPending = true;
+  updateSubmitButton();
+  selectionStatus.textContent = 'Finding the nearest intersection…';
+
+  try {
+    await loadIntersectionIndex();
+    if (request !== mapSelectionRequest) return;
+    const nearest = findNearestIntersection(snapNodes, event.latlng.lat, event.latlng.lng);
+    if (!nearest) {
+      mapSelectionMessage('No named intersection within 40 meters. Click closer to an intersection or search by street name.');
+      return;
+    }
+    if (selectLocation(nearest.lat, nearest.lng, nearest.name)) {
+      searchInput.value = nearest.name;
+      setFormStatus('');
+    }
+  } catch (error) {
+    console.warn('Could not select an intersection:', error);
+    if (request === mapSelectionRequest) {
+      mapSelectionMessage('Could not load intersection data. Click again or try street-name search.');
+    }
+  } finally {
+    if (request === mapSelectionRequest) {
+      mapSelectionPending = false;
+      updateSubmitButton();
+    }
+  }
 });
 
 clearButton.addEventListener('click', clearSelectedLocation);
@@ -251,6 +308,7 @@ function selectFoundLocation(latitude, longitude, name = '') {
 
 // Local, searchable copy of Philadelphia's Street Nodes dataset.
 let intersectionIndex = null;
+let snapNodes = [];
 let indexPromise = null;
 let dropdownMatches = [];
 let activeOption = -1;
@@ -285,6 +343,7 @@ function buildIntersectionIndex(data) {
   const columns = ['node_id', 'name', 'lat', 'lng'].map((column) => data.columns.indexOf(column));
   if (columns.some((column) => column < 0)) throw new Error('Intersection dataset columns are missing.');
   const groups = new Map();
+  const nodes = [];
   for (const row of data.intersections) {
     if (!Array.isArray(row)) continue;
     const [id, name, lat, lng] = columns.map((column) => row[column]);
@@ -294,6 +353,7 @@ function buildIntersectionIndex(data) {
     const key = [...sides].sort().join(' & ');
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push({ id, name, lat, lng, sides });
+    nodes.push({ id, name: displayIntersection(name), lat, lng });
   }
   const index = [];
   for (const rows of groups.values()) {
@@ -314,7 +374,32 @@ function buildIntersectionIndex(data) {
     });
   }
   if (index.length === 0) throw new Error('No usable intersections in the dataset.');
-  return index;
+  return { index, nodes };
+}
+
+// Haversine distance in meters; both map clicks and nodes use WGS84 coordinates.
+function intersectionDistance(latA, lngA, latB, lngB) {
+  const radians = Math.PI / 180;
+  const deltaLat = (latB - latA) * radians;
+  const deltaLng = (lngB - lngA) * radians;
+  const a = Math.sin(deltaLat / 2) ** 2 +
+    Math.cos(latA * radians) * Math.cos(latB * radians) * Math.sin(deltaLng / 2) ** 2;
+  return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function findNearestIntersection(nodes, latitude, longitude) {
+  let nearest = null;
+  let nearestDistance = SNAP_DISTANCE_METERS;
+  for (const node of nodes) {
+    // Cheap bounding check avoids unnecessary distance calculations.
+    if (Math.abs(node.lat - latitude) > 0.001 || Math.abs(node.lng - longitude) > 0.001) continue;
+    const distance = intersectionDistance(latitude, longitude, node.lat, node.lng);
+    if (distance <= nearestDistance) {
+      nearest = node;
+      nearestDistance = distance;
+    }
+  }
+  return nearest;
 }
 
 function loadIntersectionIndex() {
@@ -326,7 +411,9 @@ function loadIntersectionIndex() {
         return response.json();
       })
       .then((data) => {
-        intersectionIndex = buildIntersectionIndex(data);
+        const { index, nodes } = buildIntersectionIndex(data);
+        intersectionIndex = index;
+        snapNodes = nodes;
         return intersectionIndex;
       })
       .finally(() => { indexPromise = null; });
@@ -394,7 +481,8 @@ function setActiveOption(index) {
 }
 
 function chooseIntersection(location) {
-  if (!location) return;
+  if (!location || submitting) return;
+  cancelMapSelection();
   if (selectFoundLocation(location.lat, location.lng, location.name)) {
     closeIntersectionDropdown();
     searchInput.value = location.label;
@@ -440,11 +528,12 @@ async function updateIntersectionMatches() {
     renderIntersectionMatches(findIntersectionMatches(index, searchInput.value));
   } catch (error) {
     console.warn('Could not load local intersections:', error);
-    if (searchRequested) searchStatus.textContent = 'Could not load intersections. Type again to retry or select a location on the map.';
+    if (searchRequested) searchStatus.textContent = 'Could not load intersections. Type again to retry or click a named intersection on the map.';
   }
 }
 
 searchInput.addEventListener('input', () => {
+  cancelMapSelection();
   if (selectedCoordinates) {
     const query = searchInput.value;
     clearSelectedLocation();
@@ -573,7 +662,7 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
-  if (submitting || !sessionReady) return;
+  if (submitting || !sessionReady || mapSelectionPending) return;
   submitting = true;
   updateSubmitButton();
   submitButton.textContent = 'Submitting…';
