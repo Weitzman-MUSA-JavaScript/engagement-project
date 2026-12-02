@@ -176,16 +176,15 @@
       <section class="panel" id="suggest-panel" aria-labelledby="suggest-heading">
         <h2 id="suggest-heading">Suggest an Intersection</h2>
         <p class="muted">Choose an intersection, then tell us what kind of improvement you'd like to see.</p>
-        <form id="intersection-search" class="location-search">
+        <div id="intersection-search" class="location-search">
           <label for="intersection-query">Find an Intersection</label>
-          <p class="form-note" id="search-help">Enter two street names, such as Broad St &amp; Washington Ave. Search uses Philadelphia's public Street Nodes data. Do not enter a home address.</p>
-          <div class="search-row">
-            <input id="intersection-query" type="search" maxlength="100" required aria-describedby="search-help" placeholder="Broad St &amp; Washington Ave">
-            <button class="button button-secondary" type="submit" id="search-intersection">Search</button>
-          </div>
+          <p class="form-note" id="search-help">Start typing one or two street names. Choose an intersection from the suggestions.</p>
+          <input id="intersection-query" type="search" maxlength="100" role="combobox"
+            aria-autocomplete="list" aria-expanded="false" aria-controls="search-results"
+            aria-describedby="search-help" autocomplete="off" placeholder="Broad St &amp; Washington Ave">
+          <ul id="search-results" class="search-results" role="listbox" aria-label="Matching Intersections" hidden></ul>
           <p id="search-status" class="status" role="status"></p>
-          <ul id="search-results" class="search-results" aria-label="Matching Intersections" hidden></ul>
-        </form>
+        </div>
         <div class="location-summary">
           <p id="form-selection">No location selected yet.</p>
           <button id="clear-form-location" class="button button-secondary" type="button">Clear Selection</button>
