@@ -477,6 +477,13 @@ fieldset legend {
   font-size: 0.88rem;
 }
 
+.location-summary p {
+  margin-bottom: 0.5rem;
+  color: #20343d;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
 .participation-header p:not(.eyebrow) {
   color: #394a53;
   font-size: 0.9rem;
@@ -562,13 +569,6 @@ fieldset legend {
 
 .location-summary {
   background: #f2f7f8;
-}
-
-.location-summary p {
-  margin-bottom: 0.5rem;
-  color: #20343d;
-  font-size: 0.88rem;
-  overflow-wrap: anywhere;
 }
 
 .panel > p:last-child {
