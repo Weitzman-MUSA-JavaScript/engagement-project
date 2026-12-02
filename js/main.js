@@ -1,33 +1,513 @@
-import { getBuildings } from './buildings.js';
+import { getRail } from './rail.js';
+import { isFirebaseConfigured } from './firebase-config.js';
+import {
+  connectFirebase,
+  listenToStationSignals,
+  submitStationSignal,
+} from './firebase-client.js';
+
+const stationSearchForm = document.querySelector('#station-search-form');
+const stationSearchInput = document.querySelector('#station-search');
+const stationOptions = document.querySelector('#station-options');
+const searchFeedback = document.querySelector('#search-feedback');
+const stationPanel = document.querySelector('#station-panel');
+const backButton = document.querySelector('#back-button');
+const stationName = document.querySelector('#station-name');
+const stationCodes = document.querySelector('#station-codes');
+const signalCard = document.querySelector('#signal-card');
+const signalTitle = document.querySelector('#signal-title');
+const reportButton = document.querySelector('#report-button');
+const reportFeedback = document.querySelector('#report-feedback');
+const signalSummary = document.querySelector('#signal-summary');
+const activityBars = document.querySelector('#activity-bars');
+const activityTimeLabels = document.querySelector('#activity-time-labels');
+const activitySummary = document.querySelector('#activity-summary');
+const activityUpdated = document.querySelector('#activity-updated');
+const prototypeNote = document.querySelector('#prototype-note');
+
+const activityBucketMs = 15 * 60 * 1000;
+const chartWindowMs = 6 * 60 * 60 * 1000;
+const chartBucketCount = chartWindowMs / activityBucketMs + 1;
+const defaultMapCamera = {
+  center: [103.8, 1.350],
+  zoom: 11,
+  bearing: 0,
+  pitch: 0,
+};
+
 const map = new mapboxgl.Map({
-    accessToken: 'pk.eyJ1IjoieWp0aSIsImEiOiJjbXR1amNmYm0wbDYxMndvaXN4eTJvMDRkIn0.bNNFtykpp1aHpvlsFUJ3YA',
-    container: 'map', 
-    style: 'mapbox://styles/yjti/cmvfktv2g00jl01s81f3df35r',
-    center: [103.8, 1.350], 
-    zoom: 10.5
+  accessToken: 'pk.eyJ1IjoieWp0aSIsImEiOiJjbXR1amNmYm0wbDYxMndvaXN4eTJvMDRkIn0.bNNFtykpp1aHpvlsFUJ3YA',
+  container: 'map',
+  style: 'mapbox://styles/yjti/cmvfktv2g00jl01s81f3df35r',
+  ...defaultMapCamera,
 });
 
-map.on('load', async () => {
-    try {
-        const buildings = await getBuildings();
+let stations = [];
+let selectedStation = null;
+let backendConnected = false;
+let stationSignals = new Map();
+let signalExpiryTimer = null;
+const previewReports = new Map();
 
-        map.addSource('buildings', {
-            type: 'geojson',
-            data: buildings,
-        });
+async function registerStationSprites() {
+  const response = await fetch('./data/stations.json');
+  if (!response.ok) {
+    throw new Error(`Failed to load station sprites: ${response.status}`);
+  }
 
-        map.addLayer({
-            id: 'buildings-points',
-            type: 'circle',
-            source: 'buildings',
-            paint: {
-                'circle-radius': 5,
-                'circle-color': '#2ea7e4',
-                'circle-stroke-color': '#ffffff',
-                'circle-stroke-width': 1,
-            },
-        });
-    } catch (error) {
-        console.error(error);
+  const sprites = await response.json();
+  const sheet = new Image();
+  sheet.src = './data/stations.png';
+  await sheet.decode();
+
+  const canvas = document.createElement('canvas');
+  canvas.width = sheet.naturalWidth;
+  canvas.height = sheet.naturalHeight;
+
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) {
+    throw new Error('Could not create canvas context for station sprites');
+  }
+
+  context.drawImage(sheet, 0, 0);
+
+  for (const [code, x, y, width, height] of sprites) {
+    map.addImage(code, context.getImageData(x, y, width, height));
+  }
+}
+
+function getStationLabel(feature) {
+  return `${feature.properties.name} (${feature.properties.station_codes})`;
+}
+
+function updateSignalCard(state, title, summary) {
+  signalCard.dataset.state = state;
+  signalTitle.textContent = title;
+  signalSummary.textContent = summary;
+}
+
+function formatActivityTime(timestamp) {
+  return new Date(timestamp).toLocaleTimeString([], {
+    hour: 'numeric',
+    minute: '2-digit',
+  }).toLocaleLowerCase().replace(/\s/g, '');
+}
+
+function renderActivityChart(activityBuckets = [], updatedAt = null) {
+  const now = Date.now();
+  const currentBucketStartMs = Math.floor(now / activityBucketMs) * activityBucketMs;
+  const firstBucketStartMs = currentBucketStartMs - chartWindowMs;
+  const buckets = Array.from({ length: chartBucketCount }, (_, index) => {
+    const bucketStartMs = firstBucketStartMs + index * activityBucketMs;
+    const storedBucket = activityBuckets.find(
+      (bucket) => bucket.bucketStartMs === bucketStartMs,
+    );
+    return {
+      bucketStartMs,
+      searchCount: storedBucket?.searchCount || 0,
+      reportCount: storedBucket?.reportCount || 0,
+    };
+  });
+  const maxCount = Math.max(
+    1,
+    ...buckets.flatMap((bucket) => [bucket.searchCount, bucket.reportCount]),
+  );
+  const bars = document.createDocumentFragment();
+
+  for (const bucket of buckets) {
+    const column = document.createElement('div');
+    const pair = document.createElement('div');
+    const searchBar = document.createElement('span');
+    const reportBar = document.createElement('span');
+    const timeLabel = formatActivityTime(bucket.bucketStartMs);
+
+    column.className = 'activity-column';
+    column.setAttribute(
+      'aria-label',
+      `${timeLabel}: ${bucket.searchCount} searches, ${bucket.reportCount} reports`,
+    );
+    pair.className = 'activity-bar-pair';
+    searchBar.className = 'activity-bar search';
+    reportBar.className = 'activity-bar report';
+    searchBar.style.height = `${bucket.searchCount / maxCount * 84}px`;
+    reportBar.style.height = `${bucket.reportCount / maxCount * 84}px`;
+    searchBar.title = `${bucket.searchCount} searches at ${timeLabel}`;
+    reportBar.title = `${bucket.reportCount} reports at ${timeLabel}`;
+    pair.append(searchBar, reportBar);
+    column.append(pair);
+    bars.append(column);
+  }
+  activityBars.replaceChildren(bars);
+
+  const labels = buckets.map((bucket, index) => {
+    const label = document.createElement('span');
+    if (index === 0 || index === Math.floor((chartBucketCount - 1) / 2)) {
+      label.textContent = formatActivityTime(bucket.bucketStartMs);
+    } else if (index === chartBucketCount - 1) {
+      label.textContent = 'Now';
     }
+    return label;
+  });
+  activityTimeLabels.replaceChildren(...labels);
+
+  const totalSearches = buckets.reduce((total, bucket) => total + bucket.searchCount, 0);
+  const totalReports = buckets.reduce((total, bucket) => total + bucket.reportCount, 0);
+  const searchLabel = `search${totalSearches === 1 ? '' : 'es'}`;
+  const reportLabel = `report${totalReports === 1 ? '' : 's'}`;
+  activitySummary.textContent =
+    `Last six hours: ${totalSearches} ${searchLabel} and ${totalReports} ${reportLabel}.`;
+  activityUpdated.textContent = updatedAt
+    ? `Last updated ${updatedAt.toDate().toLocaleTimeString([], {
+      hour: 'numeric',
+      minute: '2-digit',
+    })}`
+    : 'No activity yet';
+}
+
+function renderStationSignal() {
+  if (!selectedStation) {
+    return;
+  }
+
+  if (!backendConnected) {
+    updateSignalCard(
+      'connecting',
+      'Community signal',
+      isFirebaseConfigured
+        ? 'Connecting to the shared report service.'
+        : 'Firebase is not set up yet, so shared reports are not available.',
+    );
+    renderActivityChart();
+    return;
+  }
+
+  if (signalExpiryTimer) {
+    clearTimeout(signalExpiryTimer);
+    signalExpiryTimer = null;
+  }
+
+  const signal = stationSignals.get(selectedStation.properties.station_codes);
+  if (!signal) {
+    updateSignalCard(
+      'clear',
+      'No active disruption reported',
+      'Heng ah! There are no recent searches or delay reports for this station.',
+    );
+    renderActivityChart();
+    return;
+  }
+
+  const now = Date.now();
+  const nextActivityBucketMs =
+    Math.floor(now / activityBucketMs) * activityBucketMs + activityBucketMs;
+  const futureExpirations = [
+    nextActivityBucketMs,
+    signal.disruptionExpiresAt?.toMillis(),
+    signal.reportExpiresAt?.toMillis(),
+    signal.searchExpiresAt?.toMillis(),
+    signal.searchSurgeExpiresAt?.toMillis(),
+  ]
+    .filter((timestamp) => timestamp > now);
+  if (futureExpirations.length) {
+    signalExpiryTimer = setTimeout(
+      renderStationSignal,
+      Math.min(...futureExpirations) - now + 50,
+    );
+  }
+
+  const disruptionIsActive = signal.isDisrupted &&
+    signal.disruptionExpiresAt?.toMillis() > now;
+  const searchSurgeIsActive = signal.searchSurgeExpiresAt?.toMillis() > now;
+  const searchesAreRecent = signal.searchExpiresAt?.toMillis() > now;
+  const reportsAreRecent = signal.reportExpiresAt?.toMillis() > now;
+  const searchCount = searchesAreRecent ? signal.searchCount : 0;
+  const reportCount = reportsAreRecent ? signal.reportCount : 0;
+  const updatedAt = signal.updatedAt?.toDate().toLocaleTimeString([], {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+  renderActivityChart(signal.activityBuckets || [], signal.updatedAt);
+
+  if (disruptionIsActive) {
+    updateSignalCard(
+      'disruption',
+      'Station disrupted',
+      `Multiple delay reports received from at least three anonymous accounts in the last 15 minutes. Last updated ${updatedAt}.`,
+    );
+  } else if (searchSurgeIsActive) {
+    updateSignalCard(
+      'search-surge',
+      'Possible disruption',
+      `Search activity has surged: at least three distinct anonymous accounts searched this station in the last 15 minutes. Last updated ${updatedAt}.`,
+    );
+  } else {
+    const searchLabel = `search${searchCount === 1 ? '' : 'es'}`;
+    const reportLabel = `report${reportCount === 1 ? '' : 's'}`;
+    updateSignalCard(
+      'clear',
+      'No active disruption reported',
+      `Heng ah! Last checked ${updatedAt}: ${searchCount} ${searchLabel} and ${reportCount} ${reportLabel} in the latest 15 minutes.`,
+    );
+  }
+}
+
+function showStation(feature) {
+  selectedStation = feature;
+  stationPanel.hidden = false;
+  stationName.textContent = feature.properties.name;
+  stationCodes.textContent = feature.properties.station_codes;
+  searchFeedback.textContent = '';
+  renderStationSignal();
+  const reportCount = previewReports.get(feature.properties.station_codes) || 0;
+  if (backendConnected) {
+    reportFeedback.textContent = 'Anonymous reporting connected';
+  } else if (!isFirebaseConfigured) {
+    reportFeedback.textContent = reportCount
+      ? `Preview only: ${reportCount} report${reportCount === 1 ? '' : 's'} from this tab. Not shared.`
+      : 'Preview only: reports are not shared with other riders yet.';
+  }
+  map.flyTo({
+    center: feature.geometry.coordinates,
+    zoom: Math.max(map.getZoom(), 14),
+    bearing: 0,
+    pitch: 55,
+    speed: 1.2,
+  });
+}
+
+backButton.addEventListener('click', () => {
+  selectedStation = null;
+  if (signalExpiryTimer) {
+    clearTimeout(signalExpiryTimer);
+    signalExpiryTimer = null;
+  }
+  stationPanel.hidden = true;
+  stationSearchInput.value = '';
+  searchFeedback.textContent = '';
+  map.flyTo({
+    ...defaultMapCamera,
+    speed: 1.2,
+  });
+});
+
+function populateStationSearch(rail) {
+  stations = rail.features
+    .filter((feature) => (
+      feature.geometry.type === 'Point' &&
+      feature.properties.stop_type === 'station' &&
+      feature.properties.name &&
+      feature.properties.station_codes
+    ))
+    .sort((first, second) => first.properties.name.localeCompare(second.properties.name));
+
+  const options = document.createDocumentFragment();
+  for (const feature of stations) {
+    const option = document.createElement('option');
+    option.value = getStationLabel(feature);
+    options.append(option);
+  }
+  stationOptions.replaceChildren(options);
+}
+
+stationSearchForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const query = stationSearchInput.value.trim().toLocaleLowerCase();
+  const station = stations.find((feature) => (
+    getStationLabel(feature).toLocaleLowerCase() === query ||
+    feature.properties.name.toLocaleLowerCase() === query ||
+    feature.properties.station_codes.toLocaleLowerCase() === query
+  ));
+
+  if (!station) {
+    searchFeedback.textContent = 'Choose a station from the suggestions to continue';
+    return;
+  }
+
+  searchFeedback.textContent = '';
+  showStation(station);
+  if (isFirebaseConfigured && !backendConnected) {
+    searchFeedback.textContent = 'Station found, but Firebase is not connected, so this search was not counted.';
+    return;
+  }
+
+  if (backendConnected) {
+    try {
+      const result = await submitStationSignal(station.properties.station_codes, 'search');
+      searchFeedback.textContent = result.accepted
+        ? 'Search activity recorded anonymously'
+        : 'You have searched for this station before';
+    } catch (error) {
+      console.error('Could not record station search', error);
+      searchFeedback.textContent = 'Station found, but the search signal could not be recorded';
+    }
+  }
+});
+
+reportButton.addEventListener('click', async () => {
+  if (!selectedStation) {
+    return;
+  }
+
+  if (isFirebaseConfigured && !backendConnected) {
+    reportFeedback.textContent = 'Firebase is not connected, so this report was not sent';
+    return;
+  }
+
+  if (backendConnected) {
+    reportButton.disabled = true;
+    try {
+      const result = await submitStationSignal(
+        selectedStation.properties.station_codes,
+        'report',
+      );
+      reportFeedback.textContent = result.accepted
+        ? 'Thanks. Your anonymous report was shared with the community'
+        : 'Don\'t kanchiong! You have already reported this station within the last 15 minutes';
+    } catch (error) {
+      console.error('Could not submit delay report', error);
+      reportFeedback.textContent = 'Your report could not be sent. Please try again later';
+    } finally {
+      reportButton.disabled = false;
+    }
+    return;
+  }
+
+  const stationCode = selectedStation.properties.station_codes;
+  const reportCount = (previewReports.get(stationCode) || 0) + 1;
+  previewReports.set(stationCode, reportCount);
+  reportFeedback.textContent = `Preview only: ${reportCount} report${reportCount === 1 ? '' : 's'} from this tab. Not shared.`;
+});
+
+async function connectToSharedSignals() {
+  if (!isFirebaseConfigured) {
+    return;
+  }
+
+  try {
+    backendConnected = await connectFirebase();
+    if (!backendConnected) {
+      return;
+    }
+
+    reportFeedback.textContent = 'Anonymous reporting is connected';
+    prototypeNote.textContent = 'Note: Community signals are not official service updates. Three distinct anonymous accounts must report a delay within 15 minutes to create a disruption signal; search surges are shown separately and do not count as reports.';
+    listenToStationSignals(
+      (signals) => {
+        stationSignals = new Map(signals.map((signal) => [signal.stationCode, signal]));
+        renderStationSignal();
+      },
+      (error) => {
+        console.error('Could not load station signals', error);
+        backendConnected = false;
+        signalSummary.textContent = 'Live station signals are temporarily unavailable';
+        reportFeedback.textContent = 'Firebase could not load. Reports are not being stored';
+        prototypeNote.textContent = 'Firebase could not connect, so shared searches and reports are unavailable';
+      },
+    );
+  } catch (error) {
+    console.error('Could not connect to Firebase', error);
+    reportFeedback.textContent = 'Firebase could not connect. Reports will not be shared';
+    signalSummary.textContent = 'Firebase could not connect, so shared signals are unavailable';
+    prototypeNote.textContent = 'Firebase could not connect, so shared searches and reports are unavailable';
+  }
+}
+
+map.on('load', async () => {
+  try {
+    await registerStationSprites();
+    const rail = await getRail();
+
+    map.addSource('rail', {
+      type: 'geojson',
+      data: rail,
+    });
+
+    populateStationSearch(rail);
+
+    map.addLayer({
+      id: 'rail-lines',
+      type: 'line',
+      source: 'rail',
+      filter: ['==', '$type', 'LineString'],
+      paint: {
+        'line-color': ['get', 'line_color'],
+        'line-width': 3,
+        'line-opacity': 0.8,
+      },
+    });
+
+    map.addLayer({
+      id: 'rail-stations-overview',
+      type: 'circle',
+      source: 'rail',
+      filter: ['==', ['get', 'stop_type'], 'station'],
+      maxzoom: 13,
+      paint: {
+        'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 1.5, 13, 4],
+        'circle-color': [
+          'match',
+          ['get', 'station_colors'],
+          'red', '#d42e12',
+          'green', '#009645',
+          'yellow', '#fa9e0d',
+          'brown', '#9D5B25',
+          'blue', '#005ec4',
+          'purple', '#9900aa',
+          'gray', '#748477',
+          'red-yellow', '#d42e12',
+          'yellow-blue', '#fa9e0d',
+          '#748477',
+        ],
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': 1,
+      },
+    });
+
+    map.addLayer({
+      id: 'rail-stations-detail',
+      type: 'symbol',
+      source: 'rail',
+      filter: ['==', ['get', 'stop_type'], 'station'],
+      minzoom: 13,
+      layout: {
+        'icon-image': ['get', 'station_codes'],
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 13, 0.3, 15, 0.65],
+        'icon-allow-overlap': true,
+        'text-field': ['get', 'name'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 13, 10, 16, 15],
+        'text-anchor': 'bottom',
+        'text-offset': [0, -1.2],
+        'text-optional': true,
+      },
+    });
+
+    await connectToSharedSignals();
+
+    for (const layerId of ['rail-stations-overview', 'rail-stations-detail']) {
+      map.on('click', layerId, async (event) => {
+        const feature = event.features?.[0];
+        if (feature) {
+          showStation(feature);
+          if (backendConnected) {
+            try {
+              await submitStationSignal(feature.properties.station_codes, 'search');
+            } catch (error) {
+              console.error('Could not record map station selection', error);
+              searchFeedback.textContent = 'Station selected, but the search signal could not be recorded.';
+            }
+          }
+        }
+      });
+
+      map.on('mouseenter', layerId, () => {
+        map.getCanvas().style.cursor = 'pointer';
+      });
+
+      map.on('mouseleave', layerId, () => {
+        map.getCanvas().style.cursor = '';
+      });
+    }
+  } catch (error) {
+    console.error(error);
+  }
 });

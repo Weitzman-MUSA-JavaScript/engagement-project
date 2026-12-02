@@ -20,6 +20,7 @@ export default defineConfig([
         L: 'readonly',
         bb: 'readonly',
         d3: 'readonly',
+        mapboxgl: 'readonly',
         ...globals.browser,
       },
     },
@@ -32,6 +33,14 @@ export default defineConfig([
       '@stylistic/operator-linebreak': ['error', 'after', { 'overrides': { '?': 'ignore', ':': 'ignore' } }],
       '@stylistic/quote-props': ['error', 'consistent'],
       '@stylistic/quotes': ['error', 'single', { 'avoidEscape': true, 'allowTemplateLiterals': 'always' }],
+    },
+  },
+  {
+    files: ['functions/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
     },
   },
 ]);
