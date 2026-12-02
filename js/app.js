@@ -223,7 +223,6 @@ form.addEventListener('submit', async (event) => {
   const description = form.elements.description.value.trim();
   const interventionTypes = selectedInterventionTypes();
   const homeAddress = form.elements.homeAddress.value.trim();
-  const livesNearby = form.elements.livesNearby.value;
   const addressConsent = form.elements.addressConsent.checked;
 
   if (interventionTypes.length === 0) {
@@ -251,10 +250,8 @@ form.addEventListener('submit', async (event) => {
   submitButton.textContent = 'Submitting…';
 
   try {
-    const providedResidencyInformation =
-      homeAddress.length > 0 || livesNearby !== 'unsure';
-    const privateResidencyDetails = providedResidencyInformation
-      ? { homeAddress, livesNearby, addressConsent }
+    const privateResidencyDetails = homeAddress
+      ? { homeAddress, addressConsent }
       : null;
 
     // The public suggestion and any private resident details are written in
