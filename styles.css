@@ -191,6 +191,19 @@ fieldset legend {
   margin-top: 0.15rem;
 }
 
+#intervention-options .check-row {
+  min-height: 24px;
+  align-items: center;
+}
+
+.intervention-count {
+  margin: 0 0 0.65rem;
+  color: #394a53;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
 .optional {
   color: #64727c;
   font-weight: 400;
