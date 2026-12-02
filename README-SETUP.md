@@ -70,9 +70,9 @@ Public suggestion data stays in `intersections/{intersectionId}`. Address and pr
 intersections/{intersectionId}/residentDetails/{firebaseUserId}
 ```
 
-The address is not copied into the public intersection document, public idea card, or map marker. Firestore rules allow the submitter to read, update, or delete their own residency record. Accounts carrying the trusted custom claim `planner: true` can read resident records for planning purposes.
+The address is not copied into the public intersection document, public idea card, or map marker. Firestore rules allow the submitter to read, update, or delete their own residency record. The Firestore rules include a future-ready check for the trusted custom claim `planner: true`, but no planner accounts are currently configured and no planner interface is available. Do not describe planner access as active.
 
-Planner access is **not enabled for any account by this code alone**. A trusted project administrator must assign the custom claim through the Firebase Admin SDK in a secure server-side environment. Never add a client-side button or form that assigns the planner claim. Do not distribute service-account credentials to the browser.
+Planner access is **not currently enabled**. The rules are prepared to recognize a future `planner: true` custom claim, but this class-project version does not create planner accounts, assign claims, or provide a planner dashboard. If planner access is added in a future phase, a trusted project administrator must assign the claim through the Firebase Admin SDK in a secure server-side environment. Never add a client-side button or form that assigns the planner claim. Do not distribute service-account credentials to the browser.
 
 Firebase project administrators with database access can also access Firestore data. The form's consent explanation says this. Before opening the site to the public, define who the planners are, how planner accounts are authenticated, how long addresses are retained, how deletion requests will be handled, and what analysis will be performed.
 
