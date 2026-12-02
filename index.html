@@ -10,10 +10,10 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- INTRODUCTION: Edit headings and paragraphs below. Add photos under images/intro/
-       and set the matching data-image-src values. Leave them empty for built-in placeholders. -->
+  <!-- INTRODUCTION: Edit the draft text, captions and alternative text below.
+       Add your own photographs to images/intro/ using the filenames in data-image-src. -->
   <section id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true"
-    aria-labelledby="intro-slide-1-title" aria-describedby="intro-description" hidden>
+    aria-labelledby="intro-slide-1-title" hidden>
     <div class="intro-dialog">
       <div class="intro-topbar">
         <p class="eyebrow">Philadelphia Daylighting Ideas</p>
@@ -22,71 +22,164 @@
 
       <div class="intro-slide" id="intro-slide-1" data-intro-slide="0">
         <div class="intro-copy">
-          <p class="slide-kicker">A safer corner starts with a clearer view</p>
-          <h2 id="intro-slide-1-title">What is daylighting?</h2>
-          <p id="intro-description">Daylighting is a street-safety strategy that keeps the area near a crosswalk or intersection clear of parked vehicles and other obstructions. Better sightlines can help drivers see people crossing—and help people crossing see approaching traffic.</p>
-          <!-- Edit this slide's paragraph here. Add further explanation and sources as needed. -->
+          <p class="slide-kicker">Slide 1 of 3</p>
+          <h2 id="intro-slide-1-title" tabindex="-1">About this project</h2>
+          <!-- Editable draft based on README.md: replace with your own public-facing introduction. -->
+          <p>Help identify intersections in Philadelphia that could benefit from daylighting. Use the map to suggest up to five locations, or support suggestions from your neighbors.</p>
+          <p>Tactical urbanism uses small, often low-cost or temporary changes to streets to test improvements. Your suggestions could help city agencies and local organizations identify places to invest in safer streets and public spaces.</p>
+          <p>In the future, organizations could propose improvements at suggested intersections, subject to city approval. This class project collects suggestions and votes; it does not authorize street changes.</p>
         </div>
-        <figure class="intro-photo">
-          <div class="photo-placeholder" data-photo-placeholder>
-            <span class="photo-placeholder-icon" aria-hidden="true">▧</span>
-            <strong>Add a daylighting example photo</strong>
-            <code>images/intro/daylighting-example.jpg</code>
-            <span>Use a before-and-after image or a photo of a cleared intersection corner.</span>
-          </div>
-          <img data-image-src="images/intro/daylighting-example.jpg" alt="Example of an intersection with improved visibility near a crosswalk" hidden>
-          <figcaption>
-            <span class="photo-caption">Replace with a short description of the image.</span>
-            <span class="photo-credit">Photo credit: add photographer, organization, and source.</span>
-          </figcaption>
-        </figure>
         <div class="intro-controls">
-          <span class="slide-count" aria-live="polite">1 / 2</span>
           <div class="intro-buttons">
-            <button class="button button-primary" type="button" data-intro-next>Next: Tactical urbanism</button>
+            <button class="button button-primary" type="button" data-intro-next>Next: What is daylighting?</button>
           </div>
         </div>
       </div>
 
       <div class="intro-slide" id="intro-slide-2" data-intro-slide="1" hidden>
         <div class="intro-copy">
-          <p class="slide-kicker">Small changes can demonstrate what's possible</p>
-          <h2 id="intro-slide-2-title">What is tactical urbanism?</h2>
-          <p>Tactical urbanism uses relatively low-cost, often temporary changes to streets and public spaces to test ideas, demonstrate possibilities, and build support for longer-term improvements.</p>
-          <!-- Edit this slide's paragraph here. Connect the examples to Philadelphia organizations and neighborhood priorities. -->
+          <p class="slide-kicker">Slide 2 of 3</p>
+          <h2 id="intro-slide-2-title" tabindex="-1">What is daylighting?</h2>
+          <p>Daylighting is a street-safety strategy that keeps the area near a crosswalk or intersection clear of parked vehicles and other obstructions. Better sightlines can help drivers see people crossing—and help people crossing see approaching traffic.</p>
+          <!-- Add your own background, evidence and source links here. -->
+        </div>
+        <figure class="intro-photo">
+          <div class="photo-placeholder" data-photo-placeholder>
+            <strong>Intersection visibility</strong>
+            <span>Photo coming soon.</span>
+          </div>
+          <!-- Replace alt text with a description of your chosen photograph before publishing. -->
+          <img data-image-src="images/intro/daylighting-example.jpg" alt="Intersection visibility example" hidden>
+          <figcaption>
+            <strong class="photo-caption">Intersection visibility</strong>
+            <!-- Add a descriptive caption and photo credit here when you add the image. -->
+            <span class="photo-credit">Photo credit: pending.</span>
+          </figcaption>
+        </figure>
+        <div class="intro-controls">
+          <div class="intro-buttons">
+            <button class="button button-secondary" type="button" data-intro-previous>Back: About this project</button>
+            <button class="button button-primary" type="button" data-intro-next>Next: Daylighting examples</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="intro-slide" id="intro-slide-3" data-intro-slide="2" hidden>
+        <div class="intro-copy">
+          <p class="slide-kicker">Slide 3 of 3</p>
+          <h2 id="intro-slide-3-title" tabindex="-1">Examples of daylighting</h2>
+          <p>Explore eight types of street improvements that could help keep intersection corners clear. Each must be designed and located to preserve visibility and accessibility.</p>
+          <!-- Edit the introduction and each figure caption to explain the intervention. -->
         </div>
         <div class="intro-gallery">
           <figure class="intro-photo">
             <div class="photo-placeholder" data-photo-placeholder>
-              <span class="photo-placeholder-icon" aria-hidden="true">▧</span>
-              <strong>Add a painted curb extension photo</strong>
-              <code>images/intro/painted-curb-extension.jpg</code>
-              <span>Example: paint, posts, or a temporary pedestrian space.</span>
+              <strong>Flex Posts / Bollards</strong>
+              <span>Photo coming soon.</span>
             </div>
-            <img data-image-src="images/intro/painted-curb-extension.jpg" alt="Example of a painted temporary curb extension" hidden>
+            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
+            <img data-image-src="images/intro/flex-posts-bollards.jpg" alt="Flex Posts / Bollards example" hidden>
             <figcaption>
-              <span class="photo-caption">Painted curb extension / temporary pedestrian space.</span>
-              <span class="photo-credit">Photo credit: add source.</span>
+              <strong class="photo-caption">Flex Posts / Bollards</strong>
+              <!-- Add a descriptive caption and photo credit here when you add the image. -->
+              <span class="photo-credit">Photo credit: pending.</span>
             </figcaption>
           </figure>
           <figure class="intro-photo">
             <div class="photo-placeholder" data-photo-placeholder>
-              <span class="photo-placeholder-icon" aria-hidden="true">▧</span>
-              <strong>Add a planters or flex-posts photo</strong>
-              <code>images/intro/planters-and-flexposts.jpg</code>
-              <span>Example: planters, bollards, flex posts, or bike parking.</span>
+              <strong>Curb Extension</strong>
+              <span>Photo coming soon.</span>
             </div>
-            <img data-image-src="images/intro/planters-and-flexposts.jpg" alt="Example of planters or flexible posts protecting an intersection corner" hidden>
+            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
+            <img data-image-src="images/intro/painted-curb-extension.jpg" alt="Curb Extension example" hidden>
             <figcaption>
-              <span class="photo-caption">Planters, flex posts, or another low-cost intervention.</span>
-              <span class="photo-credit">Photo credit: add source.</span>
+              <strong class="photo-caption">Curb Extension</strong>
+              <!-- Add a descriptive caption and photo credit here when you add the image. -->
+              <span class="photo-credit">Photo credit: pending.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <div class="photo-placeholder" data-photo-placeholder>
+              <strong>Bus Bumpout</strong>
+              <span>Photo coming soon.</span>
+            </div>
+            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
+            <img data-image-src="images/intro/bus-bumpout.jpg" alt="Bus Bumpout example" hidden>
+            <figcaption>
+              <strong class="photo-caption">Bus Bumpout</strong>
+              <!-- Add a descriptive caption and photo credit here when you add the image. -->
+              <span class="photo-credit">Photo credit: pending.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <div class="photo-placeholder" data-photo-placeholder>
+              <strong>Planters</strong>
+              <span>Photo coming soon.</span>
+            </div>
+            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
+            <img data-image-src="images/intro/planters.jpg" alt="Planters example" hidden>
+            <figcaption>
+              <strong class="photo-caption">Planters</strong>
+              <!-- Add a descriptive caption and photo credit here when you add the image. -->
+              <span class="photo-credit">Photo credit: pending.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <div class="photo-placeholder" data-photo-placeholder>
+              <strong>Green Stormwater Infrastructure</strong>
+              <span>Photo coming soon.</span>
+            </div>
+            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
+            <img data-image-src="images/intro/green-stormwater-infrastructure.jpg" alt="Green Stormwater Infrastructure example" hidden>
+            <figcaption>
+              <strong class="photo-caption">Green Stormwater Infrastructure</strong>
+              <!-- Add a descriptive caption and photo credit here when you add the image. -->
+              <span class="photo-credit">Photo credit: pending.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <div class="photo-placeholder" data-photo-placeholder>
+              <strong>Bike Parking / IndeGo Station</strong>
+              <span>Photo coming soon.</span>
+            </div>
+            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
+            <img data-image-src="images/intro/bike-parking-indego.jpg" alt="Bike Parking / IndeGo Station example" hidden>
+            <figcaption>
+              <strong class="photo-caption">Bike Parking / IndeGo Station</strong>
+              <!-- Add a descriptive caption and photo credit here when you add the image. -->
+              <span class="photo-credit">Photo credit: pending.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <div class="photo-placeholder" data-photo-placeholder>
+              <strong>Public Art / Paint</strong>
+              <span>Photo coming soon.</span>
+            </div>
+            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
+            <img data-image-src="images/intro/public-art-paint.jpg" alt="Public Art / Paint example" hidden>
+            <figcaption>
+              <strong class="photo-caption">Public Art / Paint</strong>
+              <!-- Add a descriptive caption and photo credit here when you add the image. -->
+              <span class="photo-credit">Photo credit: pending.</span>
+            </figcaption>
+          </figure>
+          <figure class="intro-photo">
+            <div class="photo-placeholder" data-photo-placeholder>
+              <strong>Streetery</strong>
+              <span>Photo coming soon.</span>
+            </div>
+            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
+            <img data-image-src="images/intro/streetery.jpg" alt="Streetery example" hidden>
+            <figcaption>
+              <strong class="photo-caption">Streetery</strong>
+              <!-- Add a descriptive caption and photo credit here when you add the image. -->
+              <span class="photo-credit">Photo credit: pending.</span>
             </figcaption>
           </figure>
         </div>
         <div class="intro-controls">
-          <span class="slide-count" aria-live="polite">2 / 2</span>
           <div class="intro-buttons">
-            <button class="button button-secondary" type="button" data-intro-previous>Back</button>
+            <button class="button button-secondary" type="button" data-intro-previous>Back: What is daylighting?</button>
             <button class="button button-primary" type="button" data-intro-finish>Explore the map</button>
           </div>
         </div>
