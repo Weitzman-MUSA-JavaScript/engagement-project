@@ -263,6 +263,7 @@ const STREET_WORDS = {
   EXPRESSWAY: 'EXPY', CIRCLE: 'CIR',
 };
 const DIRECTIONS = { NORTH: 'N', SOUTH: 'S', EAST: 'E', WEST: 'W' };
+const intersectionCollator = new Intl.Collator('en', { numeric: true });
 
 function normalizeStreet(value) {
   const words = value.toUpperCase().replace(/[.'’]/g, '').replace(/[^A-Z0-9]+/g, ' ').trim().split(/\s+/);
@@ -289,7 +290,7 @@ function buildIntersectionIndex(data) {
     const [id, name, lat, lng] = columns.map((column) => row[column]);
     if (typeof name !== 'string' || !validCoordinates(lat, lng)) continue;
     const sides = name.split(/\s*&\s*/).map(normalizeStreet);
-    if (sides.length !== 2 || sides.some((side) => !side)) continue;
+    if (sides.length !== 2 || sides.some((side) => !side || /^DEAD END\b/.test(side))) continue;
     const key = [...sides].sort().join(' & ');
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push({ id, name, lat, lng, sides });
@@ -349,8 +350,10 @@ function findIntersectionMatches(index, query) {
     const [a, b] = location.sides;
     let score;
     if (parts.length === 2) {
-      score = Math.min(streetScore(a, parts[0]) + streetScore(b, parts[1]),
-        streetScore(b, parts[0]) + streetScore(a, parts[1]));
+      score = Math.min(
+        streetScore(a, parts[0]) + streetScore(b, parts[1]),
+        streetScore(b, parts[0]) + streetScore(a, parts[1]),
+      );
     } else {
       score = Math.min(streetScore(a, parts[0]), streetScore(b, parts[0]));
       if (!Number.isFinite(score) && parts[0].split(' ').every((token) => location.words.some((word) => word.startsWith(token)))) {
@@ -359,7 +362,7 @@ function findIntersectionMatches(index, query) {
     }
     if (Number.isFinite(score)) scored.push({ location, score });
   }
-  scored.sort((a, b) => a.score - b.score || a.location.label.localeCompare(b.location.label, 'en', { numeric: true }));
+  scored.sort((a, b) => a.score - b.score || intersectionCollator.compare(a.location.label, b.location.label));
   return scored.slice(0, MAX_SEARCH_RESULTS).map((match) => match.location);
 }
 
@@ -465,7 +468,8 @@ searchInput.addEventListener('keydown', (event) => {
         if (dropdownMatches.length) setActiveOption(event.key === 'ArrowDown' ? 0 : dropdownMatches.length - 1);
       });
     } else {
-      setActiveOption(event.key === 'ArrowDown' ? activeOption + 1 : activeOption < 0 ? dropdownMatches.length - 1 : activeOption - 1);
+      const next = event.key === 'ArrowDown' ? activeOption + 1 : activeOption - 1;
+      setActiveOption(activeOption < 0 && event.key === 'ArrowUp' ? dropdownMatches.length - 1 : next);
     }
   } else if (event.key === 'Enter' && !searchResults.hidden) {
     event.preventDefault();
