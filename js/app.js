@@ -7,7 +7,8 @@ import {
 } from './firebase.js';
 
 const PHILADELPHIA_CENTER = [39.9526, -75.1636];
-const STREET_NODES = 'https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Street_Nodes/FeatureServer/0/query';
+const INTERSECTIONS_PATH = './data/intersections.json';
+const MAX_SEARCH_RESULTS = 8;
 const MAX_IDEAS_PER_BROWSER = 5;
 const MAX_INTERVENTION_TYPES = 6;
 const INTRO_SEEN_KEY = 'daylighting-intro-seen-v2';
@@ -138,9 +139,8 @@ const showIdeas = document.querySelector('#show-ideas');
 const formSelection = document.querySelector('#form-selection');
 const formClear = document.querySelector('#clear-form-location');
 const voteStatus = document.querySelector('#vote-status');
-const searchForm = document.querySelector('#intersection-search');
+const searchArea = document.querySelector('#intersection-search');
 const searchInput = document.querySelector('#intersection-query');
-const searchButton = document.querySelector('#search-intersection');
 const searchStatus = document.querySelector('#search-status');
 const searchResults = document.querySelector('#search-results');
 let sessionReady = false;
@@ -164,6 +164,7 @@ function setFormStatus(message, isError = false) {
 
 function switchPanel(panel) {
   const showingIdeas = panel === 'ideas';
+  if (showingIdeas) closeIntersectionDropdown();
   suggestPanel.hidden = showingIdeas;
   ideasPanel.hidden = !showingIdeas;
   showSuggest.setAttribute('aria-pressed', String(!showingIdeas));
@@ -215,6 +216,7 @@ function selectLocation(latitude, longitude, name = '') {
 }
 
 function clearSelectedLocation() {
+  resetIntersectionSearch();
   selectedCoordinates = null;
   if (autoLocationName && form.elements.title.value === autoLocationName) form.elements.title.value = '';
   autoLocationName = '';
@@ -231,6 +233,7 @@ function clearSelectedLocation() {
 
 map.on('click', (event) => {
   switchPanel('suggest');
+  resetIntersectionSearch();
   selectLocation(event.latlng.lat, event.latlng.lng);
 });
 
@@ -246,97 +249,238 @@ function selectFoundLocation(latitude, longitude, name = '') {
   return false;
 }
 
-// Normalize familiar street-name abbreviations to match the City's Street Nodes data.
+// Local, searchable copy of Philadelphia's Street Nodes dataset.
+let intersectionIndex = null;
+let indexPromise = null;
+let dropdownMatches = [];
+let activeOption = -1;
+let searchRequested = false;
+
+const STREET_WORDS = {
+  STREET: 'ST', AVENUE: 'AVE', BOULEVARD: 'BLVD', ROAD: 'RD',
+  DRIVE: 'DR', PLACE: 'PL', LANE: 'LN', COURT: 'CT',
+  TERRACE: 'TER', PARKWAY: 'PKWY', HIGHWAY: 'HWY',
+  EXPRESSWAY: 'EXPY', CIRCLE: 'CIR',
+};
+const DIRECTIONS = { NORTH: 'N', SOUTH: 'S', EAST: 'E', WEST: 'W' };
+
 function normalizeStreet(value) {
-  return value.toUpperCase().replace(/[.'’]/g, '').replace(/\s+/g, ' ').trim()
-    .replace(/^NORTH /, 'N ').replace(/^SOUTH /, 'S ')
-    .replace(/^EAST /, 'E ').replace(/^WEST /, 'W ')
-    .replace(/ STREET$/, ' ST').replace(/ AVENUE$/, ' AVE')
-    .replace(/ BOULEVARD$/, ' BLVD').replace(/ ROAD$/, ' RD')
-    .replace(/ DRIVE$/, ' DR').replace(/ PLACE$/, ' PL')
-    .replace(/ LANE$/, ' LN').replace(/ COURT$/, ' CT')
-    .replace(/ TERRACE$/, ' TER').replace(/ PARKWAY$/, ' PKWY');
+  const words = value.toUpperCase().replace(/[.'’]/g, '').replace(/[^A-Z0-9]+/g, ' ').trim().split(/\s+/);
+  const normalized = words.map((word) => STREET_WORDS[word] || word);
+  if (normalized.length > 1 && !Object.values(STREET_WORDS).includes(normalized[1])) {
+    normalized[0] = DIRECTIONS[normalized[0]] || normalized[0];
+  }
+  return normalized.join(' ');
 }
 
-function streetMatches(street, requested) {
-  const actual = normalizeStreet(street);
-  if (actual === requested) return true;
-  const withoutDirection = actual.replace(/^[NSEW] /, '');
-  if (withoutDirection === requested) return true;
-  const withoutSuffix = withoutDirection.replace(/ (ST|AVE|BLVD|RD|DR|PL|LN|CT|TER|PKWY|WAY)$/, '');
-  return withoutSuffix === requested || actual.replace(/ (ST|AVE|BLVD|RD|DR|PL|LN|CT|TER|PKWY|WAY)$/, '') === requested;
+function displayIntersection(name) {
+  return name.toLowerCase().replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
 }
 
-searchForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const query = searchInput.value.trim();
-  if (!query || searchButton.disabled) return;
-  searchResults.replaceChildren();
+function buildIntersectionIndex(data) {
+  if (!Array.isArray(data?.columns) || !Array.isArray(data?.intersections)) {
+    throw new Error('Invalid intersection dataset.');
+  }
+  const columns = ['node_id', 'name', 'lat', 'lng'].map((column) => data.columns.indexOf(column));
+  if (columns.some((column) => column < 0)) throw new Error('Intersection dataset columns are missing.');
+  const groups = new Map();
+  for (const row of data.intersections) {
+    if (!Array.isArray(row)) continue;
+    const [id, name, lat, lng] = columns.map((column) => row[column]);
+    if (typeof name !== 'string' || !validCoordinates(lat, lng)) continue;
+    const sides = name.split(/\s*&\s*/).map(normalizeStreet);
+    if (sides.length !== 2 || sides.some((side) => !side)) continue;
+    const key = [...sides].sort().join(' & ');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ id, name, lat, lng, sides });
+  }
+  const index = [];
+  for (const rows of groups.values()) {
+    // Retain real node coordinates; combine only nearby nodes with the same name.
+    rows.sort((a, b) => a.id - b.id);
+    const locations = [];
+    for (const row of rows) {
+      if (!locations.some((location) => Math.hypot(
+        (location.lat - row.lat) * 111000,
+        (location.lng - row.lng) * 85000,
+      ) <= 60)) locations.push(row);
+    }
+    locations.sort((a, b) => b.lat - a.lat || a.lng - b.lng);
+    locations.forEach((location, i) => {
+      const name = displayIntersection(location.name);
+      const label = locations.length > 1 ? name + ' — Location ' + (i + 1) + ' of ' + locations.length + ' (north to south)' : name;
+      index.push({ ...location, name, label, words: location.sides.join(' ').split(' ') });
+    });
+  }
+  if (index.length === 0) throw new Error('No usable intersections in the dataset.');
+  return index;
+}
+
+function loadIntersectionIndex() {
+  if (intersectionIndex) return Promise.resolve(intersectionIndex);
+  if (!indexPromise) {
+    indexPromise = fetch(INTERSECTIONS_PATH)
+      .then((response) => {
+        if (!response.ok) throw new Error('Could not load intersection data.');
+        return response.json();
+      })
+      .then((data) => {
+        intersectionIndex = buildIntersectionIndex(data);
+        return intersectionIndex;
+      })
+      .finally(() => { indexPromise = null; });
+  }
+  return indexPromise;
+}
+
+function streetScore(side, part) {
+  const undirected = side.replace(/^[NSEW] /, '');
+  if (side === part || undirected === part) return 0;
+  if (side.startsWith(part) || undirected.startsWith(part)) return 1;
+  const words = side.split(' ');
+  return part.split(' ').every((token) => words.some((word) => word.startsWith(token))) ? 2 : Infinity;
+}
+
+function findIntersectionMatches(index, query) {
+  const parts = query.split(/\s*(?:&|@)\s*|\s+and\s+/i).map(normalizeStreet).filter(Boolean);
+  if (parts.length === 0 || parts.length > 2 || parts.join('').length < 2) return [];
+  const scored = [];
+  for (const location of index) {
+    const [a, b] = location.sides;
+    let score;
+    if (parts.length === 2) {
+      score = Math.min(streetScore(a, parts[0]) + streetScore(b, parts[1]),
+        streetScore(b, parts[0]) + streetScore(a, parts[1]));
+    } else {
+      score = Math.min(streetScore(a, parts[0]), streetScore(b, parts[0]));
+      if (!Number.isFinite(score) && parts[0].split(' ').every((token) => location.words.some((word) => word.startsWith(token)))) {
+        score = 3;
+      }
+    }
+    if (Number.isFinite(score)) scored.push({ location, score });
+  }
+  scored.sort((a, b) => a.score - b.score || a.location.label.localeCompare(b.location.label, 'en', { numeric: true }));
+  return scored.slice(0, MAX_SEARCH_RESULTS).map((match) => match.location);
+}
+
+function closeIntersectionDropdown() {
+  searchRequested = false;
+  dropdownMatches = [];
+  activeOption = -1;
+  searchInput.setAttribute('aria-expanded', 'false');
+  searchInput.removeAttribute('aria-activedescendant');
   searchResults.hidden = true;
+  searchResults.replaceChildren();
+}
 
-  const streets = query.split(/\s*(?:&|@)\s*|\s+and\s+/i).map(normalizeStreet);
-  if (streets.length !== 2 || streets.some((street) => !/^[A-Z0-9 -]+$/.test(street))) {
-    searchStatus.textContent = 'Enter two street names separated by & or and.';
+function resetIntersectionSearch() {
+  closeIntersectionDropdown();
+  searchInput.value = '';
+  searchStatus.textContent = '';
+}
+
+function setActiveOption(index) {
+  if (!dropdownMatches.length) return;
+  activeOption = (index + dropdownMatches.length) % dropdownMatches.length;
+  [...searchResults.children].forEach((option, i) => {
+    option.setAttribute('aria-selected', String(i === activeOption));
+  });
+  const option = searchResults.children[activeOption];
+  searchInput.setAttribute('aria-activedescendant', option.id);
+  option.scrollIntoView({ block: 'nearest' });
+}
+
+function chooseIntersection(location) {
+  if (!location) return;
+  if (selectFoundLocation(location.lat, location.lng, location.name)) {
+    closeIntersectionDropdown();
+    searchInput.value = location.label;
+    searchStatus.textContent = 'Selected ' + location.label + '.';
+    searchInput.focus();
+  }
+}
+
+function renderIntersectionMatches(matches) {
+  searchResults.replaceChildren();
+  activeOption = -1;
+  searchInput.removeAttribute('aria-activedescendant');
+  dropdownMatches = matches;
+  matches.forEach((location, i) => {
+    const option = document.createElement('li');
+    option.id = 'intersection-option-' + i;
+    option.setAttribute('role', 'option');
+    option.setAttribute('aria-selected', 'false');
+    option.textContent = location.label;
+    option.addEventListener('mousedown', (event) => event.preventDefault());
+    option.addEventListener('click', () => chooseIntersection(location));
+    searchResults.append(option);
+  });
+  searchResults.hidden = matches.length === 0;
+  searchInput.setAttribute('aria-expanded', String(matches.length > 0));
+  searchStatus.textContent = matches.length
+    ? 'Showing ' + matches.length + ' matching intersections. Use the arrow keys and Enter, or select a result.'
+    : 'No matching intersections. Try different street names.';
+}
+
+async function updateIntersectionMatches() {
+  closeIntersectionDropdown();
+  if (searchInput.value.trim().length < 2) {
+    searchStatus.textContent = 'Type at least two characters.';
     return;
   }
-
-  searchButton.disabled = true;
-  searchStatus.textContent = 'Searching for intersections…';
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 10000);
+  searchRequested = true;
+  if (!intersectionIndex) searchStatus.textContent = 'Loading intersection data…';
   try {
-    // Input is limited to letters, numbers, spaces and hyphens above.
-    const where = streets.map((street) => "intersecti LIKE '%" + street + "%'").join(' AND ');
-    const params = new URLSearchParams({
-      where,
-      outFields: 'intersecti',
-      returnGeometry: 'true',
-      outSR: '4326',
-      resultRecordCount: '100',
-      f: 'json',
-    });
-    const response = await fetch(STREET_NODES + '?' + params, { signal: controller.signal });
-    if (!response.ok) throw new Error('Street Nodes request failed.');
-    const data = await response.json();
-    if (data.error || !Array.isArray(data.features)) throw new Error('Street Nodes returned an error.');
-    const candidates = data.features.filter((feature) => {
-      if (!validCoordinates(feature.geometry?.y, feature.geometry?.x)) return false;
-      const names = String(feature.attributes?.intersecti || '').split(/\s*&\s*/);
-      return names.length === 2 && (
-        (streetMatches(names[0], streets[0]) && streetMatches(names[1], streets[1])) ||
-        (streetMatches(names[1], streets[0]) && streetMatches(names[0], streets[1]))
-      );
-    }).slice(0, 10);
-    if (candidates.length === 0) {
-      searchStatus.textContent = 'No matching intersections found. Try different street names or select a location on the map.';
-      return;
-    }
-
-    candidates.forEach((candidate) => {
-      const name = candidate.attributes.intersecti.toLowerCase().replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
-      const item = document.createElement('li');
-      const button = document.createElement('button');
-      button.className = 'button button-secondary';
-      button.type = 'button';
-      button.textContent = name;
-      button.addEventListener('click', () => {
-        if (selectFoundLocation(candidate.geometry.y, candidate.geometry.x, name)) {
-          searchStatus.textContent = 'Selected ' + name + '.';
-          form.elements.title.focus();
-        }
-      });
-      item.append(button);
-      searchResults.append(item);
-    });
-    searchResults.hidden = false;
-    searchStatus.textContent = candidates.length + ' matching location(s). Choose a result to select it.';
+    const index = await loadIntersectionIndex();
+    // A later keystroke may have changed the query while the file was loading.
+    if (!searchRequested || document.activeElement !== searchInput) return;
+    renderIntersectionMatches(findIntersectionMatches(index, searchInput.value));
   } catch (error) {
-    console.warn('Intersection search failed:', error);
-    searchStatus.textContent = 'Intersection search is unavailable. Please try again or select a location on the map.';
-  } finally {
-    window.clearTimeout(timeout);
-    searchButton.disabled = false;
+    console.warn('Could not load local intersections:', error);
+    if (searchRequested) searchStatus.textContent = 'Could not load intersections. Type again to retry or select a location on the map.';
   }
+}
+
+searchInput.addEventListener('input', () => {
+  if (selectedCoordinates) {
+    const query = searchInput.value;
+    clearSelectedLocation();
+    searchInput.value = query;
+  }
+  updateIntersectionMatches();
+});
+
+searchInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    if (searchRequested || !searchResults.hidden) {
+      event.preventDefault();
+      closeIntersectionDropdown();
+      searchStatus.textContent = '';
+    }
+  } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (searchInput.value.trim().length < 2) return;
+    event.preventDefault();
+    if (searchResults.hidden) {
+      updateIntersectionMatches().then(() => {
+        if (dropdownMatches.length) setActiveOption(event.key === 'ArrowDown' ? 0 : dropdownMatches.length - 1);
+      });
+    } else {
+      setActiveOption(event.key === 'ArrowDown' ? activeOption + 1 : activeOption < 0 ? dropdownMatches.length - 1 : activeOption - 1);
+    }
+  } else if (event.key === 'Enter' && !searchResults.hidden) {
+    event.preventDefault();
+    if (activeOption >= 0) chooseIntersection(dropdownMatches[activeOption]);
+  } else if (event.key === 'Tab') {
+    closeIntersectionDropdown();
+  }
+});
+
+document.addEventListener('pointerdown', (event) => {
+  if (!searchArea.contains(event.target)) closeIntersectionDropdown();
+});
+
+document.addEventListener('focusin', (event) => {
+  if (!searchArea.contains(event.target)) closeIntersectionDropdown();
 });
 
 function getLocalSubmissionCount() {
@@ -451,10 +595,6 @@ form.addEventListener('submit', async (event) => {
 
     incrementLocalSubmissionCount();
     form.reset();
-    searchForm.reset();
-    searchResults.replaceChildren();
-    searchResults.hidden = true;
-    searchStatus.textContent = '';
     updateInterventionLimit();
     clearSelectedLocation();
     setFormStatus('Thank you. Your suggestion has been added to the map.');
