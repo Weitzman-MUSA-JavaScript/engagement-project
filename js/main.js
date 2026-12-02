@@ -32,6 +32,24 @@ const systemStatusUpdated = document.querySelector('#system-status-updated');
 const activityBucketMs = 15 * 60 * 1000;
 const chartWindowMs = 6 * 60 * 60 * 1000;
 const chartBucketCount = chartWindowMs / activityBucketMs + 1;
+const defaultStationColor = '#748477';
+const stationColorByName = {
+  'red': '#d42e12',
+  'green': '#009645',
+  'yellow': '#fa9e0d',
+  'brown': '#9D5B25',
+  'blue': '#005ec4',
+  'purple': '#9900aa',
+  'gray': defaultStationColor,
+  'red-yellow': '#d42e12',
+  'yellow-blue': '#fa9e0d',
+};
+const stationColorMatchExpression = [
+  'match',
+  ['get', 'station_colors'],
+  ...Object.entries(stationColorByName).flat(),
+  defaultStationColor,
+];
 const defaultMapCamera = {
   center: [103.8, 1.350],
   zoom: 10.5,
@@ -86,6 +104,10 @@ async function registerStationSprites() {
 
 function getStationLabel(feature) {
   return `${feature.properties.name} (${feature.properties.station_codes})`;
+}
+
+function getStationColor(feature) {
+  return stationColorByName[feature.properties.station_colors] || defaultStationColor;
 }
 
 function getTimestampMillis(timestamp) {
@@ -187,6 +209,7 @@ function renderSystemStatus() {
     name.textContent = station.properties.name;
     code.className = 'system-disruption-code';
     code.textContent = signal.stationCode;
+    code.style.backgroundColor = getStationColor(station);
     divider.className = 'system-disruption-divider';
     divider.setAttribute('aria-hidden', 'true');
     reportCount.className = 'system-disruption-count';
@@ -621,20 +644,7 @@ map.on('load', async () => {
       maxzoom: 13,
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 5, 1.5, 13, 4],
-        'circle-color': [
-          'match',
-          ['get', 'station_colors'],
-          'red', '#d42e12',
-          'green', '#009645',
-          'yellow', '#fa9e0d',
-          'brown', '#9D5B25',
-          'blue', '#005ec4',
-          'purple', '#9900aa',
-          'gray', '#748477',
-          'red-yellow', '#d42e12',
-          'yellow-blue', '#fa9e0d',
-          '#748477',
-        ],
+        'circle-color': stationColorMatchExpression,
         'circle-stroke-color': '#ffffff',
         'circle-stroke-width': 1,
       },
