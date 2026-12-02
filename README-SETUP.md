@@ -126,6 +126,8 @@ intersections/{intersectionId}/residentDetails/{firebaseUserId}
 
 - `data/city-limits.geojson` is a local copy of the City of Philadelphia City Limits geometry, obtained from the Penn Digital Scholarship [archived file](https://github.com/upenndigitalscholarship/petrodelphia/blob/1607fb17c07f59fdb5de19bae51072a4a5a8f6b0/assets/js/city_limits.geojson). Official metadata: [City of Philadelphia City Limits](https://metadata.phila.gov/#home/datasetdetails/5543868820583086178c4f89/). The City's [official ArcGIS layer](https://services.arcgis.com/fLeGjb7u4uXqeF9q/ArcGIS/rest/services/City_Limits/FeatureServer/0) identifies this exact metadata record. A fresh download could not be verified during development; the archived geometry is bundled instead. Geometry coordinates are preserved; source attributes were removed and attribution added. Update the local file when the source changes. The boundary loads before new location selection; a load failure blocks new selections until retry succeeds.
 
+See [ACCESSIBILITY.md](ACCESSIBILITY.md) for the source-code review and manual acceptance checklist. WCAG 2.2 AA conformance has not been established.
+
 ## 9. Test the updated flow
 
 1. Publish the updated `firestore.rules` in Firebase Console.
