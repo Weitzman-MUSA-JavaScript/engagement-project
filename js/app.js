@@ -7,7 +7,7 @@ import {
 } from './firebase.js';
 
 const PHILADELPHIA_CENTER = [39.9526, -75.1636];
-const STREET_LOCATOR = 'https://citygeo-geocoder-pub.databridge.phila.gov/arcgis/rest/services/Geocoders/Street_Centerline_Locator/GeocodeServer/findAddressCandidates';
+const STREET_NODES = 'https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Street_Nodes/FeatureServer/0/query';
 const MAX_IDEAS_PER_BROWSER = 5;
 const MAX_INTERVENTION_TYPES = 6;
 const INTRO_SEEN_KEY = 'daylighting-intro-seen-v2';
@@ -143,7 +143,6 @@ const searchInput = document.querySelector('#intersection-query');
 const searchButton = document.querySelector('#search-intersection');
 const searchStatus = document.querySelector('#search-status');
 const searchResults = document.querySelector('#search-results');
-const coordinateForm = document.querySelector('#coordinate-form');
 let sessionReady = false;
 let submitting = false;
 const votedIdeas = new Set();
@@ -179,9 +178,9 @@ function updateSubmitButton() {
 }
 
 function validCoordinates(latitude, longitude) {
-  return Number.isFinite(latitude) && Number.isFinite(longitude)
-    && latitude >= 39.6 && latitude <= 40.2
-    && longitude >= -75.4 && longitude <= -74.9;
+  return Number.isFinite(latitude) && Number.isFinite(longitude) &&
+    latitude >= 39.6 && latitude <= 40.2 &&
+    longitude >= -75.4 && longitude <= -74.9;
 }
 
 function selectLocation(latitude, longitude, name = '') {
@@ -247,13 +246,36 @@ function selectFoundLocation(latitude, longitude, name = '') {
   return false;
 }
 
+// Normalize familiar street-name abbreviations to match the City's Street Nodes data.
+function normalizeStreet(value) {
+  return value.toUpperCase().replace(/[.'’]/g, '').replace(/\s+/g, ' ').trim()
+    .replace(/^NORTH /, 'N ').replace(/^SOUTH /, 'S ')
+    .replace(/^EAST /, 'E ').replace(/^WEST /, 'W ')
+    .replace(/ STREET$/, ' ST').replace(/ AVENUE$/, ' AVE')
+    .replace(/ BOULEVARD$/, ' BLVD').replace(/ ROAD$/, ' RD')
+    .replace(/ DRIVE$/, ' DR').replace(/ PLACE$/, ' PL')
+    .replace(/ LANE$/, ' LN').replace(/ COURT$/, ' CT')
+    .replace(/ TERRACE$/, ' TER').replace(/ PARKWAY$/, ' PKWY');
+}
+
+function streetMatches(street, requested) {
+  const actual = normalizeStreet(street);
+  if (actual === requested) return true;
+  const withoutDirection = actual.replace(/^[NSEW] /, '');
+  if (withoutDirection === requested) return true;
+  const withoutSuffix = withoutDirection.replace(/ (ST|AVE|BLVD|RD|DR|PL|LN|CT|TER|PKWY|WAY)$/, '');
+  return withoutSuffix === requested || actual.replace(/ (ST|AVE|BLVD|RD|DR|PL|LN|CT|TER|PKWY|WAY)$/, '') === requested;
+}
+
 searchForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const query = searchInput.value.trim();
   if (!query || searchButton.disabled) return;
   searchResults.replaceChildren();
   searchResults.hidden = true;
-  if (!/\s(?:and|&)\s/i.test(query)) {
+
+  const streets = query.split(/\s*(?:&|@)\s*|\s+and\s+/i).map(normalizeStreet);
+  if (streets.length !== 2 || streets.some((street) => !/^[A-Z0-9 -]+$/.test(street))) {
     searchStatus.textContent = 'Enter two street names separated by & or and.';
     return;
   }
@@ -263,37 +285,42 @@ searchForm.addEventListener('submit', async (event) => {
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 10000);
   try {
+    // Input is limited to letters, numbers, spaces and hyphens above.
+    const where = streets.map((street) => "intersecti LIKE '%" + street + "%'").join(' AND ');
     const params = new URLSearchParams({
-      Street: query,
-      City: 'Philadelphia',
+      where,
+      outFields: 'intersecti',
+      returnGeometry: 'true',
       outSR: '4326',
-      maxLocations: '5',
-      outFields: 'Addr_type',
+      resultRecordCount: '100',
       f: 'json',
     });
-    const response = await fetch(STREET_LOCATOR + '?' + params, { signal: controller.signal });
-    if (!response.ok) throw new Error('Street locator request failed.');
+    const response = await fetch(STREET_NODES + '?' + params, { signal: controller.signal });
+    if (!response.ok) throw new Error('Street Nodes request failed.');
     const data = await response.json();
-    if (data.error) throw new Error('Street locator returned an error.');
-    const candidates = (Array.isArray(data.candidates) ? data.candidates : [])
-      .filter((candidate) => validCoordinates(candidate.location?.y, candidate.location?.x))
-      .filter((candidate) => {
-        const type = candidate.attributes?.Addr_type;
-        return type ? /intersection|streetint/i.test(type) : /\s(?:and|&)\s/i.test(candidate.address || '');
-      });
+    if (data.error || !Array.isArray(data.features)) throw new Error('Street Nodes returned an error.');
+    const candidates = data.features.filter((feature) => {
+      if (!validCoordinates(feature.geometry?.y, feature.geometry?.x)) return false;
+      const names = String(feature.attributes?.intersecti || '').split(/\s*&\s*/);
+      return names.length === 2 && (
+        (streetMatches(names[0], streets[0]) && streetMatches(names[1], streets[1])) ||
+        (streetMatches(names[1], streets[0]) && streetMatches(names[0], streets[1]))
+      );
+    }).slice(0, 10);
     if (candidates.length === 0) {
-      searchStatus.textContent = 'No matching intersections found. Try full street names, use the map, or enter coordinates.';
+      searchStatus.textContent = 'No matching intersections found. Try different street names or select a location on the map.';
       return;
     }
+
     candidates.forEach((candidate) => {
-      const name = String(candidate.address || query);
+      const name = candidate.attributes.intersecti.toLowerCase().replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.className = 'button button-secondary';
       button.type = 'button';
       button.textContent = name;
       button.addEventListener('click', () => {
-        if (selectFoundLocation(candidate.location.y, candidate.location.x, name)) {
+        if (selectFoundLocation(candidate.geometry.y, candidate.geometry.x, name)) {
           searchStatus.textContent = 'Selected ' + name + '.';
           form.elements.title.focus();
         }
@@ -305,18 +332,11 @@ searchForm.addEventListener('submit', async (event) => {
     searchStatus.textContent = candidates.length + ' matching location(s). Choose a result to select it.';
   } catch (error) {
     console.warn('Intersection search failed:', error);
-    searchStatus.textContent = 'Intersection search is unavailable. You can still use the map or enter coordinates.';
+    searchStatus.textContent = 'Intersection search is unavailable. Please try again or select a location on the map.';
   } finally {
     window.clearTimeout(timeout);
     searchButton.disabled = false;
   }
-});
-
-coordinateForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const latitude = document.querySelector('#latitude').valueAsNumber;
-  const longitude = document.querySelector('#longitude').valueAsNumber;
-  if (selectFoundLocation(latitude, longitude)) form.elements.title.focus();
 });
 
 function getLocalSubmissionCount() {
@@ -364,7 +384,7 @@ form.addEventListener('submit', async (event) => {
   setFormStatus('');
 
   if (!selectedCoordinates) {
-    setFormStatus('Please select an intersection using the map, street search, or coordinates first.', true);
+    setFormStatus('Please select an intersection using the map or street search first.', true);
     return;
   }
 
@@ -431,7 +451,6 @@ form.addEventListener('submit', async (event) => {
 
     incrementLocalSubmissionCount();
     form.reset();
-    coordinateForm.reset();
     searchForm.reset();
     searchResults.replaceChildren();
     searchResults.hidden = true;

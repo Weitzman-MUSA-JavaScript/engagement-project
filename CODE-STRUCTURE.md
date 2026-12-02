@@ -3,7 +3,7 @@
 - `index.html` — page structure, editable three-page introduction, map, and contribution form.
 - `styles.css` — responsive layout, introduction overlay, photo gallery, and form styling.
 - `js/firebase.js` — Firebase initialization, anonymous sign-in, public suggestion and vote operations, and private residency writes.
-- `js/app.js` — Leaflet map, first-visit introduction behavior, participation panel, city street-locator search and coordinate fallback, form handling, safe rendering, and user interactions.
+- `js/app.js` — Leaflet map, first-visit introduction behavior, participation panel, public Street Nodes intersection search, form handling, safe rendering, and user interactions.
 - `firestore.rules` — public suggestion permissions, one-vote rules, and private residency access controls.
 - `images/intro/` — the daylighting diagram and eight intervention photographs referenced directly in `index.html`. Photo maintenance and accessibility guidance is in `README-SETUP.md`.
 - `README-SETUP.md` — Firebase setup, local testing, privacy model, and deployment notes.
