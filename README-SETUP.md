@@ -10,7 +10,6 @@ The website files are located in the repository root directory.
 - Saves public intersection suggestions to Cloud Firestore.
 - Shows suggestions submitted by other visitors in real time.
 - Lets each anonymous Firebase user upvote an idea once.
-- Lets submitters optionally report whether they live within 1/4 mile of the proposed intersection.
 - Lets submitters optionally share a home address, with explicit consent, in a separate private Firestore subcollection.
 
 The organization claim/application workflow and planner dashboard remain later phases. A suggestion is not permission to alter the public right-of-way.
@@ -61,10 +60,9 @@ The introduction appears once per browser, using local storage. Visitors can reo
 
 ## 5. Resident proximity and address privacy
 
-Both residence fields are optional:
+The home-address field is optional:
 
-- **Lives within 1/4 mile:** a self-reported response (`yes`, `no`, or `unsure`). The app does not independently calculate or verify this distance.
-- **Home address:** optional. A visitor must check the consent box before submitting an address.
+- **Home address:** optional. A visitor must check the consent box before submitting an address. If no address is provided, no private resident-details record is created.
 
 Public suggestion data stays in `intersections/{intersectionId}`. Address and proximity data are stored separately at:
 
@@ -72,13 +70,11 @@ Public suggestion data stays in `intersections/{intersectionId}`. Address and pr
 intersections/{intersectionId}/residentDetails/{firebaseUserId}
 ```
 
-The address is not copied into the public intersection document, public idea card, or map marker. Firestore rules allow the submitter to read, update, or delete their own residency record. Accounts carrying the trusted custom claim `planner: true` can read resident records for planning purposes.
+The address is not copied into the public intersection document, public idea card, or map marker. Firestore rules allow the submitter to read, update, or delete their own residency record. The Firestore rules include a future-ready check for the trusted custom claim `planner: true`, but no planner accounts are currently configured and no planner interface is available. Do not describe planner access as active.
 
-Planner access is **not enabled for any account by this code alone**. A trusted project administrator must assign the custom claim through the Firebase Admin SDK in a secure server-side environment. Never add a client-side button or form that assigns the planner claim. Do not distribute service-account credentials to the browser.
+Planner access is **not currently enabled**. The rules are prepared to recognize a future `planner: true` custom claim, but this class-project version does not create planner accounts, assign claims, or provide a planner dashboard. If planner access is added in a future phase, a trusted project administrator must assign the claim through the Firebase Admin SDK in a secure server-side environment. Never add a client-side button or form that assigns the planner claim. Do not distribute service-account credentials to the browser.
 
 Firebase project administrators with database access can also access Firestore data. The form's consent explanation says this. Before opening the site to the public, define who the planners are, how planner accounts are authenticated, how long addresses are retained, how deletion requests will be handled, and what analysis will be performed.
-
-The 1/4-mile response is self-reported. The app does not currently geocode addresses or automatically calculate the distance from a home to an intersection. Do not describe the response as verified proximity.
 
 **Prototype limitation:** The current anonymous Firebase identity is a browser-level identity, not a verified real-world person. The submitter can access their own private record while using the same anonymous Firebase identity. A different browser or cleared authentication state may create a new anonymous identity. This is suitable for a prototype, not a verified resident enrollment system.
 
@@ -128,7 +124,6 @@ intersections/{intersectionId}/residentDetails/{firebaseUserId}
 2. Run the app locally.
 3. Confirm the introduction appears; use Next, Back, Skip, and Explore the map. Close it and test reopening it from the header.
 4. Submit a test suggestion with no address and no proximity response.
-5. Submit another test suggestion with **Yes** for living within 1/4 mile, but no address.
 6. Submit a test suggestion with a test address and the consent box checked.
 7. In Firestore, verify the public intersection document contains no address. Verify the separate `residentDetails` document exists.
 8. While signed in as the submitting anonymous user, verify the own-record read works through the Firebase Emulator or an authorized test query.

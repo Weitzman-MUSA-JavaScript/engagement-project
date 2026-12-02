@@ -92,7 +92,6 @@ service cloud.firestore {
           return data.keys().hasOnly([
               'userId',
               'homeAddress',
-              'livesNearby',
               'addressConsent',
               'createdAt',
               'updatedAt'
@@ -100,7 +99,6 @@ service cloud.firestore {
             && data.keys().hasAll([
               'userId',
               'homeAddress',
-              'livesNearby',
               'addressConsent',
               'createdAt',
               'updatedAt'
@@ -108,7 +106,6 @@ service cloud.firestore {
             && data.userId == userId
             && data.homeAddress is string
             && data.homeAddress.size() <= 250
-            && data.livesNearby in ['yes', 'no', 'unsure']
             && data.addressConsent is bool
             && (data.homeAddress.size() == 0 || data.addressConsent == true);
         }

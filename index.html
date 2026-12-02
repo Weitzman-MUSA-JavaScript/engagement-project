@@ -141,23 +141,15 @@
           <textarea id="description" name="description" rows="3" maxlength="500" placeholder="For example: drivers frequently park close to the crosswalk, making it difficult to see people crossing."></textarea>
 
           <fieldset class="residency-fieldset">
-            <legend>Your connection to this location <span class="optional">(optional)</span></legend>
-            <label for="lives-nearby">Do you live within ¼ mile of this intersection?</label>
-            <select id="lives-nearby" name="livesNearby">
-              <option value="unsure">Not sure / prefer not to say</option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-
-            <label for="home-address">Home address <span class="optional">(optional)</span></label>
+            <legend>Home address <span class="optional">(optional)</span></legend>
             <input id="home-address" name="homeAddress" type="text" maxlength="250"
               autocomplete="street-address" placeholder="Street address, Philadelphia, PA">
 
             <label class="check-row consent-row" for="address-consent">
               <input id="address-consent" name="addressConsent" type="checkbox">
-              I consent to share this address with designated project planners for neighborhood-proximity analysis.
+              I consent to store this address privately for possible future neighborhood-proximity analysis by authorized project planners.
             </label>
-            <p class="privacy-note">Your proximity response is self-reported. If you provide an address and consent, it is stored separately from the public suggestion. It is not shown on the public map or idea cards. Access is restricted to your account and designated planner accounts. Firebase project administrators may also access database records.</p>
+            <p class="privacy-note">Your home address is optional. If you provide one and consent, it is stored separately from the public suggestion and is not shown on the public map or idea cards. Planner access is not currently enabled. Firebase project administrators may also access database records.</p>
           </fieldset>
 
           <p class="form-note">You can submit up to five suggestions from this browser. Please do not include personal or sensitive information in the public description.</p>
