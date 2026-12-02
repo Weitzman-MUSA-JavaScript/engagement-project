@@ -26,6 +26,6 @@ const map = initMap(mapEl, data, events);
 // Make these reachable from the browser console, for checking
 Object.assign(window, { map, data, events });
 
-// Set up the housing search 
+// Set up the housing search
 const searchEl = document.querySelector('#housing-search');
 initHousingSearch(searchEl, data.housing, events);
