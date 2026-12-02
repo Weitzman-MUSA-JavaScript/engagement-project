@@ -7,7 +7,7 @@ The website files are located in the repository root directory.
 - Displays a Leaflet map centered on Philadelphia.
 - Shows a three-page introduction on first visit, with a daylighting diagram and eight intervention photographs.
 - Uses a map-first desktop layout and stacked mobile layout, with separate Suggest an Intersection and Community Ideas views.
-- Lets visitors click the map or search by intersecting street names using Philadelphia's [Street Nodes dataset](https://opendataphilly.org/datasets/street-nodes/), hosted on ArcGIS Online. Only the explicit intersection query is sent to the service, never the private home-address field.
+- Lets visitors click the map or use a local intersection autocomplete backed by Philadelphia's [Street Nodes dataset](https://opendataphilly.org/datasets/street-nodes/). Search terms stay in the browser; there is no external geocoding request.
 - Saves public intersection suggestions to Cloud Firestore.
 - Shows suggestions submitted by other visitors in real time.
 - Lets each anonymous Firebase user upvote an idea once.
@@ -110,7 +110,7 @@ intersections/{intersectionId}/residentDetails/{firebaseUserId}
 - The five-suggestion limit is a browser-side convenience, not a secure global limit.
 - Anonymous authentication identifies a browser account, not a verified person or organization.
 - Map clicks are approximate and use the same rectangular bounds as the Firestore rules. The app does not verify exact municipal boundaries or snap clicks to official street intersections.
-- Street-name search depends on the public ArcGIS Online Street Nodes service. Some complex intersections and street aliases may not match its recorded names. Browser availability and returned candidates require testing; map selection remains available if search fails.
+- The local `data/intersections.json` file contains columns `node_id`, `name`, `lat`, and `lng`, with 24,961 source nodes. The browser loads it once on the first search. Update this file when the underlying Street Nodes dataset is refreshed. Same-name nodes within approximately 60 meters are represented by one real node; farther-apart same-name locations are listed separately from north to south. The current database schema remains unchanged. Some complex intersections and street aliases may not match recorded names.
 - Address geocoding and automatic proximity calculation are not implemented.
 - Planner roles require secure custom-claim provisioning; a planner dashboard is not implemented.
 - Add Firebase App Check, rate limiting/abuse monitoring, moderation, a data-retention policy, and a tested production ruleset before broad public use.
@@ -123,7 +123,7 @@ intersections/{intersectionId}/residentDetails/{firebaseUserId}
 1. Publish the updated `firestore.rules` in Firebase Console.
 2. Run the app locally.
 3. Confirm the introduction appears; use Next, Back, Skip Introduction, and Explore the Map!. Close it and test reopening it from the header.
-4. Test both participation views, map clicks, named intersection search (e.g. Broad St & Washington Ave), and Clear Selection. Check keyboard navigation and mobile reflow. Submit a test suggestion with no address.
+4. Test both participation views, map clicks, local intersection autocomplete (e.g. Broad, Broad St & Washington Ave, and Washington Ave & Broad St), selection by mouse and keyboard (Arrow keys, Enter, Escape and Tab), and Clear Selection. Check keyboard navigation and mobile reflow. Submit a test suggestion with no address.
 5. Submit a test suggestion with a test address and the consent box checked.
 7. In Firestore, verify the public intersection document contains no address. Verify the separate `residentDetails` document exists.
 8. While signed in as the submitting anonymous user, verify the own-record read works through the Firebase Emulator or an authorized test query.
