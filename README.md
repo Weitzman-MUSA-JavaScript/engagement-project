@@ -79,12 +79,6 @@ npm ci
 npx serve .
 ```
 
-To use Mapbox locally, follow the token setup in [README-SETUP.md](README-SETUP.md); without local configuration, OpenStreetMap is used. Run `npm run js-lint` and `npm run css-lint` to check code style.
+For local Mapbox tiles, create an untracked `data/mapbox-config.json` with a `publicToken` property containing your public Mapbox token. Without this file, OpenStreetMap is used. Run `npm run js-lint` and `npm run css-lint` to check code style.
 
-### Documentation
-
-- [README-SETUP.md](README-SETUP.md) — setup, data model, deployment, and prototype limitations.
-- [CODE-STRUCTURE.md](CODE-STRUCTURE.md) — repository file guide.
-- [ACCESSIBILITY.md](ACCESSIBILITY.md) — source review and manual accessibility checks.
-- [FINAL-REVIEW.md](FINAL-REVIEW.md) — demonstration plan, final acceptance tests, and course submission checklist.
-- [INSTRUCTIONS.md](INSTRUCTIONS.md) — original course requirements.
+See [INSTRUCTIONS.md](INSTRUCTIONS.md) for the original course requirements.
