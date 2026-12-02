@@ -263,7 +263,7 @@ map.on('click', async (event) => {
   }
 
   switchPanel('suggest');
-  resetIntersectionSearch();
+  closeIntersectionDropdown();
   const request = ++mapSelectionRequest;
   mapSelectionPending = true;
   updateSubmitButton();
@@ -279,6 +279,7 @@ map.on('click', async (event) => {
     }
     if (selectLocation(nearest.lat, nearest.lng, nearest.name)) {
       searchInput.value = nearest.name;
+      searchStatus.textContent = 'Selected ' + nearest.name + '.';
       setFormStatus('');
     }
   } catch (error) {
