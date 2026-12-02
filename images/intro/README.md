@@ -1,15 +1,23 @@
 # Introduction photos
 
-Place images for the two welcome slides in this folder. Suggested filenames:
+The introduction has three slides: about the project, what daylighting is, and eight examples. Edit the draft text in repository-root `index.html`.
 
-- `daylighting-example.jpg` — daylighting / intersection visibility example
-- `painted-curb-extension.jpg` — painted curb extension or temporary pedestrian space
-- `planters-and-flexposts.jpg` — planters, bollards, flex posts, or another intervention
+Place your own photographs in this folder using the following filenames:
 
-The three image slots in the repository-root index.html already point to these filenames. Add the photos with these exact names and the placeholders will automatically be replaced. To use different filenames, edit the corresponding `data-image-src` value. For example:
+| Slide | Image | Filename |
+| --- | --- | --- |
+| 2 | Intersection visibility (optional extra photo) | `daylighting-example.jpg` |
+| 3 | Flex Posts / Bollards | `flex-posts-bollards.jpg` |
+| 3 | Curb Extension | `painted-curb-extension.jpg` |
+| 3 | Bus Bumpout | `bus-bumpout.jpg` |
+| 3 | Planters | `planters.jpg` |
+| 3 | Green Stormwater Infrastructure | `green-stormwater-infrastructure.jpg` |
+| 3 | Bike Parking / IndeGo Station | `bike-parking-indego.jpg` |
+| 3 | Public Art / Paint | `public-art-paint.jpg` |
+| 3 | Streetery | `streetery.jpg` |
 
-```html
-<img data-image-src="images/intro/daylighting-example.jpg" alt="Describe what is shown" hidden>
-```
+Images with these exact names automatically replace the placeholders. For a different filename or extension, update the corresponding `data-image-src` attribute.
 
-Edit the adjacent caption, alt text, and photo-credit text as well. Use images you have permission to publish. Record the photographer, organization, source URL, and any applicable license in the caption or an accompanying citation page. Compress large images for web use.
+Before publishing, replace each image's draft `alt` attribute with a concise description of the actual photograph and the relevant visibility improvement. Add explanatory captions and photo credits, including source URLs and licenses as applicable. Use images you have permission to publish and compress large files. The gallery uses two columns on larger screens and one on small screens.
+
+Accessibility target: WCAG 2.2 AA and [The A11Y Project checklist](https://www.a11yproject.com/checklist/). Check keyboard navigation (Tab, Shift+Tab, Enter, Escape), focus restoration, slide announcement, contrast, text zoom/reflow, and informative alternatives for every photo. This is a testing target, not a claim of conformance.
