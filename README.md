@@ -16,6 +16,8 @@ Search for or select an MRT/LRT station on the map. Selecting a station tilts th
 
 Searches contribute to a separate activity signal and never count as delay reports. A possible-disruption warning appears when at least three distinct anonymous Firebase users search for the same station within a rolling 15-minute window. A disruption signal appears when at least three distinct anonymous Firebase users report a delay at that station in the same window. These signals expire as activity ages out and are not official service announcements. The chart contains aggregate activity collected from deployment onward; it does not expose raw participant records.
 
+The home screen lists active disruption signals separately from search surges, ordered by recent report count. Selecting a listed station opens its detail view, and active disruptions pulse on the map.
+
 Until Firebase is configured, the page runs in preview mode. Preview reports stay in the current browser tab and are not shared.
 
 ## Data & Citations

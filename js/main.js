@@ -24,13 +24,17 @@ const activityTimeLabels = document.querySelector('#activity-time-labels');
 const activitySummary = document.querySelector('#activity-summary');
 const activityUpdated = document.querySelector('#activity-updated');
 const prototypeNote = document.querySelector('#prototype-note');
+const systemStatusPanel = document.querySelector('#system-status-panel');
+const systemStatusEmpty = document.querySelector('#system-status-empty');
+const systemDisruptionList = document.querySelector('#system-disruption-list');
+const systemStatusUpdated = document.querySelector('#system-status-updated');
 
 const activityBucketMs = 15 * 60 * 1000;
 const chartWindowMs = 6 * 60 * 60 * 1000;
 const chartBucketCount = chartWindowMs / activityBucketMs + 1;
 const defaultMapCamera = {
   center: [103.8, 1.350],
-  zoom: 11,
+  zoom: 10.5,
   bearing: 0,
   pitch: 0,
 };
@@ -43,10 +47,14 @@ const map = new mapboxgl.Map({
 });
 
 let stations = [];
+let stationsByCode = new Map();
 let selectedStation = null;
 let backendConnected = false;
+let signalConnectionFailed = false;
 let stationSignals = new Map();
 let signalExpiryTimer = null;
+let systemStatusExpiryTimer = null;
+const disruptionMarkers = new Map();
 const previewReports = new Map();
 
 async function registerStationSprites() {
@@ -78,6 +86,135 @@ async function registerStationSprites() {
 
 function getStationLabel(feature) {
   return `${feature.properties.name} (${feature.properties.station_codes})`;
+}
+
+function getTimestampMillis(timestamp) {
+  return typeof timestamp?.toMillis === 'function' ? timestamp.toMillis() : 0;
+}
+
+function getActiveDisruptions(now) {
+  return [...stationSignals.values()]
+    .map((signal) => ({
+      signal,
+      station: stationsByCode.get(signal.stationCode),
+    }))
+    .filter(({ signal, station }) => (
+      station &&
+      signal.isDisrupted &&
+      getTimestampMillis(signal.disruptionExpiresAt) > now
+    ))
+    .sort((first, second) => (
+      second.signal.reportCount - first.signal.reportCount ||
+      first.station.properties.name.localeCompare(second.station.properties.name)
+    ));
+}
+
+function updateDisruptionMarkers(disruptions) {
+  const activeStationCodes = new Set(
+    disruptions.map(({ signal }) => signal.stationCode),
+  );
+
+  for (const [stationCode, marker] of disruptionMarkers) {
+    if (!activeStationCodes.has(stationCode)) {
+      marker.remove();
+      disruptionMarkers.delete(stationCode);
+    }
+  }
+
+  for (const { signal, station } of disruptions) {
+    let marker = disruptionMarkers.get(signal.stationCode);
+    if (!marker) {
+      const element = document.createElement('div');
+      element.className = 'disruption-marker';
+      element.setAttribute('aria-hidden', 'true');
+      marker = new mapboxgl.Marker({ element, anchor: 'center' })
+        .setLngLat(station.geometry.coordinates)
+        .addTo(map);
+      disruptionMarkers.set(signal.stationCode, marker);
+    }
+  }
+}
+
+function renderSystemStatus() {
+  if (systemStatusExpiryTimer) {
+    clearTimeout(systemStatusExpiryTimer);
+    systemStatusExpiryTimer = null;
+  }
+
+  if (!backendConnected) {
+    systemStatusEmpty.hidden = false;
+    systemStatusEmpty.textContent = !isFirebaseConfigured
+      ? 'Live status is unavailable'
+      : signalConnectionFailed
+        ? 'Could not load live status'
+        : 'Connecting to live status...';
+    systemDisruptionList.hidden = true;
+    systemDisruptionList.replaceChildren();
+    systemStatusUpdated.textContent = !isFirebaseConfigured
+      ? 'Firebase is not configured'
+      : signalConnectionFailed
+        ? 'Please try again later'
+        : 'Waiting for live data';
+    updateDisruptionMarkers([]);
+    return;
+  }
+
+  const now = Date.now();
+  const disruptions = getActiveDisruptions(now);
+  systemStatusEmpty.hidden = disruptions.length > 0;
+  systemStatusEmpty.textContent = 'No disruptions reported';
+  systemDisruptionList.hidden = disruptions.length === 0;
+  systemDisruptionList.replaceChildren(...disruptions.map(({ signal, station }) => {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    const stationInfo = document.createElement('span');
+    const name = document.createElement('span');
+    const code = document.createElement('span');
+    const divider = document.createElement('span');
+    const reportCount = document.createElement('span');
+    const status = document.createElement('span');
+    const count = signal.reportCount || 0;
+
+    button.className = 'system-disruption-link';
+    button.type = 'button';
+    button.dataset.stationCode = signal.stationCode;
+    button.setAttribute(
+      'aria-label',
+      `${station.properties.name} (${signal.stationCode}), ${count} reports, disrupted`,
+    );
+    stationInfo.className = 'system-disruption-station';
+    name.className = 'system-disruption-name';
+    name.textContent = station.properties.name;
+    code.className = 'system-disruption-code';
+    code.textContent = signal.stationCode;
+    divider.className = 'system-disruption-divider';
+    divider.setAttribute('aria-hidden', 'true');
+    reportCount.className = 'system-disruption-count';
+    reportCount.textContent = `${count} report${count === 1 ? '' : 's'}`;
+    status.className = 'system-disruption-badge';
+    status.textContent = 'Disrupted';
+
+    stationInfo.append(name, code);
+    button.append(stationInfo, divider, reportCount, status);
+    item.append(button);
+    return item;
+  }));
+  systemStatusUpdated.textContent = `Last updated: ${formatActivityTime(now)}`;
+  updateDisruptionMarkers(disruptions);
+
+  const nextExpiry = disruptions.reduce(
+    (earliest, { signal }) => Math.min(
+      earliest,
+      getTimestampMillis(signal.disruptionExpiresAt),
+    ),
+    Infinity,
+  );
+  if (Number.isFinite(nextExpiry)) {
+    systemStatusExpiryTimer = setTimeout(
+      renderSystemStatus,
+      nextExpiry - now + 50,
+    );
+  }
 }
 
 function updateSignalCard(state, title, summary) {
@@ -232,13 +369,13 @@ function renderStationSignal() {
     updateSignalCard(
       'disruption',
       'Station disrupted',
-      `Multiple delay reports received from at least three anonymous accounts in the last 15 minutes. Last updated ${updatedAt}.`,
+      `Multiple delay reports received from at least 3 users in the last 15 minutes. Last updated ${updatedAt}.`,
     );
   } else if (searchSurgeIsActive) {
     updateSignalCard(
       'search-surge',
       'Possible disruption',
-      `Search activity has surged: at least three distinct anonymous accounts searched this station in the last 15 minutes. Last updated ${updatedAt}.`,
+      `Search activity has surged: at least 15 users searched this station in the last 15 minutes. Last updated ${updatedAt}.`,
     );
   } else {
     const searchLabel = `search${searchCount === 1 ? '' : 'es'}`;
@@ -254,6 +391,7 @@ function renderStationSignal() {
 function showStation(feature) {
   selectedStation = feature;
   stationPanel.hidden = false;
+  systemStatusPanel.hidden = true;
   stationName.textContent = feature.properties.name;
   stationCodes.textContent = feature.properties.station_codes;
   searchFeedback.textContent = '';
@@ -282,6 +420,7 @@ backButton.addEventListener('click', () => {
     signalExpiryTimer = null;
   }
   stationPanel.hidden = true;
+  systemStatusPanel.hidden = false;
   stationSearchInput.value = '';
   searchFeedback.textContent = '';
   map.flyTo({
@@ -299,6 +438,9 @@ function populateStationSearch(rail) {
       feature.properties.station_codes
     ))
     .sort((first, second) => first.properties.name.localeCompare(second.properties.name));
+  stationsByCode = new Map(
+    stations.map((feature) => [feature.properties.station_codes, feature]),
+  );
 
   const options = document.createDocumentFragment();
   for (const feature of stations) {
@@ -308,6 +450,32 @@ function populateStationSearch(rail) {
   }
   stationOptions.replaceChildren(options);
 }
+
+systemDisruptionList.addEventListener('click', async (event) => {
+  if (!(event.target instanceof Element)) {
+    return;
+  }
+
+  const button = event.target.closest('button[data-station-code]');
+  if (!(button instanceof HTMLButtonElement)) {
+    return;
+  }
+
+  const station = stationsByCode.get(button.dataset.stationCode);
+  if (!station) {
+    return;
+  }
+
+  showStation(station);
+  if (backendConnected) {
+    try {
+      await submitStationSignal(station.properties.station_codes, 'search');
+    } catch (error) {
+      console.error('Could not record status panel station selection', error);
+      searchFeedback.textContent = 'Station selected, but the search signal could not be recorded.';
+    }
+  }
+});
 
 stationSearchForm.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -335,7 +503,7 @@ stationSearchForm.addEventListener('submit', async (event) => {
       const result = await submitStationSignal(station.properties.station_codes, 'search');
       searchFeedback.textContent = result.accepted
         ? 'Search activity recorded anonymously'
-        : 'You have searched for this station before';
+        : 'You are at the searched station';
     } catch (error) {
       console.error('Could not record station search', error);
       searchFeedback.textContent = 'Station found, but the search signal could not be recorded';
@@ -380,25 +548,32 @@ reportButton.addEventListener('click', async () => {
 
 async function connectToSharedSignals() {
   if (!isFirebaseConfigured) {
+    renderSystemStatus();
     return;
   }
 
   try {
     backendConnected = await connectFirebase();
     if (!backendConnected) {
+      signalConnectionFailed = true;
+      renderSystemStatus();
       return;
     }
 
+    signalConnectionFailed = false;
     reportFeedback.textContent = 'Anonymous reporting is connected';
-    prototypeNote.textContent = 'Note: Community signals are not official service updates. Three distinct anonymous accounts must report a delay within 15 minutes to create a disruption signal; search surges are shown separately and do not count as reports.';
+    prototypeNote.textContent = 'Note: Community signals are not official service updates. 3 users must report a delay within 15 minutes to create a disruption signal. Search surges are shown separately and do not count as reports';
     listenToStationSignals(
       (signals) => {
         stationSignals = new Map(signals.map((signal) => [signal.stationCode, signal]));
+        renderSystemStatus();
         renderStationSignal();
       },
       (error) => {
         console.error('Could not load station signals', error);
         backendConnected = false;
+        signalConnectionFailed = true;
+        renderSystemStatus();
         signalSummary.textContent = 'Live station signals are temporarily unavailable';
         reportFeedback.textContent = 'Firebase could not load. Reports are not being stored';
         prototypeNote.textContent = 'Firebase could not connect, so shared searches and reports are unavailable';
@@ -406,6 +581,8 @@ async function connectToSharedSignals() {
     );
   } catch (error) {
     console.error('Could not connect to Firebase', error);
+    signalConnectionFailed = true;
+    renderSystemStatus();
     reportFeedback.textContent = 'Firebase could not connect. Reports will not be shared';
     signalSummary.textContent = 'Firebase could not connect, so shared signals are unavailable';
     prototypeNote.textContent = 'Firebase could not connect, so shared searches and reports are unavailable';

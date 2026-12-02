@@ -1,5 +1,5 @@
 const reportThreshold = 3;
-const searchSurgeThreshold = 3;
+const searchSurgeThreshold = 15;
 const signalWindowMs = 15 * 60 * 1000;
 const activityBucketMs = 15 * 60 * 1000;
 const activityBucketCount = 25;

@@ -13,81 +13,90 @@
     <main>
         <div id="map" aria-label="Map of Singapore's MRT and LRT lines"></div>
 
-        <aside class="control-panel" aria-labelledby="app-title">
-            <header class="panel-header">
-                <p class="eyebrow">SG MRT Downdetector</p>
-                <h1 id="app-title">MRT Down or Not?</h1>
-                <p>Alamak...Experiencing a delay? See if others are too</p>
-            </header>
+        <aside class="control-stack" aria-labelledby="app-title">
+            <section class="control-panel">
+                <header class="panel-header">
+                    <p class="eyebrow">SG MRT Downdetector</p>
+                    <h1 id="app-title">MRT Down or Not?</h1>
+                    <p>Alamak...Experiencing a delay? See if others are too</p>
+                </header>
 
-            <form id="station-search-form">
-                <label for="station-search">Find a station</label>
-                <div class="search-row">
-                    <input
-                        id="station-search"
-                        name="station"
-                        type="search"
-                        list="station-options"
-                        placeholder="Search by station name or code"
-                        autocomplete="off"
-                        required
-                    >
-                    <datalist id="station-options"></datalist>
-                    <button type="submit">Find</button>
-                </div>
-                <p id="search-feedback" class="feedback" aria-live="polite"></p>
-            </form>
-
-            <section id="station-panel" class="station-panel" aria-labelledby="station-name" hidden>
-                <button id="back-button" class="back-button" type="button">Back to Home</button>
-                <p class="eyebrow">Selected Station</p>
-                <h2 id="station-name"></h2>
-                <p id="station-codes" class="station-codes"></p>
-
-                <div id="signal-card" class="signal-card" data-state="clear">
-                    <span class="signal-indicator" aria-hidden="true"></span>
-                    <div>
-                        <h3 id="signal-title">Community signal</h3>
-                        <p id="signal-summary">Shared reports will appear here once connected</p>
+                <form id="station-search-form">
+                    <label for="station-search">Find a station</label>
+                    <div class="search-row">
+                        <input
+                            id="station-search"
+                            name="station"
+                            type="search"
+                            list="station-options"
+                            placeholder="Search by station name or code"
+                            autocomplete="off"
+                            required
+                        >
+                        <datalist id="station-options"></datalist>
+                        <button type="submit">Find</button>
                     </div>
-                </div>
+                    <p id="search-feedback" class="feedback" aria-live="polite"></p>
+                </form>
 
-                <section class="activity-section" aria-labelledby="activity-title">
-                    <div class="activity-heading">
-                        <h3 id="activity-title">Recent Searches &amp; Reports</h3>
-                        <span>Last 6 hours</span>
-                    </div>
-                    <div
-                        id="activity-chart"
-                        class="activity-chart"
-                        role="img"
-                        aria-labelledby="activity-title"
-                        aria-describedby="activity-summary"
-                    >
-                        <div id="activity-bars" class="activity-bars" aria-hidden="true"></div>
-                        <div id="activity-time-labels" class="activity-time-labels" aria-hidden="true"></div>
-                    </div>
-                    <div class="activity-footer">
-                        <div class="activity-legend" aria-hidden="true">
-                            <span><i class="legend-search"></i> Searches</span>
-                            <span><i class="legend-report"></i> Reports</span>
+                <section id="station-panel" class="station-panel" aria-labelledby="station-name" hidden>
+                    <button id="back-button" class="back-button" type="button">Back to Home</button>
+                    <p class="eyebrow">Selected Station</p>
+                    <h2 id="station-name"></h2>
+                    <p id="station-codes" class="station-codes"></p>
+
+                    <div id="signal-card" class="signal-card" data-state="clear">
+                        <span class="signal-indicator" aria-hidden="true"></span>
+                        <div>
+                            <h3 id="signal-title">Community signal</h3>
+                            <p id="signal-summary">Shared reports will appear here once connected</p>
                         </div>
-                        <p id="activity-updated" class="activity-updated"></p>
                     </div>
-                    <p id="activity-summary" class="visually-hidden"></p>
+
+                    <section class="activity-section" aria-labelledby="activity-title">
+                        <div class="activity-heading">
+                            <h3 id="activity-title">Recent Searches &amp; Reports</h3>
+                            <span>Last 6 hours</span>
+                        </div>
+                        <div
+                            id="activity-chart"
+                            class="activity-chart"
+                            role="img"
+                            aria-labelledby="activity-title"
+                            aria-describedby="activity-summary"
+                        >
+                            <div id="activity-bars" class="activity-bars" aria-hidden="true"></div>
+                            <div id="activity-time-labels" class="activity-time-labels" aria-hidden="true"></div>
+                        </div>
+                        <div class="activity-footer">
+                            <div class="activity-legend" aria-hidden="true">
+                                <span><i class="legend-search"></i> Searches</span>
+                                <span><i class="legend-report"></i> Reports</span>
+                            </div>
+                            <p id="activity-updated" class="activity-updated"></p>
+                        </div>
+                        <p id="activity-summary" class="visually-hidden"></p>
+                    </section>
+
+                    <button id="report-button" class="report-button" type="button">
+                        I’m experiencing a delay
+                    </button>
+                    <p id="report-feedback" class="feedback" role="status">
+                        Preview only: reports are not shared with other riders yet
+                    </p>
                 </section>
 
-                <button id="report-button" class="report-button" type="button">
-                    I’m experiencing a delay
-                </button>
-                <p id="report-feedback" class="feedback" role="status">
-                    Preview only: reports are not shared with other riders yet
+                <p id="prototype-note" class="prototype-note">
+                    Connecting to Database
                 </p>
             </section>
 
-            <p id="prototype-note" class="prototype-note">
-                Prototype
-            </p>
+            <section id="system-status-panel" class="system-status-panel" aria-labelledby="system-status-title">
+                <h2 id="system-status-title" class="eyebrow">Live System Status</h2>
+                <p id="system-status-empty" class="system-status-empty">Connecting to live status...</p>
+                <ol id="system-disruption-list" class="system-disruption-list" aria-label="Active disruptions" hidden></ol>
+                <p id="system-status-updated" class="system-status-updated">Waiting for live data</p>
+            </section>
         </aside>
     </main>
     <script src="https://unpkg.com/lodash@4.17.21/lodash.min.js"></script>
