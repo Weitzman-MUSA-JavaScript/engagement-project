@@ -803,6 +803,7 @@ fieldset legend {
     flex-wrap: wrap;
   }
 }
+
 .mapbox-brand {
   display: block;
   background: rgb(255 255 255 / 90%);
