@@ -25,7 +25,7 @@ The organization claim/application workflow and planner dashboard remain later p
 
 Do not use permissive test rules such as `allow read, write: if true`.
 
-**Important:** Publish the updated rules before testing submissions with residency information. The current deployed rules do not include the new private subcollection permissions until you publish this file.
+**Important:** If configuring a new Firebase project or changing the rules, publish the current `firestore.rules` before testing. Existing deployments that already use these rules do not require republishing. Use fictitious addresses only for class-project testing.
 
 ## 2. Firebase web configuration
 
@@ -78,7 +78,7 @@ Firebase project administrators with database access can also access Firestore d
 
 ## 6. GitHub Pages deployment
 
-The GitHub Pages workflow publishes the repository root directory, where index.html is located. Commit changes to the main branch and confirm the deployment in the GitHub Actions tab.
+The GitHub Pages workflow publishes the repository root directory, where `index.html` is located. In Settings → Pages → Build and deployment, set Source to **GitHub Actions**, not Deploy from a branch. The branch-based Jekyll build does not generate the Mapbox configuration. Commit changes to the main branch and confirm the **Deploy static content to Pages** workflow succeeds. If the token changes, run that workflow manually against `main`.
 
 ### Mapbox basemap setup
 
@@ -126,17 +126,13 @@ intersections/{intersectionId}/residentDetails/{firebaseUserId}
 
 - `data/city-limits.geojson` is a local copy of the City of Philadelphia City Limits geometry, obtained from the Penn Digital Scholarship [archived file](https://github.com/upenndigitalscholarship/petrodelphia/blob/1607fb17c07f59fdb5de19bae51072a4a5a8f6b0/assets/js/city_limits.geojson). Official metadata: [City of Philadelphia City Limits](https://metadata.phila.gov/#home/datasetdetails/5543868820583086178c4f89/). The City's [official ArcGIS layer](https://services.arcgis.com/fLeGjb7u4uXqeF9q/ArcGIS/rest/services/City_Limits/FeatureServer/0) identifies this exact metadata record. A fresh download could not be verified during development; the archived geometry is bundled instead. Geometry coordinates are preserved; source attributes were removed and attribution added. Update the local file when the source changes. The boundary loads before new location selection; a load failure blocks new selections until retry succeeds.
 
-See [ACCESSIBILITY.md](ACCESSIBILITY.md) for the source-code review and manual acceptance checklist. WCAG 2.2 AA conformance has not been established.
+See [ACCESSIBILITY.md](ACCESSIBILITY.md) for the source-code review and manual acceptance checklist. WCAG 2.2 AA conformance has not been established. See [FINAL-REVIEW.md](FINAL-REVIEW.md) for class presentation and final acceptance tests.
 
 ## 9. Test the updated flow
 
-1. Publish the updated `firestore.rules` in Firebase Console.
-2. Run the app locally.
-3. Confirm the introduction appears; use Next, Back, Skip Introduction, and Explore the Map!. Close it and test reopening it from the header.
-4. Test scroll-wheel zoom, Reset Map View, city outline, clicks outside the city, highlighted markers and their idea cards, both participation views, zoomed-out map clicks, snapping near a named intersection, clicks more than 40 meters from any named node, and local intersection autocomplete (e.g. Broad, Broad St & Washington Ave, and Washington Ave & Broad St), selection by mouse and keyboard (Arrow keys, Enter, Escape and Tab), and Clear Selection. Check keyboard navigation and mobile reflow. Submit a test suggestion with no address.
-5. Submit a test suggestion with a test address and the consent box checked.
-7. In Firestore, verify the public intersection document contains no address. Verify the separate `residentDetails` document exists.
-8. While signed in as the submitting anonymous user, verify the own-record read works through the Firebase Emulator or an authorized test query.
-9. Verify an unrelated anonymous account cannot read the private resident record.
-10. Verify an account with a trusted `planner: true` custom claim can read the private record, once planner provisioning is configured.
-11. Confirm a normal website visitor can still see the suggestion and upvote it without seeing any address.
+1. Confirm Firebase anonymous authentication and published rules are configured; do not replace working rules unnecessarily.
+2. Run the app locally or open the live GitHub Pages site. Confirm the Mapbox basemap, city mask and attribution.
+3. Follow the acceptance checks in [FINAL-REVIEW.md](FINAL-REVIEW.md), including the introduction, map selection, keyboard autocomplete, submission, persistence, voting, and address consent. Use fictitious addresses only and identify demo records as tests.
+4. Check the public Firestore document contains no address. If a fictitious address was supplied with consent, verify the separate private `residentDetails` document.
+5. Before wider launch, use the Firebase Emulator Suite to verify authorized own-record reads, denial of unrelated-user reads, one-vote behavior, and future planner claims; planner provisioning is not implemented.
+6. Run `npm ci`, `npm run js-lint` and `npm run css-lint`, or confirm the equivalent GitHub Actions checks pass. Perform the remaining keyboard, screen-reader, contrast and mobile tests in [ACCESSIBILITY.md](ACCESSIBILITY.md).

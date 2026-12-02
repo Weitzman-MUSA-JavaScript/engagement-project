@@ -44,20 +44,47 @@ City Planners can see where daylighting is desired and work with various partner
 
 Allowing for strategic investment into intersections with popular support. 
 
-## Overview
+## Overview — implemented class-project prototype
 
-Users will at first see an explainer for what daylighting is, why it's important, and samples of interventions. Then they will see a map of Philadelphia with a street grid. They will select up to five intersections that they would like to see daylighting applied to. They can choose to "upvote" the selections of others instead.
+**[Open the live participation tool](https://oamartin-upenn.github.io/engagement-project/)**
 
-Organizations will also be able to "select" proposed intersections. They will be able to apply to the Streets Department to implement a proposed daylighting solution. While this application does not yet exist and would require the okay of the Streets Department, a rudimentary version that could be used in the future will be provided in this tool. 
+Visitors first encounter a three-page introduction explaining the project, daylighting, and example tactical urbanism interventions. The interactive Philadelphia map then allows visitors to select a named intersection by clicking near it or typing street names into an autocomplete field. They can choose one to six intervention types, optionally explain the need, and submit up to five suggestions from a browser. Other visitors can see those suggestions and support them with an upvote.
 
-## Data & Citations
+The intended participants are people who live, walk, cycle, ride transit, work, or travel through Philadelphia neighborhoods and can identify intersections where visibility is a concern. The intended downstream users are city planners, the Streets Department, and organizations with capacity to implement improvements.
 
-* **Reference Data:** 
-Street traffic control devices and street centerline layers from OpenDataPhilly. 
+The public can optionally provide a home address with explicit consent. The address is stored separately from the public suggestion and is not displayed on the map or idea cards. This is a prototype: planner accounts, automated proximity analysis, organization claims, and applications for approval are **future work**, not implemented features. Suggestions do not authorize changes to the public right-of-way.
 
-* **Participant Contributed Data:** 
-Points
+## Data & citations
 
-## Technical Details
+- **Street Nodes:** City of Philadelphia, [OpenDataPhilly Street Nodes](https://opendataphilly.org/datasets/street-nodes/). The bundled `data/intersections.json` retains 24,961 named source nodes after initial filtering, including node IDs and WGS84 coordinates. Browser-side filtering excludes dead-end labels and nodes outside the bundled City Limits polygon; nearby same-name nodes are grouped for autocomplete.
+- **City Limits:** City of Philadelphia, [official metadata record](https://metadata.phila.gov/#home/datasetdetails/5543868820583086178c4f89/). The local `data/city-limits.geojson` preserves geometry from the [Penn Digital Scholarship archived copy](https://github.com/upenndigitalscholarship/petrodelphia/blob/1607fb17c07f59fdb5de19bae51072a4a5a8f6b0/assets/js/city_limits.geojson); a fresh City download was not verified. It is used for the outline, exterior mask, and browser-side selection restrictions.
+- **Basemap:** Mapbox Light, with Mapbox and OpenStreetMap attribution on the map. OpenStreetMap is the fallback if Mapbox is not configured.
+- **Introduction images:** Seattle Department of Transportation, Google Earth, OTIS, and Davis Cuffe/Billy Penn, credited in the introduction. Check reuse permissions before wider public distribution.
+- **Participant-contributed data:** public point suggestions (coordinates, intersection name, intervention types, optional explanation, timestamps, vote count), per-user votes, and separate optional private residency records in Cloud Firestore. Public suggestions reflect community input, not verified safety assessments or official City approvals.
 
-<!-- Document key technical choices (e.g. Vanilla JS or Vue + Vite, Firebase/Firestore configuration, mapping libraries, external APIs, and instructions for running or deploying the project). -->
+## Technical details
+
+- **Front end:** Vanilla JavaScript ES modules, HTML, and responsive CSS, without a production build step.
+- **Mapping:** Leaflet 1.9.4, Mapbox Light raster tiles, local intersection data, and a local City Limits polygon. Map selection snaps to the nearest eligible named node within 40 meters at zoom level 16 or higher. Street-name autocomplete runs in the browser without an external geocoder.
+- **Persistence:** Firebase 12.5.0 anonymous authentication and Cloud Firestore real-time subscriptions. Atomic batch writes store a suggestion and optional private address separately. Vote documents and Firestore rules enforce one vote per anonymous Firebase identity per idea. The five-suggestion limit and polygon check are browser-side prototype safeguards, not server-enforced constraints.
+- **Deployment:** GitHub Pages using the repository's custom GitHub Actions workflow. The workflow generates the public Mapbox configuration from the `MAPBOX_PUBLIC_TOKEN` repository Actions secret. Pages Source must be set to GitHub Actions.
+- **Code quality:** ESLint and Stylelint checks run in GitHub Actions. Accessibility is designed toward WCAG 2.2 AA, but full conformance requires manual browser and assistive-technology testing.
+
+### Run locally
+
+From the repository root, install development dependencies and start a static server:
+
+```sh
+npm ci
+npx serve .
+```
+
+To use Mapbox locally, follow the token setup in [README-SETUP.md](README-SETUP.md); without local configuration, OpenStreetMap is used. Run `npm run js-lint` and `npm run css-lint` to check code style.
+
+### Documentation
+
+- [README-SETUP.md](README-SETUP.md) — setup, data model, deployment, and prototype limitations.
+- [CODE-STRUCTURE.md](CODE-STRUCTURE.md) — repository file guide.
+- [ACCESSIBILITY.md](ACCESSIBILITY.md) — source review and manual accessibility checks.
+- [FINAL-REVIEW.md](FINAL-REVIEW.md) — demonstration plan, final acceptance tests, and course submission checklist.
+- [INSTRUCTIONS.md](INSTRUCTIONS.md) — original course requirements.
