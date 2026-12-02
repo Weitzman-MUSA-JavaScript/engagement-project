@@ -109,8 +109,8 @@ intersections/{intersectionId}/residentDetails/{firebaseUserId}
 
 - The five-suggestion limit is a browser-side convenience, not a secure global limit.
 - Anonymous authentication identifies a browser account, not a verified person or organization.
-- Map clicks are approximate and use the same rectangular bounds as the Firestore rules. The app does not verify exact municipal boundaries or snap clicks to official street intersections.
-- The local `data/intersections.json` file contains columns `node_id`, `name`, `lat`, and `lng`, with 24,961 source nodes. The browser loads it once on the first search. Update this file when the underlying Street Nodes dataset is refreshed. Dead-end labels are excluded from autocomplete, but remain in the source file. Same-name nodes within approximately 60 meters are represented by one real node; farther-apart same-name locations are listed separately from north to south. The current database schema remains unchanged. Some complex intersections and street aliases may not match recorded names.
+- Map clicks at zoom level 16 or higher snap to the nearest named Street Nodes point within 40 meters. Clicks farther away or at lower zoom levels retain any previous selection and display guidance. Snapping uses all eligible named nodes, before autocomplete duplicate grouping; the selected coordinates are real source nodes. The app still uses rectangular bounds for validation, not exact municipal-boundary enforcement. The Firestore rules are unchanged.
+- The local `data/intersections.json` file contains columns `node_id`, `name`, `lat`, and `lng`, with 24,961 source nodes. The browser loads it once on the first street-name search or eligible map click. Update this file when the underlying Street Nodes dataset is refreshed. Dead-end labels are excluded from autocomplete, but remain in the source file. Same-name nodes within approximately 60 meters are represented by one real node; farther-apart same-name locations are listed separately from north to south. The current database schema remains unchanged. Some complex intersections and street aliases may not match recorded names.
 - Address geocoding and automatic proximity calculation are not implemented.
 - Planner roles require secure custom-claim provisioning; a planner dashboard is not implemented.
 - Add Firebase App Check, rate limiting/abuse monitoring, moderation, a data-retention policy, and a tested production ruleset before broad public use.
@@ -123,7 +123,7 @@ intersections/{intersectionId}/residentDetails/{firebaseUserId}
 1. Publish the updated `firestore.rules` in Firebase Console.
 2. Run the app locally.
 3. Confirm the introduction appears; use Next, Back, Skip Introduction, and Explore the Map!. Close it and test reopening it from the header.
-4. Test both participation views, map clicks, local intersection autocomplete (e.g. Broad, Broad St & Washington Ave, and Washington Ave & Broad St), selection by mouse and keyboard (Arrow keys, Enter, Escape and Tab), and Clear Selection. Check keyboard navigation and mobile reflow. Submit a test suggestion with no address.
+4. Test both participation views, zoomed-out map clicks, snapping near a named intersection, clicks more than 40 meters from any named node, and local intersection autocomplete (e.g. Broad, Broad St & Washington Ave, and Washington Ave & Broad St), selection by mouse and keyboard (Arrow keys, Enter, Escape and Tab), and Clear Selection. Check keyboard navigation and mobile reflow. Submit a test suggestion with no address.
 5. Submit a test suggestion with a test address and the consent box checked.
 7. In Firestore, verify the public intersection document contains no address. Verify the separate `residentDetails` document exists.
 8. While signed in as the submitting anonymous user, verify the own-record read works through the Firebase Emulator or an authorized test query.
