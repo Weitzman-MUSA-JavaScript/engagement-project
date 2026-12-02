@@ -10,21 +10,20 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- INTRODUCTION: Edit the draft text, captions and alternative text below.
-       Add your own photographs to images/intro/ using the filenames in data-image-src. -->
+  <!-- INTRODUCTION: Project overview, daylighting background, and local examples. -->
   <section id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true"
     aria-labelledby="intro-slide-1-title" hidden>
     <div class="intro-dialog">
       <div class="intro-topbar">
         <p class="eyebrow">Using Tactical Urbanism to Daylight Our Intersections</p>
-        <button id="intro-close" class="button button-secondary" type="button">Skip introduction</button>
+        <button id="intro-close" class="button button-secondary" type="button">Skip Introduction</button>
       </div>
 
       <div class="intro-slide" id="intro-slide-1" data-intro-slide="0">
         <div class="intro-copy">
           <p class="slide-kicker">Page 1 of 3</p>
           <h2 id="intro-slide-1-title" tabindex="-1">About this Project</h2>
-          <!-- Editable draft based on README.md: replace with your own public-facing introduction. -->
+
           <p>Help identify intersections in Philadelphia that could benefit from daylighting. Use the map to suggest up to five locations, or support suggestions from your neighbors.</p>
           <p>Tactical urbanism uses small, often low-cost or temporary changes to streets to test improvements. Your suggestions could help city agencies and local organizations identify places to invest in safer streets and public spaces.</p>
           <p>In the future, organizations could propose improvements at suggested intersections, subject to city approval. This tool collects suggestions and votes; it does not authorize street changes.</p>
@@ -41,25 +40,19 @@
           <p class="slide-kicker">Page 2 of 3</p>
           <h2 id="intro-slide-2-title" tabindex="-1">What is Daylighting?</h2>
           <p>Daylighting is a street-safety strategy that keeps the area near a crosswalk or intersection clear of parked vehicles and other obstructions. Better sightlines can help drivers see people crossing—and help people crossing see approaching traffic.</p>
-          <!-- Add your own background, evidence and source links here. -->
+
         </div>
         <figure class="intro-photo">
-          <div class="photo-placeholder" data-photo-placeholder>
-            <strong>Daylighting Example</strong>
-            <span>Photo coming soon.</span>
-          </div>
-          <!-- Replace alt text with a description of your chosen photograph before publishing. -->
-          <img data-image-src="images/intro/daylighting-example.png" alt="Daylighting example" hidden>
+          <img src="images/intro/daylighting-example.jpg" alt="Before and after diagram: parked cars next to the crosswalk narrow the driver's line of sight. Removing parking from 20- and 30-foot areas near the crossing widens the view of pedestrians." loading="lazy" decoding="async">
           <figcaption>
             <strong class="photo-caption">Daylighting Example</strong>
-            <!-- Add a descriptive caption and photo credit here when you add the image. -->
-            <span class="photo-credit">Photo credit: Seattle Department of Transportation.</span>
+            <span class="photo-credit">Photo Credit: Seattle Department of Transportation.</span>
           </figcaption>
         </figure>
         <div class="intro-controls">
           <div class="intro-buttons">
-            <button class="button button-secondary" type="button" data-intro-previous>Back: About this project</button>
-            <button class="button button-primary" type="button" data-intro-next>Next: Daylighting Examples</button>
+            <button class="button button-secondary" type="button" data-intro-previous>Back: About this Project</button>
+            <button class="button button-primary" type="button" data-intro-next>Next: Examples of Daylighting</button>
           </div>
         </div>
       </div>
@@ -69,111 +62,63 @@
           <p class="slide-kicker">Page 3 of 3</p>
           <h2 id="intro-slide-3-title" tabindex="-1">Examples of Daylighting</h2>
           <p>Explore different types of street improvements that could help keep intersection corners clear. Each must be designed and located to preserve visibility and accessibility.</p>
-          <!-- Edit the introduction and each figure caption to explain the intervention. -->
+
         </div>
         <div class="intro-gallery">
           <figure class="intro-photo">
-            <div class="photo-placeholder" data-photo-placeholder>
-              <strong>Flex Posts / Bollards</strong>
-              <span>Photo coming soon.</span>
-            </div>
-            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
-            <img data-image-src="images/intro/flex-posts-bollards.jpg" alt="Flex Posts / Bollards example" hidden>
+            <img src="images/intro/flex-posts-bollards.jpg" alt="White flexible posts line the curbside space beside a marked crosswalk, keeping vehicles away from the corner." loading="lazy" decoding="async">
             <figcaption>
               <strong class="photo-caption">Flex Posts at 16th and JFK</strong>
-              <!-- Add a descriptive caption and photo credit here when you add the image. -->
-              <span class="photo-credit">Photo credit: Google Earth.</span>
+              <span class="photo-credit">Photo Credit: Google Earth.</span>
             </figcaption>
           </figure>
           <figure class="intro-photo">
-            <div class="photo-placeholder" data-photo-placeholder>
-              <strong>Curb Extension</strong>
-              <span>Photo coming soon.</span>
-            </div>
-            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
-            <img data-image-src="images/intro/painted-curb-extension.jpg" alt="Curb Extension example" hidden>
+            <img src="images/intro/painted-curb-extension.jpg" alt="A rounded concrete sidewalk extension projects into the street beside the crosswalk, shortening the crossing distance." loading="lazy" decoding="async">
             <figcaption>
               <strong class="photo-caption">Curb Extension at Thompson and Belgrade</strong>
-              <!-- Add a descriptive caption and photo credit here when you add the image. -->
-              <span class="photo-credit">Photo credit: Google Earth.</span>
+              <span class="photo-credit">Photo Credit: Google Earth.</span>
             </figcaption>
           </figure>
           <figure class="intro-photo">
-            <div class="photo-placeholder" data-photo-placeholder>
-              <strong>Bus Bumpout on Germantown Ave</strong>
-              <span>Photo coming soon.</span>
-            </div>
-            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
-            <img data-image-src="images/intro/bus-bumpout.jpg" alt="Bus Bumpout example" hidden>
+            <img src="images/intro/bus-bumpout.jpg" alt="A SEPTA bus stops alongside a widened sidewalk as a passenger boards from the curb." loading="lazy" decoding="async">
             <figcaption>
               <strong class="photo-caption">Bus Bumpout on Germantown Ave</strong>
-              <!-- Add a descriptive caption and photo credit here when you add the image. -->
-              <span class="photo-credit">Photo credit: OTIS.</span>
+              <span class="photo-credit">Photo Credit: OTIS.</span>
             </figcaption>
           </figure>
           <figure class="intro-photo">
-            <div class="photo-placeholder" data-photo-placeholder>
-              <strong>Planters</strong>
-              <span>Photo coming soon.</span>
-            </div>
-            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
-            <img data-image-src="images/intro/planters.jpg" alt="Planters example" hidden>
+            <img src="images/intro/planters.jpg" alt="Low planters line the roadway near the crosswalk, occupying space at the curb while pedestrians cross the street." loading="lazy" decoding="async">
             <figcaption>
               <strong class="photo-caption">Planters at 2nd and Market</strong>
-              <!-- Add a descriptive caption and photo credit here when you add the image. -->
-              <span class="photo-credit">Photo credit: OTIS.</span>
+              <span class="photo-credit">Photo Credit: OTIS.</span>
             </figcaption>
           </figure>
           <figure class="intro-photo">
-            <div class="photo-placeholder" data-photo-placeholder>
-              <strong>Green Stormwater Infrastructure</strong>
-              <span>Photo coming soon.</span>
-            </div>
-            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
-            <img data-image-src="images/intro/green-stormwater-infrastructure.jpg" alt="Green Stormwater Infrastructure example" hidden>
+            <img src="images/intro/green-stormwater-infrastructure.jpg" alt="A planted stormwater bed occupies a curb extension next to a stop sign and marked crosswalk." loading="lazy" decoding="async">
             <figcaption>
               <strong class="photo-caption">Green Stormwater Infrastructure at Thompson and Columbia</strong>
-              <!-- Add a descriptive caption and photo credit here when you add the image. -->
-              <span class="photo-credit">Photo credit: Google Earth.</span>
+              <span class="photo-credit">Photo Credit: Google Earth.</span>
             </figcaption>
           </figure>
           <figure class="intro-photo">
-            <div class="photo-placeholder" data-photo-placeholder>
-              <strong>Bike Parking / IndeGo Station</strong>
-              <span>Photo coming soon.</span>
-            </div>
-            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
-            <img data-image-src="images/intro/bike-parking-indego.jpg" alt="Bike Parking / IndeGo Station example" hidden>
+            <img src="images/intro/bike-parking-indego.jpg" alt="Blue bike-share docks occupy curbside street space beside the crosswalk, with white posts separating them from traffic." loading="lazy" decoding="async">
             <figcaption>
               <strong class="photo-caption">Bike Parking / IndeGo Station at 15th and South</strong>
-              <!-- Add a descriptive caption and photo credit here when you add the image. -->
-              <span class="photo-credit">Photo credit: Google Earth.</span>
+              <span class="photo-credit">Photo Credit: Google Earth.</span>
             </figcaption>
           </figure>
           <figure class="intro-photo">
-            <div class="photo-placeholder" data-photo-placeholder>
-              <strong>Public Art / Paint</strong>
-              <span>Photo coming soon.</span>
-            </div>
-            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
-            <img data-image-src="images/intro/public-art-paint.jpg" alt="Public Art / Paint example" hidden>
+            <img src="images/intro/public-art-paint.jpg" alt="Overhead view of colorful painted areas extending the corners around four marked crosswalks." loading="lazy" decoding="async">
             <figcaption>
               <strong class="photo-caption">Public Art at 20th and Catharine</strong>
-              <!-- Add a descriptive caption and photo credit here when you add the image. -->
-              <span class="photo-credit">Photo credit: Google Earth.</span>
+              <span class="photo-credit">Photo Credit: Google Earth.</span>
             </figcaption>
           </figure>
           <figure class="intro-photo">
-            <div class="photo-placeholder" data-photo-placeholder>
-              <strong>Streetery</strong>
-              <span>Photo coming soon.</span>
-            </div>
-            <!-- Replace alt text with a description of your chosen photograph before publishing. -->
-            <img data-image-src="images/intro/streetery.jpg" alt="Streetery example" hidden>
+            <img src="images/intro/streetery.jpg" alt="A red curbside dining enclosure with tables, chairs and built-in planters." loading="lazy" decoding="async">
             <figcaption>
               <strong class="photo-caption">Streetery Design at LOVE Park</strong>
-              <!-- Add a descriptive caption and photo credit here when you add the image. -->
-              <span class="photo-credit">Photo credit: Davis Cuffe/Billy Penn.</span>
+              <span class="photo-credit">Photo Credit: Davis Cuffe/Billy Penn.</span>
             </figcaption>
           </figure>
         </div>
@@ -202,10 +147,10 @@
     <section class="map-section" aria-labelledby="map-heading">
       <div class="section-heading">
         <div>
-          <h2 id="map-heading">Explore the map</h2>
+          <h2 id="map-heading">Explore the Map</h2>
           <p>Click the map to choose an intersection location.</p>
         </div>
-        <button id="clear-location" class="button button-secondary" type="button">Clear selection</button>
+        <button id="clear-location" class="button button-secondary" type="button">Clear Selection</button>
       </div>
       <div id="map" role="application" aria-label="Map of Philadelphia. Click to select a proposed intersection."></div>
       <p class="map-help" id="selection-status" aria-live="polite">No location selected yet.</p>
@@ -214,15 +159,15 @@
 
     <aside class="sidebar">
       <section class="panel" aria-labelledby="suggest-heading">
-        <h2 id="suggest-heading">Suggest an intersection</h2>
+        <h2 id="suggest-heading">Suggest an Intersection</h2>
         <p class="muted">Choose a location on the map, then tell us what kind of improvement you'd like to see.</p>
         <p class="muted">If someone's already suggested a location, you can add your voice to their suggestion by clicking on it.</p>
         <form id="suggestion-form">
-          <label for="intersection-name">Intersection or location name <span class="optional">(optional)</span></label>
+          <label for="intersection-name">Intersection or Location Name <span class="optional">(optional)</span></label>
           <input id="intersection-name" name="title" maxlength="120" placeholder="e.g. Broad St &amp; Washington Ave">
 
           <fieldset id="intervention-options" aria-describedby="intervention-help">
-            <legend>What kind of intervention would you like to see?</legend>
+            <legend>What Kind of Intervention Would You Like to See?</legend>
             <p id="intervention-help" class="form-note">Choose one to six options.</p>
             <p id="intervention-count" class="intervention-count" role="status">0 of 6 selected.</p>
             <label class="check-row"><input type="checkbox" name="intervention" value="Flex posts"> Flex Posts / Bollards</label>
@@ -236,11 +181,11 @@
             <label class="check-row"><input type="checkbox" name="intervention" value="Other"> Other / Not Sure</label>
           </fieldset>
 
-          <label for="description">Why should this intersection be daylighted? <span class="optional">(optional)</span></label>
+          <label for="description">Why Should this Intersection be Daylighted? <span class="optional">(optional)</span></label>
           <textarea id="description" name="description" rows="3" maxlength="500" placeholder="For example: drivers frequently park close to the crosswalk, making it difficult to see people crossing."></textarea>
 
           <fieldset class="residency-fieldset">
-            <legend>Home address <span class="optional">(optional)</span></legend>
+            <legend>Home Address <span class="optional">(optional)</span></legend>
             <input id="home-address" name="homeAddress" type="text" maxlength="250"
               autocomplete="street-address" placeholder="Street address, Philadelphia, PA">
 
@@ -252,7 +197,7 @@
           </fieldset>
 
           <p class="form-note">You can submit up to five suggestions from this browser. Please do not include personal or sensitive information in the public description.</p>
-          <button id="submit-suggestion" class="button button-primary" type="submit" disabled>Submit suggestion</button>
+          <button id="submit-suggestion" class="button button-primary" type="submit" disabled>Submit Suggestion</button>
           <p id="form-status" class="status" role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -260,7 +205,7 @@
       <section class="panel ideas-panel" aria-labelledby="ideas-heading">
         <div class="ideas-heading">
           <div>
-            <h2 id="ideas-heading">Community ideas</h2>
+            <h2 id="ideas-heading">Community Ideas</h2>
             <p class="muted">Support a location you'd like to see improved.</p>
           </div>
           <span id="idea-count" class="count">0</span>
@@ -271,7 +216,7 @@
       </section>
 
       <section class="panel future-panel">
-        <h2>For organizations</h2>
+        <h2>For Organizations</h2>
         <p class="muted">An organization claim-and-apply process is planned for a later phase. Suggestions shown here do not constitute permission to alter the public right-of-way.</p>
       </section>
     </aside>
@@ -279,7 +224,7 @@
 
   <footer class="site-footer">
     <p>Community suggestions are intended to help inform discussion and prioritization. They are not official City of Philadelphia proposals or approvals.</p>
-    <p>Reference data and intervention context: <a href="https://opendataphilly.org/" target="_blank" rel="noreferrer">OpenDataPhilly</a>. Add citations for any datasets you incorporate.</p>
+    <p>Reference data and intervention context: <a href="https://opendataphilly.org/" target="_blank" rel="noreferrer">OpenDataPhilly</a>.</p>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"

@@ -42,7 +42,6 @@ body.intro-open {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 h1,
@@ -428,7 +427,6 @@ fieldset legend {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 
 .intro-slide h2 {
@@ -450,49 +448,10 @@ fieldset legend {
   margin: 0;
 }
 
-.photo-placeholder,
 .intro-photo img {
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 10px;
-}
-
-.photo-placeholder {
-  display: flex;
-  min-height: 150px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 1rem;
-  border: 2px dashed #aebfc5;
-  color: #435b64;
-  background: linear-gradient(135deg, #edf3f4, #f8f7f1);
-  text-align: center;
-}
-
-.photo-placeholder strong {
-  font-size: 0.95rem;
-}
-
-.photo-placeholder code {
-  color: #14566a;
-  font-size: 0.78rem;
-}
-
-.photo-placeholder span:last-child {
-  max-width: 420px;
-  color: #607078;
-  font-size: 0.78rem;
-  line-height: 1.4;
-}
-
-.photo-placeholder-icon {
-  color: #6d929d;
-  font-size: 2rem;
-}
-
-.intro-photo img {
   display: block;
   object-fit: contain;
   background: #edf3f4;
@@ -534,12 +493,6 @@ fieldset legend {
   margin-top: 1.25rem;
   padding-top: 1rem;
   border-top: 1px solid #e0e6e8;
-}
-
-.slide-count {
-  color: #63727a;
-  font-size: 0.84rem;
-  font-weight: 700;
 }
 
 .intro-footer {

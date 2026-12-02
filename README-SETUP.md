@@ -5,7 +5,7 @@ The website files are located in the repository root directory.
 ## What this app does
 
 - Displays a Leaflet map centered on Philadelphia.
-- Shows a two-slide introduction on first visit, with editable text and photo placeholders.
+- Shows a three-page introduction on first visit, with a daylighting diagram and eight intervention photographs.
 - Lets visitors click the map to select a proposed location.
 - Saves public intersection suggestions to Cloud Firestore.
 - Shows suggestions submitted by other visitors in real time.
@@ -48,15 +48,12 @@ Open the local URL printed in the terminal. Alternatively, use the Visual Studio
 
 Open `index.html` and find the section marked `INTRODUCTION`.
 
-- Edit the headings and paragraphs inside `intro-slide-1` and `intro-slide-2`.
-- Add your images to `images/intro/` using the suggested filenames in that folder's README.
-- The image slots already point to those filenames. When a matching image exists, it replaces the placeholder automatically.
-- Update each figure's caption, alt text, and photo-credit text.
-- If you want to use a different filename, change the matching image's `data-image-src` value.
+- Edit the headings and paragraphs inside `intro-slide-1`, `intro-slide-2`, and `intro-slide-3`.
+- The nine images in `images/intro/` are referenced directly by their `src` attributes in `index.html`. If you replace a photo with a different filename or extension, update its `src` to match exactly.
+- Update each figure's caption, alternative text, and photo credit when changing an image. Preserve any required attribution and verify permission to publish each image; credit alone is not permission.
+- The gallery uses two columns on larger screens and one on small screens.
 
-See `images/intro/README.md` for suggested filenames and photo guidance. Use images you have permission to publish and include attribution.
-
-The introduction appears once per browser, using local storage. Visitors can reopen it with **What is this project?** in the page header. To make the introduction appear again during testing, clear the site's local storage entry named `daylighting-intro-seen-v1` in the browser's Developer Tools → Application → Local Storage, or use a fresh browser profile.
+The introduction appears once per browser, using local storage. Visitors can reopen it with **What is this Project?** in the page header. To make the introduction appear again during testing, clear the site's local storage entry named `daylighting-intro-seen-v2` in the browser's Developer Tools → Application → Local Storage, or use a fresh browser profile.
 
 ## 5. Resident proximity and address privacy
 
@@ -116,13 +113,14 @@ intersections/{intersectionId}/residentDetails/{firebaseUserId}
 - Planner roles require secure custom-claim provisioning; a planner dashboard is not implemented.
 - Add Firebase App Check, rate limiting/abuse monitoring, moderation, a data-retention policy, and a tested production ruleset before broad public use.
 - Test rules using the Firebase Emulator Suite or a dedicated test project before accepting real personal addresses.
-- Review accessibility, keyboard interaction, mobile layouts, and content moderation before launch.
+- Target [WCAG 2.2 Level AA](https://www.w3.org/WAI/standards-guidelines/wcag/) and use [The A11Y Project checklist](https://www.a11yproject.com/checklist/). Test keyboard navigation (Tab, Shift+Tab, Enter, Escape), dialog focus and focus restoration, screen-reader announcements, informative image alternatives, contrast, text zoom and reflow, and equivalent nonvisual map participation. Use automated and manual tests; conformance has not been established.
+- Review content moderation before launch.
 
 ## 9. Test the updated flow
 
 1. Publish the updated `firestore.rules` in Firebase Console.
 2. Run the app locally.
-3. Confirm the introduction appears; use Next, Back, Skip, and Explore the map. Close it and test reopening it from the header.
+3. Confirm the introduction appears; use Next, Back, Skip Introduction, and Explore the Map!. Close it and test reopening it from the header.
 4. Submit a test suggestion with no address and no proximity response.
 6. Submit a test suggestion with a test address and the consent box checked.
 7. In Firestore, verify the public intersection document contains no address. Verify the separate `residentDetails` document exists.

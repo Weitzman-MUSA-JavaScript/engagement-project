@@ -98,22 +98,6 @@ function initializeIntroduction() {
     }
   });
 
-  // Add a photo by setting data-image-src in index.html to a file under images/intro/.
-  document.querySelectorAll('[data-image-src]').forEach((image) => {
-    const imagePath = image.dataset.imageSrc.trim();
-    if (!imagePath) return;
-
-    image.addEventListener('load', () => {
-      image.hidden = false;
-      image.closest('.intro-photo').querySelector('[data-photo-placeholder]').hidden = true;
-    });
-    image.addEventListener('error', () => {
-      image.hidden = true;
-      image.closest('.intro-photo').querySelector('[data-photo-placeholder]').hidden = false;
-    });
-    image.src = imagePath;
-  });
-
   let alreadySeen = false;
   try {
     alreadySeen = localStorage.getItem(INTRO_SEEN_KEY) === 'true';
@@ -148,6 +132,12 @@ const ideaCount = document.querySelector('#idea-count');
 const interventionOptions = document.querySelector('#intervention-options');
 const interventionInputs = [...interventionOptions.querySelectorAll('input[name="intervention"]')];
 const interventionCount = document.querySelector('#intervention-count');
+const interventionLabels = new Map(interventionInputs.map((input) => [
+  input.value,
+  input.closest('label').textContent.trim(),
+]));
+// Preserve the category wording of older submissions without changing stored data.
+interventionLabels.set('Planters or green stormwater infrastructure', 'Planters / Green Stormwater Infrastructure');
 
 function setFormStatus(message, isError = false) {
   formStatus.textContent = message;
@@ -312,7 +302,7 @@ form.addEventListener('submit', async (event) => {
       true,
     );
   } finally {
-    submitButton.textContent = 'Submit suggestion';
+    submitButton.textContent = 'Submit Suggestion';
     submitButton.disabled = !selectedCoordinates;
   }
 });
@@ -322,13 +312,13 @@ function makeIdeaCard(idea) {
   card.className = 'idea-card';
 
   const title = document.createElement('h3');
-  title.textContent = idea.title || 'Unnamed intersection';
+  title.textContent = idea.title || 'Unnamed Intersection';
   card.append(title);
 
   const types = document.createElement('p');
   types.textContent = Array.isArray(idea.interventionTypes)
-    ? idea.interventionTypes.join(', ')
-    : 'Intervention not specified';
+    ? idea.interventionTypes.map((type) => interventionLabels.get(type) ?? type).join(', ')
+    : 'Intervention Not Specified';
   card.append(types);
 
   if (idea.description) {
@@ -354,7 +344,7 @@ function makeIdeaCard(idea) {
   const voteButton = document.createElement('button');
   voteButton.className = 'vote-button';
   voteButton.type = 'button';
-  voteButton.textContent = 'Support this idea';
+  voteButton.textContent = 'Support this Idea';
   voteButton.addEventListener('click', async () => {
     voteButton.disabled = true;
     voteButton.textContent = 'Saving…';
@@ -365,7 +355,7 @@ function makeIdeaCard(idea) {
     } catch (error) {
       console.error('Could not record vote:', error);
       voteButton.disabled = false;
-      voteButton.textContent = 'Try again';
+      voteButton.textContent = 'Try Again';
       if (error.code === 'permission-denied') {
         setFormStatus('You may already have supported this idea.', true);
       }
@@ -400,7 +390,7 @@ function renderIdeas(ideas) {
         fillOpacity: 0.75,
       }).addTo(ideasLayer);
 
-      marker.bindTooltip(idea.title || 'Community suggestion');
+      marker.bindTooltip(idea.title || 'Community Suggestion');
       marker.on('click', () => {
         map.setView([idea.lat, idea.lng], Math.max(map.getZoom(), 16));
       });
