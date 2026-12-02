@@ -242,6 +242,30 @@ const interventionLabels = new Map(interventionInputs.map((input) => [
 // Preserve the category wording of older submissions without changing stored data.
 interventionLabels.set('Planters or green stormwater infrastructure', 'Planters / Green Stormwater Infrastructure');
 
+function clearFieldError(id, controls) {
+  const error = document.getElementById(id);
+  error.hidden = true;
+  error.textContent = '';
+  controls.forEach((control) => control.removeAttribute('aria-invalid'));
+}
+
+function showFieldError(id, message, control) {
+  const error = document.getElementById(id);
+  error.textContent = message;
+  error.hidden = false;
+  control.setAttribute('aria-invalid', 'true');
+  control.focus();
+}
+
+function clearValidationErrors() {
+  clearFieldError('location-error', [searchInput]);
+  clearFieldError('intervention-error', interventionInputs);
+  clearFieldError('address-error', [form.elements.homeAddress, form.elements.addressConsent]);
+}
+
+form.elements.homeAddress.addEventListener('input', () => clearFieldError('address-error', [form.elements.homeAddress, form.elements.addressConsent]));
+form.elements.addressConsent.addEventListener('change', () => clearFieldError('address-error', [form.elements.homeAddress, form.elements.addressConsent]));
+
 function setFormStatus(message, isError = false) {
   formStatus.textContent = message;
   formStatus.style.color = isError ? '#a12626' : '#285b38';
@@ -264,7 +288,7 @@ showSuggest.addEventListener('click', () => switchPanel('suggest'));
 showIdeas.addEventListener('click', () => switchPanel('ideas'));
 
 function updateSubmitButton() {
-  submitButton.disabled = !sessionReady || !selectedCoordinates || submitting || mapSelectionPending;
+  submitButton.disabled = !sessionReady || submitting || mapSelectionPending;
 }
 
 function validCoordinates(latitude, longitude) {
@@ -403,6 +427,7 @@ function selectLocation(latitude, longitude, name = '') {
     setFormStatus('Choose an intersection within Philadelphia city limits.', true);
     return false;
   }
+  clearFieldError('location-error', [searchInput]);
   selectedCoordinates = { lat: latitude, lng: longitude };
 
   if (selectedMarker) {
@@ -743,6 +768,7 @@ async function updateIntersectionMatches() {
 }
 
 searchInput.addEventListener('input', () => {
+  clearFieldError('location-error', [searchInput]);
   cancelMapSelection();
   if (selectedCoordinates) {
     const query = searchInput.value;
@@ -822,21 +848,27 @@ function updateInterventionLimit() {
   }
 }
 
-interventionOptions.addEventListener('change', updateInterventionLimit);
+interventionOptions.addEventListener('change', () => {
+  clearFieldError('intervention-error', interventionInputs);
+  updateInterventionLimit();
+});
 window.addEventListener('pageshow', updateInterventionLimit);
 updateInterventionLimit();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (submitting || !sessionReady || mapSelectionPending) return;
+  clearValidationErrors();
   setFormStatus('');
 
   if (!selectedCoordinates) {
-    setFormStatus('Please select an intersection using the map or street search first.', true);
+    showFieldError('location-error', 'Select an intersection from the map or street-name suggestions.', searchInput);
     return;
   }
 
   if (getLocalSubmissionCount() >= MAX_IDEAS_PER_BROWSER) {
     setFormStatus('This browser has reached the five-suggestion limit.', true);
+    formStatus.focus();
     return;
   }
 
@@ -847,34 +879,27 @@ form.addEventListener('submit', async (event) => {
   const addressConsent = form.elements.addressConsent.checked;
 
   if (interventionTypes.length === 0) {
-    setFormStatus('Please select at least one intervention type.', true);
+    showFieldError('intervention-error', 'Select at least one intervention type.', interventionInputs[0]);
     return;
   }
 
   if (interventionTypes.length > MAX_INTERVENTION_TYPES) {
-    setFormStatus('Please select no more than six intervention types.', true);
+    showFieldError('intervention-error', 'Select no more than six intervention types.', interventionInputs.find((input) => input.checked) || interventionInputs[0]);
     return;
   }
 
   if (homeAddress && !addressConsent) {
-    setFormStatus(
-      'Please check the address-sharing consent box, or remove the home address.',
-      true,
-    );
+    showFieldError('address-error', 'Check the consent box or remove the home address.', form.elements.addressConsent);
     return;
   }
 
   if (!homeAddress && addressConsent) {
-    setFormStatus(
-      'Please enter a home address or uncheck the address-sharing consent box.',
-      true,
-    );
+    showFieldError('address-error', 'Enter a home address or uncheck the consent box.', form.elements.homeAddress);
     return;
   }
 
-  if (submitting || !sessionReady || mapSelectionPending) return;
   if (!pointInCity(cityPolygons, selectedCoordinates.lat, selectedCoordinates.lng)) {
-    setFormStatus('Choose an intersection within Philadelphia city limits.', true);
+    showFieldError('location-error', 'Choose an intersection within Philadelphia city limits.', searchInput);
     return;
   }
   submitting = true;
@@ -905,12 +930,14 @@ form.addEventListener('submit', async (event) => {
     updateInterventionLimit();
     clearSelectedLocation();
     setFormStatus('Thank you. Your suggestion has been added to the map.');
+    if (document.activeElement === document.body) formStatus.focus();
   } catch (error) {
     console.error('Could not complete suggestion submission:', error);
     setFormStatus(
       'We could not complete every part of your submission. Check your connection and Firebase rules. If this happened after saving the public suggestion, check the database before submitting again.',
       true,
     );
+    if (document.activeElement === document.body) formStatus.focus();
   } finally {
     submitButton.textContent = 'Submit Suggestion';
     submitting = false;
@@ -992,14 +1019,15 @@ function makeIdeaCard(idea) {
   voteButton.className = 'vote-button';
   voteButton.type = 'button';
   voteButton.dataset.action = 'vote';
-  voteButton.disabled = votedIdeas.has(idea.id) || pendingVotes.has(idea.id);
+  voteButton.setAttribute('aria-disabled', String(votedIdeas.has(idea.id) || pendingVotes.has(idea.id)));
   voteButton.textContent = votedIdeas.has(idea.id) ? 'Supported' : pendingVotes.has(idea.id) ? 'Saving…' : 'Support this Idea';
   voteButton.setAttribute('aria-label', voteButton.textContent + ': ' + title.textContent);
   voteButton.addEventListener('click', async () => {
     if (pendingVotes.has(idea.id) || votedIdeas.has(idea.id)) return;
     pendingVotes.add(idea.id);
-    voteButton.disabled = true;
+    voteButton.setAttribute('aria-disabled', 'true');
     voteButton.textContent = 'Saving…';
+    voteButton.setAttribute('aria-label', 'Saving support for ' + title.textContent);
 
     try {
       await upvoteIntersection(idea.id);
@@ -1007,7 +1035,7 @@ function makeIdeaCard(idea) {
       voteStatus.textContent = 'Thank you for supporting ' + title.textContent + '.';
     } catch (error) {
       console.error('Could not record vote:', error);
-      voteButton.disabled = false;
+      voteButton.setAttribute('aria-disabled', 'false');
       voteButton.textContent = 'Try Again';
       voteStatus.textContent = error.code === 'permission-denied'
         ? 'You may already have supported this idea.'
@@ -1017,7 +1045,7 @@ function makeIdeaCard(idea) {
       const currentCard = [...ideasList.children].find((element) => element.dataset.ideaId === idea.id);
       const currentButton = currentCard?.querySelector('[data-action="vote"]');
       if (currentButton) {
-        currentButton.disabled = votedIdeas.has(idea.id);
+        currentButton.setAttribute('aria-disabled', String(votedIdeas.has(idea.id)));
         currentButton.textContent = votedIdeas.has(idea.id) ? 'Supported' : 'Try Again';
         currentButton.setAttribute('aria-label', currentButton.textContent + ': ' + title.textContent);
       }
@@ -1049,7 +1077,7 @@ function renderIdeas(ideas) {
   ideas.forEach((idea) => {
     if (validCoordinates(idea.lat, idea.lng)) {
       const marker = L.circleMarker([idea.lat, idea.lng], {
-        radius: Math.min(10 + Math.sqrt(Math.max(0, Number(idea.upvotes) || 0)), 20),
+        radius: Math.min(12 + Math.sqrt(Math.max(0, Number(idea.upvotes) || 0)), 20),
         bubblingMouseEvents: false,
         color: '#14566a',
         weight: 3,
