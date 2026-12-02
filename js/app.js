@@ -115,13 +115,86 @@ function initializeIntroduction() {
 
 initializeIntroduction();
 
-const map = L.map('map', { scrollWheelZoom: true }).setView(PHILADELPHIA_CENTER, 12);
-
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+const map = L.map('map', {
+  scrollWheelZoom: true,
+  minZoom: 9,
   maxZoom: 19,
-  attribution: '&copy; OpenStreetMap contributors',
-}).addTo(map);
+  maxBounds: [[39.45, -75.8], [40.55, -74.45]],
+  maxBoundsViscosity: 1,
+}).setView(PHILADELPHIA_CENTER, 12);
 
+const basemapStatus = document.querySelector('#basemap-status');
+
+function addMapboxAttribution() {
+  const mapboxLogo = L.control({ position: 'bottomleft' });
+  mapboxLogo.onAdd = () => {
+    const link = L.DomUtil.create('a', 'mapbox-brand');
+    link.href = 'https://www.mapbox.com/';
+    const logo = document.createElement('img');
+    logo.src = './images/mapbox-logo.svg';
+    logo.alt = 'Mapbox';
+    logo.width = 88;
+    logo.height = 23;
+    link.append(logo);
+    L.DomEvent.disableClickPropagation(link);
+    return link;
+  };
+  mapboxLogo.addTo(map);
+
+  function updateMapboxFeedback() {
+    const link = map.getContainer().querySelector('.mapbox-feedback');
+    const center = map.getCenter();
+    if (link) link.href = 'https://apps.mapbox.com/feedback/#/' + center.lng + '/' + center.lat + '/' + map.getZoom();
+  }
+  map.on('moveend', updateMapboxFeedback);
+  updateMapboxFeedback();
+}
+
+async function initializeBasemap() {
+  let token = '';
+  try {
+    const response = await fetch('./data/mapbox-config.json');
+    if (response.ok) {
+      const config = await response.json();
+      if (typeof config.publicToken === 'string' && config.publicToken.startsWith('pk.')) {
+        token = config.publicToken;
+      }
+    }
+  } catch (error) {
+    console.warn('Could not load basemap configuration:', error);
+  }
+
+  if (!token) {
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      noWrap: true,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+    basemapStatus.textContent = 'Mapbox is not configured; showing the OpenStreetMap basemap.';
+    return;
+  }
+
+  const basemap = L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/{z}/{x}/{y}?access_token={accessToken}', {
+    accessToken: token,
+    tileSize: 512,
+    zoomOffset: -1,
+    maxZoom: 19,
+    noWrap: true,
+    attribution: '&copy; <a href="https://www.mapbox.com/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> <a class="mapbox-feedback" href="https://apps.mapbox.com/feedback/">Improve this map</a>',
+  });
+  basemap.on('tileerror', () => {
+    basemapStatus.textContent = 'Some basemap tiles could not load. Check your connection or Mapbox token settings.';
+  });
+  basemap.on('loading', () => { basemapStatus.textContent = ''; });
+  basemap.addTo(map);
+  addMapboxAttribution();
+}
+
+initializeBasemap();
+
+map.createPane('cityMask');
+map.getPane('cityMask').style.zIndex = '350';
+map.getPane('cityMask').style.pointerEvents = 'none';
 const boundaryLayer = L.layerGroup().addTo(map);
 const ideasLayer = L.layerGroup().addTo(map);
 const ideaMarkers = new Map();
@@ -263,6 +336,14 @@ function pointInCity(polygons, latitude, longitude) {
   ));
 }
 
+// Even-odd fill leaves Philadelphia transparent, including shaded interior holes.
+function cityMaskRings(polygons) {
+  const world = [[-85, -180], [-85, 180], [85, 180], [85, -180], [-85, -180]];
+  return [world, ...polygons.flatMap((polygon) => polygon.map((ring) =>
+    ring.map(([longitude, latitude]) => [latitude, longitude]),
+  ))];
+}
+
 function loadCityBoundary() {
   if (cityPolygons.length) return Promise.resolve(cityPolygons);
   if (!boundaryPromise) {
@@ -275,9 +356,20 @@ function loadCityBoundary() {
         const polygons = boundaryPolygons(data);
         const layer = L.geoJSON(data, {
           interactive: false,
-          style: { color: '#263b73', weight: 3, opacity: 1, fill: false, dashArray: '7 5' },
+          style: { color: '#263b73', weight: 2, opacity: 1, fill: false, smoothFactor: 0 },
+        });
+        const mask = L.polygon(cityMaskRings(polygons), {
+          pane: 'cityMask',
+          interactive: false,
+          stroke: false,
+          fill: true,
+          fillRule: 'evenodd',
+          fillColor: '#717b84',
+          fillOpacity: 0.48,
+          smoothFactor: 0,
         });
         boundaryLayer.clearLayers();
+        mask.addTo(boundaryLayer);
         layer.addTo(boundaryLayer);
         layer.bringToBack();
         cityBounds = layer.getBounds();
