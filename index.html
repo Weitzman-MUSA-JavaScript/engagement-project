@@ -221,8 +221,10 @@
           <label for="intersection-name">Intersection or location name <span class="optional">(optional)</span></label>
           <input id="intersection-name" name="title" maxlength="120" placeholder="e.g. Broad St &amp; Washington Ave">
 
-          <fieldset>
+          <fieldset id="intervention-options" aria-describedby="intervention-help">
             <legend>What kind of intervention would you like to see?</legend>
+            <p id="intervention-help" class="form-note">Choose one to six options.</p>
+            <p id="intervention-count" class="intervention-count" role="status">0 of 6 selected.</p>
             <label class="check-row"><input type="checkbox" name="intervention" value="Flex posts"> Flex Posts / Bollards</label>
             <label class="check-row"><input type="checkbox" name="intervention" value="Curb extension"> Curb Extension</label>
             <label class="check-row"><input type="checkbox" name="intervention" value="Bus Bulb"> Bus Bumpout</label>
