@@ -32,6 +32,9 @@ const systemStatusUpdated = document.querySelector('#system-status-updated');
 const activityBucketMs = 15 * 60 * 1000;
 const chartWindowMs = 6 * 60 * 60 * 1000;
 const chartBucketCount = chartWindowMs / activityBucketMs + 1;
+const disruptionPulseLayerId = 'rail-disruption-pulse';
+const disruptionCoreLayerId = 'rail-disruption-core';
+const disruptionColor = '#d71920';
 const defaultStationColor = '#748477';
 const stationColorByName = {
   'red': '#d42e12',
@@ -41,8 +44,25 @@ const stationColorByName = {
   'blue': '#005ec4',
   'purple': '#9900aa',
   'gray': defaultStationColor,
+  'blue-brown': '#005ec4',
+  'blue-gray': '#005ec4',
+  'blue-green': '#005ec4',
+  'green-blue': '#009645',
+  'green-green': '#009645',
+  'green-purple-brown': '#009645',
+  'green-yellow': '#009645',
+  'purple-blue': '#9900aa',
+  'purple-gray': '#9900aa',
+  'purple-yellow': '#9900aa',
+  'red-blue': '#d42e12',
+  'red-brown': '#d42e12',
+  'red-gray': '#d42e12',
+  'red-green': '#d42e12',
+  'red-purple-yellow': '#d42e12',
   'red-yellow': '#d42e12',
+  'red-yellow-brown': '#d42e12',
   'yellow-blue': '#fa9e0d',
+  'yellow-brown': '#fa9e0d',
 };
 const stationColorMatchExpression = [
   'match',
@@ -72,7 +92,7 @@ let signalConnectionFailed = false;
 let stationSignals = new Map();
 let signalExpiryTimer = null;
 let systemStatusExpiryTimer = null;
-const disruptionMarkers = new Map();
+let disruptionAnimationFrame = null;
 const previewReports = new Map();
 
 async function registerStationSprites() {
@@ -106,12 +126,49 @@ function getStationLabel(feature) {
   return `${feature.properties.name} (${feature.properties.station_codes})`;
 }
 
-function getStationColor(feature) {
-  return stationColorByName[feature.properties.station_colors] || defaultStationColor;
+function getStationColorBackground(feature) {
+  const colors = [...new Set(
+    (feature.properties.station_colors || '')
+      .split('-')
+      .map((color) => stationColorByName[color])
+      .filter(Boolean),
+  )];
+
+  if (!colors.length) {
+    return defaultStationColor;
+  }
+  if (colors.length === 1) {
+    return colors[0];
+  }
+
+  const colorStops = colors.flatMap((color, index) => {
+    const start = index / colors.length * 100;
+    const end = (index + 1) / colors.length * 100;
+    return [`${color} ${start}%`, `${color} ${end}%`];
+  });
+  return `linear-gradient(90deg, ${colorStops.join(', ')})`;
 }
 
 function getTimestampMillis(timestamp) {
   return typeof timestamp?.toMillis === 'function' ? timestamp.toMillis() : 0;
+}
+
+function getDisruptionStationFilter(stationCodes) {
+  return [
+    'all',
+    ['==', ['get', 'stop_type'], 'station'],
+    stationCodes.length
+      ? ['in', ['get', 'station_codes'], ['literal', stationCodes]]
+      : ['==', ['get', 'station_codes'], ''],
+  ];
+}
+
+function animateDisruptionPulse(timestamp) {
+  const durationMs = 1600;
+  const progress = (timestamp % durationMs) / durationMs;
+  map.setPaintProperty(disruptionPulseLayerId, 'circle-radius', 7 + progress * 15);
+  map.setPaintProperty(disruptionPulseLayerId, 'circle-opacity', 0.45 * (1 - progress));
+  disruptionAnimationFrame = requestAnimationFrame(animateDisruptionPulse);
 }
 
 function getActiveDisruptions(now) {
@@ -131,29 +188,33 @@ function getActiveDisruptions(now) {
     ));
 }
 
-function updateDisruptionMarkers(disruptions) {
-  const activeStationCodes = new Set(
-    disruptions.map(({ signal }) => signal.stationCode),
-  );
+function updateDisruptionLayers(disruptions) {
+  const stationCodes = disruptions.map(({ signal }) => signal.stationCode);
+  const filter = getDisruptionStationFilter(stationCodes);
+  map.setFilter(disruptionPulseLayerId, filter);
+  map.setFilter(disruptionCoreLayerId, filter);
 
-  for (const [stationCode, marker] of disruptionMarkers) {
-    if (!activeStationCodes.has(stationCode)) {
-      marker.remove();
-      disruptionMarkers.delete(stationCode);
+  if (!stationCodes.length) {
+    if (disruptionAnimationFrame !== null) {
+      cancelAnimationFrame(disruptionAnimationFrame);
+      disruptionAnimationFrame = null;
     }
+    map.setPaintProperty(disruptionPulseLayerId, 'circle-opacity', 0);
+    return;
   }
 
-  for (const { signal, station } of disruptions) {
-    let marker = disruptionMarkers.get(signal.stationCode);
-    if (!marker) {
-      const element = document.createElement('div');
-      element.className = 'disruption-marker';
-      element.setAttribute('aria-hidden', 'true');
-      marker = new mapboxgl.Marker({ element, anchor: 'center' })
-        .setLngLat(station.geometry.coordinates)
-        .addTo(map);
-      disruptionMarkers.set(signal.stationCode, marker);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (disruptionAnimationFrame !== null) {
+      cancelAnimationFrame(disruptionAnimationFrame);
+      disruptionAnimationFrame = null;
     }
+    map.setPaintProperty(disruptionPulseLayerId, 'circle-radius', 14);
+    map.setPaintProperty(disruptionPulseLayerId, 'circle-opacity', 0.3);
+    return;
+  }
+
+  if (disruptionAnimationFrame === null) {
+    disruptionAnimationFrame = requestAnimationFrame(animateDisruptionPulse);
   }
 }
 
@@ -177,7 +238,7 @@ function renderSystemStatus() {
       : signalConnectionFailed
         ? 'Please try again later'
         : 'Waiting for live data';
-    updateDisruptionMarkers([]);
+    updateDisruptionLayers([]);
     return;
   }
 
@@ -209,7 +270,7 @@ function renderSystemStatus() {
     name.textContent = station.properties.name;
     code.className = 'system-disruption-code';
     code.textContent = signal.stationCode;
-    code.style.backgroundColor = getStationColor(station);
+    code.style.background = getStationColorBackground(station);
     divider.className = 'system-disruption-divider';
     divider.setAttribute('aria-hidden', 'true');
     reportCount.className = 'system-disruption-count';
@@ -223,7 +284,7 @@ function renderSystemStatus() {
     return item;
   }));
   systemStatusUpdated.textContent = `Last updated: ${formatActivityTime(now)}`;
-  updateDisruptionMarkers(disruptions);
+  updateDisruptionLayers(disruptions);
 
   const nextExpiry = disruptions.reduce(
     (earliest, { signal }) => Math.min(
@@ -665,6 +726,31 @@ map.on('load', async () => {
         'text-anchor': 'bottom',
         'text-offset': [0, -1.2],
         'text-optional': true,
+      },
+    });
+
+    map.addLayer({
+      id: disruptionPulseLayerId,
+      type: 'circle',
+      source: 'rail',
+      filter: getDisruptionStationFilter([]),
+      paint: {
+        'circle-radius': 7,
+        'circle-color': disruptionColor,
+        'circle-opacity': 0,
+      },
+    });
+
+    map.addLayer({
+      id: disruptionCoreLayerId,
+      type: 'circle',
+      source: 'rail',
+      filter: getDisruptionStationFilter([]),
+      paint: {
+        'circle-radius': 6,
+        'circle-color': disruptionColor,
+        'circle-stroke-color': '#ffffff',
+        'circle-stroke-width': 2,
       },
     });
 

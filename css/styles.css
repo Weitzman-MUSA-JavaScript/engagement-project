@@ -184,57 +184,6 @@ main {
     padding: 5px 8px;
 }
 
-.disruption-marker {
-    height: 28px;
-    pointer-events: none;
-    position: relative;
-    width: 28px;
-}
-
-.disruption-marker::before,
-.disruption-marker::after {
-    border-radius: 50%;
-    content: "";
-    left: 50%;
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.disruption-marker::before {
-    animation: disruption-pulse 1.6s ease-out infinite;
-    background: rgb(215 25 32 / 45%);
-    height: 18px;
-    width: 18px;
-}
-
-.disruption-marker::after {
-    background: #d71920;
-    border: 2px solid #fff;
-    box-shadow: 0 1px 5px rgb(0 0 0 / 45%);
-    height: 12px;
-    width: 12px;
-}
-
-@keyframes disruption-pulse {
-    0% {
-        opacity: 0.9;
-        transform: translate(-50%, -50%) scale(0.45);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(2.2);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .disruption-marker::before {
-        animation: none;
-        opacity: 0.5;
-    }
-}
-
 .panel-header {
     margin-bottom: 24px;
 }
