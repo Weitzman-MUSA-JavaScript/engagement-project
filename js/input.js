@@ -18,7 +18,7 @@ function shortDate(iso) {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-async function createResidentInput({ map, tracts, stores, stops }) {
+async function createResidentInput({ map, tracts, stores, stops, onRequestsChange }) {
   const rowsEl = document.getElementById('review-rows');
   const countEl = document.getElementById('review-count');
   const emptyEl = document.getElementById('review-empty');

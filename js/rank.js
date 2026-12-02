@@ -13,7 +13,7 @@ function weightShare(weights, factor) {
 
 function itemHtml(p, i) {
   const zone = p.oz_nominated ? 'zone nominee' : (p.oz_eligible ? 'zone eligible' : '');
-    const asked = p.requests ? `, ${p.requests} store ${p.requests === 1 ? 'request' : 'requests'} nearby` : '';
+  const asked = p.requests ? `, ${p.requests} store ${p.requests === 1 ? 'request' : 'requests'} nearby` : '';
   return `
     <li>
       <button class="pick" type="button" data-geoid="${p.geoid}">
@@ -26,7 +26,6 @@ function itemHtml(p, i) {
       </button>
     </li>`;
 }
-
 
 function createRanking({ map, tracts, state, onSelect, onChange }) {
   const spacingEl = document.getElementById('opt-spacing');

@@ -2,7 +2,7 @@
 // Sign-up / account deletion is turned off.
 //
 // This MVP also has a shared demo account, shown on the sign-in screen, so
-// anyone looking at the project can see the planner side. 
+// anyone looking at the project can see the planner side.
 // In an actual setting it'd be removed and only use accounts the city sets up.
 
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';

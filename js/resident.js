@@ -82,7 +82,6 @@ function clearPin() {
   document.getElementById('request-card').hidden = true;
 }
 
-
 // Panels: home + the 3 ways to contribute
 const views = [...document.querySelectorAll('.view')];
 let lastOption = null;
@@ -126,7 +125,7 @@ async function getJson(path) {
 // If any file fails, say so on the map instead of leaving "Loading" up forever.
 let data;
 try {
-    data = await Promise.all([
+  data = await Promise.all([
     getJson('data/tracts.geojson'),
     getJson('data/stores.geojson'),
     getJson('data/harris-mask.geojson'),
@@ -163,8 +162,7 @@ const county = L.geoJSON(boundary, {
 
 map.fitBounds(county.getBounds(), { padding: [8, 8] });
 
-
-// Finding tracts, source: Claude Opus 5.5. 
+// Finding tracts, source: Claude Opus 5.5.
 
 // The box around each tract, so finding the tract a point is in only runs
 // the exact test on the few tracts whose box contains the point.
@@ -212,7 +210,6 @@ const storeList = stores.features.map((feature, i) => {
     status: 'unknown',
   };
 });
-
 
 const storesById = new Map(storeList.map((store) => [store.id, store]));
 for (const log of logs) {
@@ -263,7 +260,6 @@ for (const store of storeList) {
     storesByHood.get(store.hood).push(store);
   }
 }
-
 
 // Picking a store
 
@@ -357,7 +353,7 @@ for (const input of [document.getElementById('check-store'), document.getElement
 const checkCard = document.getElementById('check-card');
 
 // Squares, green if they said the store sells fresh
-// fruits or vegetables, gray if not. 
+// fruits or vegetables, gray if not.
 // At 10 or more, it rounds to "X out of 10" so the row stays short.
 function freshTally(summary) {
   const rounded = summary.total >= 10;
@@ -382,7 +378,7 @@ function showCheckCard(store, summary) {
 
   let facts = '<p class="note">No one has logged this store yet.</p>';
   if (summary.total) {
-      facts = `
+    facts = `
       ${freshTally(summary)}
       <ul class="facts">
         ${summary.total >= 10 ? `<li>Logged by ${summary.total} neighbors</li>` : ''}
