@@ -1,0 +1,132 @@
+<!doctype html>
+<!--code derived from lecture examples for week 11-->
+<html lang="en">
+    <head>
+        <!-- Set up characters, mobile viewing, and the tab title -->
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Philadelphia Affordable Housing Rent Map</title>
+
+        <!-- Load Leaflet's styles and check the file -->
+        <link rel="stylesheet"
+              href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+              integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+              crossorigin="">
+
+        <!-- Link my own stylesheet -->
+        <link rel="stylesheet" href="css/style.css">
+
+        <!-- Tell the browser where to get Turf (from the Week 11 earthquake example) -->
+        <script type="importmap">
+            {
+                "imports": {
+                    "d3": "https://cdn.jsdelivr.net/npm/d3@7/+esm",
+                    "@turf/turf": "https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/+esm"
+                }
+            }
+        </script>
+    </head>
+
+    <body>
+        <!--showing the title and a short description-->
+        <header>
+            <h1>Philadelphia Affordable Housing Record</h1>
+            <p class="info">Providing neighborhood context for affordable-housing rent appraisals</p>
+        </header>
+
+        <main>
+            <!--putting the sidebar and map in one box so they can sit next to each other-->
+            <div class="sidebar-layout">
+                <!--using/adapting week 6dom_manipulation and week9 global_vibe_atlas week 11 usgs_earthquakes_vanilla-->
+                <!--adding controls on sidebar-->
+                <aside class="sidebar">
+                    <form id="layer-controls" class="controls">
+                        <h2>Map Layers</h2>
+
+                        <!--adding checkbox for each layer-->
+                        <fieldset>
+                            <legend>Show on map</legend>
+                            <ul class="layer-list">
+                                <li>
+                                    <label>
+                                        <input name="layer" type="checkbox" value="tracts" checked>
+                                        Census tracts
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input name="layer" type="checkbox" value="hoods" checked>
+                                        Neighborhood boundaries
+                                    </label>
+                                </li>
+                                <li>
+                                    <label>
+                                        <input name="layer" type="checkbox" value="housing" checked>
+                                        Affordable housing projects
+                                    </label>
+                                </li>
+                            </ul>
+                        </fieldset>
+
+                        <!--dropdown menu and color by selection-->
+                        <div class="form-group">
+                            <label for="tract-measure-select">Color tracts by:</label>
+                            <select id="tract-measure-select">
+                                <option value="income">Median household income</option>
+                                <option value="crime">Crimes per sq km (2026)</option>
+                            </select>
+                        </div>
+                    </form>
+
+                             <!-- Housing search input field -->
+                    <section id="housing-search" class="controls">
+                    <h2>Find a Housing Project</h2>
+                    <input type="text" id="housing-search-input" aria-label="Search for a housing project" placeholder="Search for a housing project..." autocomplete="off">
+                    <ul id="housing-suggestions" class="suggestions"></ul>
+                     </section>
+                     
+                    <!--adding rent box-->
+                    <!-- used week 11 usgs_earthquakes_vanilla and week 9 global_vibe_atlas examples; using rent-form.js to fill the empty box -->
+                     <section id="rent-panel" class="controls" aria-labelledby="rent-panel-title">
+                        <h2 id="rent-panel-title">Add Rent Record</h2>
+                        <div id="rent-panel-body" aria-live="polite"></div>
+                     </section>
+                </aside>
+
+                <!--making a spot for the map and telling screen readers what it shows week 2 accessibility-->
+                <section class="map-section">
+                    <div id="map"
+                         role="region"
+                         aria-roledescription="map"
+                         aria-label="Philadelphia affordable housing properties and related details"></div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <!-- this will be the footer for data citation-->
+             <p>
+                Data Source: 
+                Neighborhood boundaries: OpenDataPhilly;
+                2010 census tracts, OpenDataPhilly;
+                Media Household Income (B19013) and poverty (S1701), US Census Bureau ACS 2020-2024 5 year estimates;
+                Crime Incidents (2026), OpenDataPhilly;
+                AffordableHousingProduction, OpenDataPhilly;
+             </p>
+             <p>
+                Data Analysis: Python by Shubhanga Satyal
+             </p>
+        </footer>
+
+        <!--loading Leaflet from the week 6 dom_manipulation example so my code can use L-->
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+                integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+                crossorigin=""></script>
+
+        <!--loading main.js so it can put the map on the page-->
+        <script type="module" src="js/main.js"></script>
+
+    </body>
+
+    
+</html>
