@@ -92,7 +92,6 @@ export async function createIntersectionIdea(idea, residencyDetails = null) {
     batch.set(residencyRef, {
       userId: user.uid,
       homeAddress: residencyDetails.homeAddress,
-      livesNearby: residencyDetails.livesNearby,
       addressConsent: residencyDetails.addressConsent,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
