@@ -452,9 +452,6 @@ fieldset legend {
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 10px;
-}
-
-.intro-photo img {
   display: block;
   object-fit: contain;
   background: #edf3f4;
