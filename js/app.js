@@ -7,6 +7,7 @@ import {
 } from './firebase.js';
 
 const PHILADELPHIA_CENTER = [39.9526, -75.1636];
+const STREET_LOCATOR = 'https://citygeo-geocoder-pub.databridge.phila.gov/arcgis/rest/services/Geocoders/Street_Centerline_Locator/GeocodeServer/findAddressCandidates';
 const MAX_IDEAS_PER_BROWSER = 5;
 const MAX_INTERVENTION_TYPES = 6;
 const INTRO_SEEN_KEY = 'daylighting-intro-seen-v2';
@@ -17,7 +18,7 @@ function initializeIntroduction() {
   const openButton = document.querySelector('#open-intro');
   const closeButton = document.querySelector('#intro-close');
   const dialog = overlay.querySelector('.intro-dialog');
-  const pageContent = [...document.querySelectorAll('.site-header, main, .site-footer')];
+  const pageContent = [...document.querySelectorAll('.skip-link, .site-header, main, .site-footer')];
   let activeSlide = 0;
   const finishButton = document.querySelector('[data-intro-finish]');
   let previousFocus = null;
@@ -110,7 +111,7 @@ function initializeIntroduction() {
 
 initializeIntroduction();
 
-const map = L.map('map').setView(PHILADELPHIA_CENTER, 13);
+const map = L.map('map', { scrollWheelZoom: false }).setView(PHILADELPHIA_CENTER, 13);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
@@ -120,6 +121,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 const ideasLayer = L.layerGroup().addTo(map);
 let selectedMarker = null;
 let selectedCoordinates = null;
+let autoLocationName = '';
 let unsubscribeIdeas = null;
 
 const form = document.querySelector('#suggestion-form');
@@ -129,6 +131,23 @@ const selectionStatus = document.querySelector('#selection-status');
 const formStatus = document.querySelector('#form-status');
 const ideasList = document.querySelector('#ideas-list');
 const ideaCount = document.querySelector('#idea-count');
+const suggestPanel = document.querySelector('#suggest-panel');
+const ideasPanel = document.querySelector('#ideas-panel');
+const showSuggest = document.querySelector('#show-suggest');
+const showIdeas = document.querySelector('#show-ideas');
+const formSelection = document.querySelector('#form-selection');
+const formClear = document.querySelector('#clear-form-location');
+const voteStatus = document.querySelector('#vote-status');
+const searchForm = document.querySelector('#intersection-search');
+const searchInput = document.querySelector('#intersection-query');
+const searchButton = document.querySelector('#search-intersection');
+const searchStatus = document.querySelector('#search-status');
+const searchResults = document.querySelector('#search-results');
+const coordinateForm = document.querySelector('#coordinate-form');
+let sessionReady = false;
+let submitting = false;
+const votedIdeas = new Set();
+const pendingVotes = new Set();
 const interventionOptions = document.querySelector('#intervention-options');
 const interventionInputs = [...interventionOptions.querySelectorAll('input[name="intervention"]')];
 const interventionCount = document.querySelector('#intervention-count');
@@ -144,28 +163,62 @@ function setFormStatus(message, isError = false) {
   formStatus.style.color = isError ? '#a12626' : '#285b38';
 }
 
-function selectLocation(latitude, longitude) {
+function switchPanel(panel) {
+  const showingIdeas = panel === 'ideas';
+  suggestPanel.hidden = showingIdeas;
+  ideasPanel.hidden = !showingIdeas;
+  showSuggest.setAttribute('aria-pressed', String(!showingIdeas));
+  showIdeas.setAttribute('aria-pressed', String(showingIdeas));
+}
+
+showSuggest.addEventListener('click', () => switchPanel('suggest'));
+showIdeas.addEventListener('click', () => switchPanel('ideas'));
+
+function updateSubmitButton() {
+  submitButton.disabled = !sessionReady || !selectedCoordinates || submitting;
+}
+
+function validCoordinates(latitude, longitude) {
+  return Number.isFinite(latitude) && Number.isFinite(longitude)
+    && latitude >= 39.6 && latitude <= 40.2
+    && longitude >= -75.4 && longitude <= -74.9;
+}
+
+function selectLocation(latitude, longitude, name = '') {
+  if (!validCoordinates(latitude, longitude)) {
+    setFormStatus('Choose a location within the Philadelphia area.', true);
+    return false;
+  }
   selectedCoordinates = { lat: latitude, lng: longitude };
 
   if (selectedMarker) {
     map.removeLayer(selectedMarker);
   }
 
-  selectedMarker = L.circleMarker([latitude, longitude], {
-    radius: 10,
-    color: '#a33b20',
-    weight: 3,
-    fillColor: '#f2a27d',
-    fillOpacity: 0.7,
+  selectedMarker = L.marker([latitude, longitude], {
+    icon: L.divIcon({ className: 'selected-map-marker', iconSize: [20, 20] }),
+    interactive: false,
+    keyboard: false,
   }).addTo(map);
 
-  selectionStatus.textContent =
-    'Selected location: ' + latitude.toFixed(5) + ', ' + longitude.toFixed(5) + '.';
-  submitButton.disabled = false;
+  const locationText = name || latitude.toFixed(5) + ', ' + longitude.toFixed(5);
+  selectionStatus.textContent = 'Selected location: ' + locationText + '.';
+  formSelection.textContent = selectionStatus.textContent;
+  if (name) {
+    autoLocationName = name.slice(0, 120);
+    form.elements.title.value = autoLocationName;
+  } else if (autoLocationName && form.elements.title.value === autoLocationName) {
+    form.elements.title.value = '';
+    autoLocationName = '';
+  }
+  updateSubmitButton();
+  return true;
 }
 
 function clearSelectedLocation() {
   selectedCoordinates = null;
+  if (autoLocationName && form.elements.title.value === autoLocationName) form.elements.title.value = '';
+  autoLocationName = '';
 
   if (selectedMarker) {
     map.removeLayer(selectedMarker);
@@ -173,14 +226,98 @@ function clearSelectedLocation() {
   }
 
   selectionStatus.textContent = 'No location selected yet.';
-  submitButton.disabled = true;
+  formSelection.textContent = selectionStatus.textContent;
+  updateSubmitButton();
 }
 
 map.on('click', (event) => {
+  switchPanel('suggest');
   selectLocation(event.latlng.lat, event.latlng.lng);
 });
 
 clearButton.addEventListener('click', clearSelectedLocation);
+formClear.addEventListener('click', clearSelectedLocation);
+
+function selectFoundLocation(latitude, longitude, name = '') {
+  if (selectLocation(latitude, longitude, name)) {
+    map.setView([latitude, longitude], Math.max(map.getZoom(), 16), { animate: false });
+    setFormStatus('');
+    return true;
+  }
+  return false;
+}
+
+searchForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const query = searchInput.value.trim();
+  if (!query || searchButton.disabled) return;
+  searchResults.replaceChildren();
+  searchResults.hidden = true;
+  if (!/\s(?:and|&)\s/i.test(query)) {
+    searchStatus.textContent = 'Enter two street names separated by & or and.';
+    return;
+  }
+
+  searchButton.disabled = true;
+  searchStatus.textContent = 'Searching for intersections…';
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 10000);
+  try {
+    const params = new URLSearchParams({
+      Street: query,
+      City: 'Philadelphia',
+      outSR: '4326',
+      maxLocations: '5',
+      outFields: 'Addr_type',
+      f: 'json',
+    });
+    const response = await fetch(STREET_LOCATOR + '?' + params, { signal: controller.signal });
+    if (!response.ok) throw new Error('Street locator request failed.');
+    const data = await response.json();
+    if (data.error) throw new Error('Street locator returned an error.');
+    const candidates = (Array.isArray(data.candidates) ? data.candidates : [])
+      .filter((candidate) => validCoordinates(candidate.location?.y, candidate.location?.x))
+      .filter((candidate) => {
+        const type = candidate.attributes?.Addr_type;
+        return type ? /intersection|streetint/i.test(type) : /\s(?:and|&)\s/i.test(candidate.address || '');
+      });
+    if (candidates.length === 0) {
+      searchStatus.textContent = 'No matching intersections found. Try full street names, use the map, or enter coordinates.';
+      return;
+    }
+    candidates.forEach((candidate) => {
+      const name = String(candidate.address || query);
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.className = 'button button-secondary';
+      button.type = 'button';
+      button.textContent = name;
+      button.addEventListener('click', () => {
+        if (selectFoundLocation(candidate.location.y, candidate.location.x, name)) {
+          searchStatus.textContent = 'Selected ' + name + '.';
+          form.elements.title.focus();
+        }
+      });
+      item.append(button);
+      searchResults.append(item);
+    });
+    searchResults.hidden = false;
+    searchStatus.textContent = candidates.length + ' matching location(s). Choose a result to select it.';
+  } catch (error) {
+    console.warn('Intersection search failed:', error);
+    searchStatus.textContent = 'Intersection search is unavailable. You can still use the map or enter coordinates.';
+  } finally {
+    window.clearTimeout(timeout);
+    searchButton.disabled = false;
+  }
+});
+
+coordinateForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const latitude = document.querySelector('#latitude').valueAsNumber;
+  const longitude = document.querySelector('#longitude').valueAsNumber;
+  if (selectFoundLocation(latitude, longitude)) form.elements.title.focus();
+});
 
 function getLocalSubmissionCount() {
   const uid = getCurrentUserId();
@@ -227,7 +364,7 @@ form.addEventListener('submit', async (event) => {
   setFormStatus('');
 
   if (!selectedCoordinates) {
-    setFormStatus('Please click the map to select an intersection first.', true);
+    setFormStatus('Please select an intersection using the map, street search, or coordinates first.', true);
     return;
   }
 
@@ -268,7 +405,9 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
-  submitButton.disabled = true;
+  if (submitting || !sessionReady) return;
+  submitting = true;
+  updateSubmitButton();
   submitButton.textContent = 'Submitting…';
 
   try {
@@ -292,6 +431,11 @@ form.addEventListener('submit', async (event) => {
 
     incrementLocalSubmissionCount();
     form.reset();
+    coordinateForm.reset();
+    searchForm.reset();
+    searchResults.replaceChildren();
+    searchResults.hidden = true;
+    searchStatus.textContent = '';
     updateInterventionLimit();
     clearSelectedLocation();
     setFormStatus('Thank you. Your suggestion has been added to the map.');
@@ -303,13 +447,16 @@ form.addEventListener('submit', async (event) => {
     );
   } finally {
     submitButton.textContent = 'Submit Suggestion';
-    submitButton.disabled = !selectedCoordinates;
+    submitting = false;
+    updateSubmitButton();
   }
 });
 
 function makeIdeaCard(idea) {
   const card = document.createElement('article');
   card.className = 'idea-card';
+  card.tabIndex = -1;
+  card.dataset.ideaId = idea.id;
 
   const title = document.createElement('h3');
   title.textContent = idea.title || 'Unnamed Intersection';
@@ -341,23 +488,54 @@ function makeIdeaCard(idea) {
   count.textContent = (Number(idea.upvotes) || 0) + ' upvotes';
   actions.append(count);
 
+  if (validCoordinates(idea.lat, idea.lng)) {
+    const viewButton = document.createElement('button');
+    viewButton.className = 'vote-button';
+    viewButton.type = 'button';
+    viewButton.dataset.action = 'view';
+    viewButton.textContent = 'View on Map';
+    viewButton.setAttribute('aria-label', 'View on Map: ' + title.textContent);
+    viewButton.addEventListener('click', () => {
+      map.setView([idea.lat, idea.lng], Math.max(map.getZoom(), 16), { animate: false });
+      voteStatus.textContent = 'Map centered on ' + title.textContent + '.';
+      document.querySelector('#map').scrollIntoView({ block: 'nearest' });
+      document.querySelector('#map').focus({ preventScroll: true });
+    });
+    actions.append(viewButton);
+  }
+
   const voteButton = document.createElement('button');
   voteButton.className = 'vote-button';
   voteButton.type = 'button';
-  voteButton.textContent = 'Support this Idea';
+  voteButton.dataset.action = 'vote';
+  voteButton.disabled = votedIdeas.has(idea.id) || pendingVotes.has(idea.id);
+  voteButton.textContent = votedIdeas.has(idea.id) ? 'Supported' : pendingVotes.has(idea.id) ? 'Saving…' : 'Support this Idea';
+  voteButton.setAttribute('aria-label', voteButton.textContent + ': ' + title.textContent);
   voteButton.addEventListener('click', async () => {
+    if (pendingVotes.has(idea.id) || votedIdeas.has(idea.id)) return;
+    pendingVotes.add(idea.id);
     voteButton.disabled = true;
     voteButton.textContent = 'Saving…';
 
     try {
       await upvoteIntersection(idea.id);
-      voteButton.textContent = 'Supported';
+      votedIdeas.add(idea.id);
+      voteStatus.textContent = 'Thank you for supporting ' + title.textContent + '.';
     } catch (error) {
       console.error('Could not record vote:', error);
       voteButton.disabled = false;
       voteButton.textContent = 'Try Again';
-      if (error.code === 'permission-denied') {
-        setFormStatus('You may already have supported this idea.', true);
+      voteStatus.textContent = error.code === 'permission-denied'
+        ? 'You may already have supported this idea.'
+        : 'Could not record your support. Please try again.';
+    } finally {
+      pendingVotes.delete(idea.id);
+      const currentCard = [...ideasList.children].find((element) => element.dataset.ideaId === idea.id);
+      const currentButton = currentCard?.querySelector('[data-action="vote"]');
+      if (currentButton) {
+        currentButton.disabled = votedIdeas.has(idea.id);
+        currentButton.textContent = votedIdeas.has(idea.id) ? 'Supported' : 'Try Again';
+        currentButton.setAttribute('aria-label', currentButton.textContent + ': ' + title.textContent);
       }
     }
   });
@@ -368,6 +546,9 @@ function makeIdeaCard(idea) {
 }
 
 function renderIdeas(ideas) {
+  const focused = document.activeElement;
+  const focusedId = focused?.closest('.idea-card')?.dataset.ideaId;
+  const focusedAction = focused?.dataset.action;
   ideasLayer.clearLayers();
   ideasList.replaceChildren();
   ideaCount.textContent = String(ideas.length);
@@ -384,26 +565,39 @@ function renderIdeas(ideas) {
     if (typeof idea.lat === 'number' && typeof idea.lng === 'number') {
       const marker = L.circleMarker([idea.lat, idea.lng], {
         radius: Math.min(8 + Math.sqrt(idea.upvotes || 0), 16),
+        bubblingMouseEvents: false,
         color: '#14566a',
         weight: 2,
         fillColor: '#56a7b7',
         fillOpacity: 0.75,
       }).addTo(ideasLayer);
 
-      marker.bindTooltip(idea.title || 'Community Suggestion');
+      const tooltip = document.createElement('span');
+      tooltip.textContent = idea.title || 'Community Suggestion';
+      marker.bindTooltip(tooltip);
       marker.on('click', () => {
-        map.setView([idea.lat, idea.lng], Math.max(map.getZoom(), 16));
+        switchPanel('ideas');
+        map.setView([idea.lat, idea.lng], Math.max(map.getZoom(), 16), { animate: false });
+        const card = [...ideasList.children].find((element) => element.dataset.ideaId === idea.id);
+        card?.focus();
       });
     }
 
     ideasList.append(makeIdeaCard(idea));
   });
+  if (focusedId && !ideasPanel.hidden) {
+    const card = [...ideasList.children].find((element) => element.dataset.ideaId === focusedId);
+    const button = focusedAction && card?.querySelector('[data-action="' + focusedAction + '"]');
+    if (button && !button.disabled) button.focus({ preventScroll: true });
+    else card?.focus({ preventScroll: true });
+  }
 }
 
 async function initializeApp() {
   try {
     await startAnonymousSession();
-    submitButton.disabled = !selectedCoordinates;
+    sessionReady = true;
+    updateSubmitButton();
 
     unsubscribeIdeas = subscribeToIntersections(
       renderIdeas,

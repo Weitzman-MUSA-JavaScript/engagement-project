@@ -134,11 +134,13 @@
     </div>
   </section>
 
+  <a class="skip-link" href="#engagement-panel">Skip to Participation Panel</a>
   <header class="site-header">
     <div class="header-inner">
-      <p class="eyebrow">Incorporating Tactical Urbanism into Planning for Safer Streets</p>
-      <h1>Help Make Philadelphia's Intersections Safer!</h1>
-      <p class="intro">Suggest an intersection where daylighting could improve visibility, safety, and public space. Explore and support ideas from your neighbors.</p>
+      <div class="header-copy">
+        <p class="eyebrow">Incorporating Tactical Urbanism into Planning for Safer Streets</p>
+        <h1>Help Make Philadelphia's Intersections Safer!</h1>
+      </div>
       <button id="open-intro" class="button button-header" type="button">What is this Project?</button>
     </div>
   </header>
@@ -148,20 +150,62 @@
       <div class="section-heading">
         <div>
           <h2 id="map-heading">Explore the Map</h2>
-          <p>Click the map to choose an intersection location.</p>
+          <p id="map-instructions">Click an intersection or find it by street name in the participation panel.</p>
         </div>
         <button id="clear-location" class="button button-secondary" type="button">Clear Selection</button>
       </div>
-      <div id="map" role="application" aria-label="Map of Philadelphia. Click to select a proposed intersection."></div>
-      <p class="map-help" id="selection-status" aria-live="polite">No location selected yet.</p>
-      <p class="attribution">Map tiles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>.</p>
+      <div id="map" role="region" aria-label="Interactive Map of Philadelphia" aria-describedby="map-instructions"></div>
+      <div class="map-bottom">
+        <p class="map-help" id="selection-status" role="status">No location selected yet.</p>
+        <div class="map-legend" aria-label="Map Legend">
+          <span><span class="legend-symbol legend-selected" aria-hidden="true"></span> Selected Location</span>
+          <span><span class="legend-symbol legend-idea" aria-hidden="true"></span> Community Suggestion</span>
+        </div>
+      </div>
     </section>
 
-    <aside class="sidebar">
-      <section class="panel" aria-labelledby="suggest-heading">
+    <aside class="sidebar" id="engagement-panel" tabindex="-1" aria-label="Participation Panel">
+      <div class="participation-header">
+        <p class="eyebrow">Make Your Voice Heard</p>
+        <p>Suggest an intersection where daylighting could improve visibility, safety, and public space. Explore and support ideas from your neighbors.</p>
+        <div class="panel-switch" role="group" aria-label="Participation Options">
+          <button id="show-suggest" class="panel-toggle" type="button" aria-pressed="true" aria-controls="suggest-panel">Suggest an Intersection</button>
+          <button id="show-ideas" class="panel-toggle" type="button" aria-pressed="false" aria-controls="ideas-panel">Community Ideas</button>
+        </div>
+      </div>
+      <section class="panel" id="suggest-panel" aria-labelledby="suggest-heading">
         <h2 id="suggest-heading">Suggest an Intersection</h2>
-        <p class="muted">Choose a location on the map, then tell us what kind of improvement you'd like to see.</p>
-        <p class="muted">If someone's already suggested a location, you can add your voice to their suggestion by clicking on it.</p>
+        <p class="muted">Choose an intersection, then tell us what kind of improvement you'd like to see.</p>
+        <form id="intersection-search" class="location-search">
+          <label for="intersection-query">Find an Intersection</label>
+          <p class="form-note" id="search-help">Enter two intersecting street names, such as Broad St &amp; Washington Ave. Only public intersection names are sent to the City of Philadelphia street locator; do not enter a home address.</p>
+          <div class="search-row">
+            <input id="intersection-query" type="search" maxlength="100" required aria-describedby="search-help" placeholder="Broad St &amp; Washington Ave">
+            <button class="button button-secondary" type="submit" id="search-intersection">Search</button>
+          </div>
+          <p id="search-status" class="status" role="status"></p>
+          <ul id="search-results" class="search-results" aria-label="Matching Intersections" hidden></ul>
+        </form>
+        <details class="coordinate-option">
+          <summary>Enter Coordinates Instead</summary>
+          <form id="coordinate-form">
+            <div class="coordinate-fields">
+              <div>
+                <label for="latitude">Latitude</label>
+                <input id="latitude" type="number" step="any" min="39.6" max="40.2" required placeholder="39.9526">
+              </div>
+              <div>
+                <label for="longitude">Longitude</label>
+                <input id="longitude" type="number" step="any" min="-75.4" max="-74.9" required placeholder="-75.1636">
+              </div>
+            </div>
+            <button class="button button-secondary" type="submit">Use Coordinates</button>
+          </form>
+        </details>
+        <div class="location-summary">
+          <p id="form-selection">No location selected yet.</p>
+          <button id="clear-form-location" class="button button-secondary" type="button">Clear Selection</button>
+        </div>
         <form id="suggestion-form">
           <label for="intersection-name">Intersection or Location Name <span class="optional">(optional)</span></label>
           <input id="intersection-name" name="title" maxlength="120" placeholder="e.g. Broad St &amp; Washington Ave">
@@ -185,15 +229,16 @@
           <textarea id="description" name="description" rows="3" maxlength="500" placeholder="For example: drivers frequently park close to the crosswalk, making it difficult to see people crossing."></textarea>
 
           <fieldset class="residency-fieldset">
-            <legend>Home Address <span class="optional">(optional)</span></legend>
+            <legend>Residency Information</legend>
+            <label for="home-address">Home Address <span class="optional">(optional)</span></label>
             <input id="home-address" name="homeAddress" type="text" maxlength="250"
-              autocomplete="street-address" placeholder="Street address, Philadelphia, PA">
+              autocomplete="street-address" aria-describedby="address-privacy" placeholder="Street address, Philadelphia, PA">
 
             <label class="check-row consent-row" for="address-consent">
               <input id="address-consent" name="addressConsent" type="checkbox">
               I consent to store this address privately for possible future neighborhood-proximity analysis by authorized project planners.
             </label>
-            <p class="privacy-note">Your home address is optional. If you provide one and consent, it is stored separately from the public suggestion and is not shown on the public map or idea cards. Planner access is not currently enabled. Firebase project administrators may also access database records.</p>
+            <p class="privacy-note" id="address-privacy">Your home address is optional. If you provide one and consent, it is stored separately from the public suggestion and is not shown on the public map or idea cards. Planner access is not currently enabled. Firebase project administrators may also access database records.</p>
           </fieldset>
 
           <p class="form-note">You can submit up to five suggestions from this browser. Please do not include personal or sensitive information in the public description.</p>
@@ -202,7 +247,7 @@
         </form>
       </section>
 
-      <section class="panel ideas-panel" aria-labelledby="ideas-heading">
+      <section class="panel ideas-panel" id="ideas-panel" aria-labelledby="ideas-heading" hidden>
         <div class="ideas-heading">
           <div>
             <h2 id="ideas-heading">Community Ideas</h2>
@@ -210,6 +255,7 @@
           </div>
           <span id="idea-count" class="count">0</span>
         </div>
+        <p id="vote-status" class="status" role="status"></p>
         <div id="ideas-list" class="ideas-list" aria-live="polite">
           <p class="muted">Connecting to the community database…</p>
         </div>
