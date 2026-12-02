@@ -8,6 +8,7 @@ import {
 
 const PHILADELPHIA_CENTER = [39.9526, -75.1636];
 const MAX_IDEAS_PER_BROWSER = 5;
+const MAX_INTERVENTION_TYPES = 6;
 const INTRO_SEEN_KEY = 'daylighting-intro-seen-v2';
 
 function initializeIntroduction() {
@@ -144,6 +145,9 @@ const selectionStatus = document.querySelector('#selection-status');
 const formStatus = document.querySelector('#form-status');
 const ideasList = document.querySelector('#ideas-list');
 const ideaCount = document.querySelector('#idea-count');
+const interventionOptions = document.querySelector('#intervention-options');
+const interventionInputs = [...interventionOptions.querySelectorAll('input[name="intervention"]')];
+const interventionCount = document.querySelector('#intervention-count');
 
 function setFormStatus(message, isError = false) {
   formStatus.textContent = message;
@@ -205,9 +209,28 @@ function incrementLocalSubmissionCount() {
 }
 
 function selectedInterventionTypes() {
-  return [...form.querySelectorAll('input[name="intervention"]:checked')]
+  return interventionInputs.filter((input) => input.checked)
     .map((input) => input.value);
 }
+
+function updateInterventionLimit() {
+  const count = selectedInterventionTypes().length;
+  const limitReached = count >= MAX_INTERVENTION_TYPES;
+
+  interventionInputs.forEach((input) => {
+    input.disabled = limitReached && !input.checked;
+  });
+
+  const message = `${count} of ${MAX_INTERVENTION_TYPES} selected.` +
+    (limitReached ? ' Deselect an option to choose another.' : '');
+  if (interventionCount.textContent !== message) {
+    interventionCount.textContent = message;
+  }
+}
+
+interventionOptions.addEventListener('change', updateInterventionLimit);
+window.addEventListener('pageshow', updateInterventionLimit);
+updateInterventionLimit();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -231,6 +254,11 @@ form.addEventListener('submit', async (event) => {
 
   if (interventionTypes.length === 0) {
     setFormStatus('Please select at least one intervention type.', true);
+    return;
+  }
+
+  if (interventionTypes.length > MAX_INTERVENTION_TYPES) {
+    setFormStatus('Please select no more than six intervention types.', true);
     return;
   }
 
@@ -274,6 +302,7 @@ form.addEventListener('submit', async (event) => {
 
     incrementLocalSubmissionCount();
     form.reset();
+    updateInterventionLimit();
     clearSelectedLocation();
     setFormStatus('Thank you. Your suggestion has been added to the map.');
   } catch (error) {
