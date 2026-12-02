@@ -518,7 +518,6 @@ fieldset legend {
 }
 
 .location-search,
-.coordinate-option,
 .location-summary {
   border: 1px solid #d8dfe4;
   border-radius: 8px;
@@ -526,8 +525,7 @@ fieldset legend {
   margin-bottom: 0.9rem;
 }
 
-.search-row,
-.coordinate-fields {
+.search-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
@@ -553,20 +551,6 @@ fieldset legend {
   justify-content: flex-start;
 }
 
-.coordinate-option summary {
-  min-height: 44px;
-  display: list-item;
-  cursor: pointer;
-  padding: 0.65rem 0;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #123b4a;
-}
-
-.coordinate-fields {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .location-summary {
   background: #f2f7f8;
 }
@@ -581,7 +565,6 @@ fieldset legend {
 }
 
 .idea-card:focus,
-.coordinate-option summary:focus-visible,
 #engagement-panel:focus-visible,
 #map:focus-visible {
   outline: 3px solid #14566a;
