@@ -150,7 +150,7 @@
       <div class="section-heading">
         <div>
           <h2 id="map-heading">Explore the Map</h2>
-          <p id="map-instructions">Scroll to zoom, then click near an intersection. Select a circle to explore an existing suggestion.</p>
+          <p id="map-instructions">Scroll to zoom, then click near an intersection. You can also search by street name or browse Community Ideas without using the map.</p>
         </div>
         <button id="reset-map" class="button button-secondary" type="button">Reset Map View</button>
       </div>
@@ -185,9 +185,10 @@
           <p class="form-note" id="search-help">Type street names or click the map.</p>
           <input id="intersection-query" type="search" maxlength="100" role="combobox"
             aria-autocomplete="list" aria-expanded="false" aria-controls="search-results"
-            aria-describedby="search-help" autocomplete="off" placeholder="Broad St &amp; Washington Ave">
+            aria-describedby="search-help location-error" autocomplete="off" placeholder="Broad St &amp; Washington Ave">
           <ul id="search-results" class="search-results" role="listbox" aria-label="Matching Intersections" hidden></ul>
           <p id="search-status" class="status" role="status"></p>
+          <p id="location-error" class="field-error" hidden></p>
         </div>
         <div class="location-summary">
           <p id="form-selection">No location selected yet.</p>
@@ -197,10 +198,11 @@
           <label for="intersection-name">Intersection or Location Name <span class="optional">(optional)</span></label>
           <input id="intersection-name" name="title" maxlength="120" placeholder="e.g. Broad St &amp; Washington Ave">
 
-          <fieldset id="intervention-options" aria-describedby="intervention-help">
+          <fieldset id="intervention-options" aria-describedby="intervention-help intervention-error">
             <legend>What Kind of Intervention Would You Like to See?</legend>
             <p id="intervention-help" class="form-note">Choose one to six options.</p>
             <p id="intervention-count" class="intervention-count" role="status">0 of 6 selected.</p>
+            <p id="intervention-error" class="field-error" hidden></p>
             <label class="check-row"><input type="checkbox" name="intervention" value="Flex posts"> Flex Posts / Bollards</label>
             <label class="check-row"><input type="checkbox" name="intervention" value="Curb extension"> Curb Extension</label>
             <label class="check-row"><input type="checkbox" name="intervention" value="Bus Bulb"> Bus Bumpout</label>
@@ -219,18 +221,19 @@
             <legend>Residency Information</legend>
             <label for="home-address">Home Address <span class="optional">(optional)</span></label>
             <input id="home-address" name="homeAddress" type="text" maxlength="250"
-              autocomplete="street-address" aria-describedby="address-privacy" placeholder="Street address, Philadelphia, PA">
+              autocomplete="street-address" aria-describedby="address-privacy address-error" placeholder="Street address, Philadelphia, PA">
 
             <label class="check-row consent-row" for="address-consent">
-              <input id="address-consent" name="addressConsent" type="checkbox">
+              <input id="address-consent" name="addressConsent" type="checkbox" aria-describedby="address-privacy address-error">
               I consent to store this address privately for possible future neighborhood-proximity analysis by authorized project planners.
             </label>
+            <p id="address-error" class="field-error" hidden></p>
             <p class="privacy-note" id="address-privacy">Your home address is optional. If you provide one and consent, it is stored separately from the public suggestion and is not shown on the public map or idea cards. Planner access is not currently enabled. Firebase project administrators may also access database records.</p>
           </fieldset>
 
           <p class="form-note">You can submit up to five suggestions from this browser. Please do not include personal or sensitive information in the public description.</p>
           <button id="submit-suggestion" class="button button-primary" type="submit" disabled>Submit Suggestion</button>
-          <p id="form-status" class="status" role="status" aria-live="polite"></p>
+          <p id="form-status" class="status" role="status" tabindex="-1"></p>
         </form>
       </section>
 
@@ -240,10 +243,10 @@
             <h2 id="ideas-heading">Community Ideas</h2>
             <p class="muted">Support a location you'd like to see improved.</p>
           </div>
-          <span id="idea-count" class="count">0</span>
+          <span id="idea-count" class="count" aria-label="0 community suggestions">0</span>
         </div>
         <p id="vote-status" class="status" role="status"></p>
-        <div id="ideas-list" class="ideas-list" aria-live="polite">
+        <div id="ideas-list" class="ideas-list">
           <p class="muted">Connecting to the community database…</p>
         </div>
       </section>
