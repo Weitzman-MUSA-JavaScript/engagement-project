@@ -110,15 +110,17 @@ h1 {
 }
 
 .map-help {
-  margin: 0.75rem 0 0.25rem;
+  margin: 0;
 }
 
 .sidebar {
   display: grid;
-  gap: 1rem;
+  min-width: 0;
+  gap: 0.75rem;
 }
 
 .panel {
+  min-width: 0;
   padding: 1rem;
 }
 
@@ -299,7 +301,6 @@ fieldset legend {
 .ideas-list {
   display: grid;
   gap: 0.75rem;
-
 }
 
 .idea-card {
@@ -311,6 +312,7 @@ fieldset legend {
 .idea-card h3 {
   margin: 0 0 0.35rem;
   font-size: 0.98rem;
+  overflow-wrap: anywhere;
 }
 
 .idea-card p {
@@ -330,6 +332,7 @@ fieldset legend {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.6rem;
 }
@@ -366,11 +369,6 @@ fieldset legend {
 .site-footer p {
   margin-bottom: 0.35rem;
 }
-
-.panel > p:last-child {
-  margin-bottom: 0;
-}
-
 
 /* Map-first workspace and accessible participation controls */
 .header-inner {
@@ -426,10 +424,6 @@ fieldset legend {
   padding-top: 0.5rem;
 }
 
-.map-help {
-  margin: 0;
-}
-
 .map-legend {
   display: flex;
   flex-wrap: wrap;
@@ -470,11 +464,6 @@ fieldset legend {
   background: #56a7b7;
 }
 
-.sidebar {
-  min-width: 0;
-  gap: 0.75rem;
-}
-
 .participation-header {
   padding: 0.9rem;
   color: #123b4a;
@@ -486,6 +475,13 @@ fieldset legend {
 .participation-header .eyebrow {
   color: #14566a;
   font-size: 0.88rem;
+}
+
+.location-summary p {
+  margin-bottom: 0.5rem;
+  color: #20343d;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
 }
 
 .participation-header p:not(.eyebrow) {
@@ -575,19 +571,8 @@ fieldset legend {
   background: #f2f7f8;
 }
 
-.location-summary p {
-  margin-bottom: 0.5rem;
-  color: #20343d;
-  font-size: 0.88rem;
-  overflow-wrap: anywhere;
-}
-
-.idea-actions {
-  flex-wrap: wrap;
-}
-
-.panel {
-  min-width: 0;
+.panel > p:last-child {
+  margin-bottom: 0;
 }
 
 #map .leaflet-control-attribution {
@@ -601,10 +586,6 @@ fieldset legend {
 #map:focus-visible {
   outline: 3px solid #14566a;
   outline-offset: 3px;
-}
-
-.idea-card h3 {
-  overflow-wrap: anywhere;
 }
 
 @media (width <= 480px) {
