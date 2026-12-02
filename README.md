@@ -36,13 +36,71 @@ For the demo, the planner view will be populated with contributions clearly labe
 
 ## Overview
 
-<!-- Provide a high-level overview of the application, how it works, and how users interact with the map and interface. -->
+Ground Truth Groceries has two sides: a public page for residents and a planner view behind a sign-in. Both share one map of every store that takes SNAP in and near Harris County.
+
+### Resident page (`index.html`)
+
+Stores are colored by what residents have reported: green sells fresh food, yellow is unknown, and gray has no fresh food. Residents can do three things:
+
+- **Check a store:** search for a store or click one on the map to see what neighbors reported: whether it sells fresh food, which items (meat, milk, eggs), whether it takes SNAP or WIC, and how people get there.
+- **Log where you shop:** pick the store you use, say whether it sells fresh food and what it has, and how you get there and how long it takes.
+- **Request a store:** drop a pin where a new store would help. Before submitting, the page shows how many SNAP stores are within a mile of the pin, how many of those sell fresh food, and how many neighbors already asked for a store nearby. Requests have to be inside Harris County.
+
+Searching a neighborhood, or zooming in, shows how many of its stores have been logged, how many sell fresh food, and how many neighbors asked for a new store there.
+
+### Planner view (`planner.html`)
+
+Planners sign in to the Houston Grocery Gap decision support tool, now with resident input added:
+
+- **Find gaps** and **Test plans** work as they did in the [dashboard project](https://github.com/gbd2/dashboard-project).
+- **Rank locations** adds a fourth factor, **Resident demand**: the number of store requests within a mile of each tract, scaled so the most requested tract in the county gets 100.
+- **Resident input** lists every log and request, newest first. Clicking a neighborhood moves the map there. Planners can hide input that looks wrong, like a joke or a duplicate. Hidden input stays saved, so it can be shown again, but it comes off the public map and out of the counts and the ranking. Below the table, store requests are grouped by neighborhood, and the map shows stores colored by residents' reports with purple dots for requests.
+
+### Sample data
+
+Everything in the app right now (14 store logs and 11 store requests) is sample input I entered on December 1, 2026 for the demo, not input from real residents. A note at the bottom of the resident page's left panel says so.
 
 ## Data & Citations
 
-* **Reference Data:** Store locations, census tracts, food desert flags, Opportunity Zones, bus stops and city limits carry over from the Houston Grocery Gap decision support tool. Full citations to come.
-* **Participant Contributed Data:** Store checks, where-I-shop trips and wanted-store pins, stored in Cloud Firestore. No names, emails or addresses are collected, and where-I-shop records are visible only to signed-in planners.
+* **Reference Data:** carried over from the Houston Grocery Gap tool. Full notes on each are in that project's [data sources](https://github.com/gbd2/dashboard-project#data-sources).
+  * **Store locations:** USDA Food and Nutrition Service, Historical SNAP Retailer Locator Data, stores authorized as of December 31, 2025, in and within 10 miles of Harris County.
+  * **Grocery access:** USDA Economic Research Service, Food Access Research Atlas: SNAP-authorized Retailer Access Map, 2025 (released July 2026), on 2020 census tracts.
+  * **Population, income, poverty and vehicles:** U.S. Census Bureau, 2020 Census block populations, and American Community Survey 2020 to 2024 5-year estimates.
+  * **Grocery spending:** U.S. Bureau of Labor Statistics, Consumer Expenditure Survey 2024.
+  * **Opportunity Zones:** Office of the Texas Governor, Economic Development and Tourism, Opportunity Zone 2.0 nominated and eligible tracts, September 2026.
+  * **Neighborhoods:** City of Houston Planning and Development, Super Neighborhoods. Outside the city, U.S. Census Bureau 2020 incorporated and census-designated places.
+  * **Census tracts and county boundary:** U.S. Census Bureau, 2020 TIGER/Line.
+  * **Transit:** Metropolitan Transit Authority of Harris County, GTFS schedule data, August 30, 2026 service change.
+  * **Basemaps:** CARTO Positron and Esri World Light Gray Canvas, with map data from OpenStreetMap contributors.
+* **Participant Contributed Data:** saved in Cloud Firestore.
+  * **Store logs:** the store, whether it sells fresh food, which of meat, milk and eggs it has, whether it takes SNAP or WIC, how the resident gets there and how long it takes, and when it was saved.
+  * **Store requests:** the pin's location, its neighborhood, and when it was saved.
+  * No names, emails or addresses are collected. Logs and requests that aren't hidden are public, including travel mode and time, since the resident page uses them. Only signed-in planners can see hidden input.
 
 ## Technical Details
 
-Plain JavaScript and Leaflet, with Firebase (Cloud Firestore and Firebase Authentication) loaded from its CDN, so there is no necessary build step. Planners sign in with an account created in the Firebase console; there is no public sign-up. Firestore security rules let anyone add a contribution, let the public read store checks and wanted-store pins, and limit where-I-shop records to signed-in planners.
+Plain JavaScript and Leaflet 1.9.4, with the Firebase JavaScript SDK (Cloud Firestore and Firebase Authentication) loaded from its CDN, so there is no build step.
+
+* **Firestore rules** (`firestore.rules`, published in the Firebase console): anyone can add a log or a request, but only in the exact shape the site sends, and requests have to fall inside Harris County. Anyone can read input that isn't hidden. Only a signed-in planner can read hidden input or change the hidden flag, and nothing can be deleted.
+* **Planner sign-in:** email and password through Firebase Authentication. Sign-up is turned off, so only accounts made in the Firebase console can sign in. So anyone looking at this project can see the planner side, the sign-in page offers a shared demo account (`houstonplanner@example.com`, password `supersecretpassword`), and that account can't be deleted. A real launch would remove the demo account and only use accounts the city sets up.
+* **Firebase config:** the API key in `js/firebase.js` is meant to be public. It only says which Firebase project to talk to; the rules decide what anyone can read or write.
+
+### Files
+
+* `index.html`, `js/resident.js`, `css/resident.css`: the resident page
+* `planner.html`, `js/main.js`, `css/index.css`: the planner view
+* `js/reports.js`: saving and loading logs and requests in Firestore
+* `js/input.js`: the planner's Resident input step
+* `js/auth.js`, `js/firebase.js`: sign-in and the Firebase connection
+* `js/scores.js`, `js/rank.js`: site scores, including resident demand, and the shortlist
+* `data/`: reference data built by `scripts/build_data.py`
+
+### Running it locally
+
+Serve the repository root with any static server:
+
+```bash
+npx http-server . -p 8080
+```
+
+Then open http://localhost:8080. Lint with `npm run js-lint` and `npm run css-lint`.
