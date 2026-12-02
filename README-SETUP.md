@@ -4,7 +4,7 @@ The website files are located in the repository root directory.
 
 ## What this app does
 
-- Displays a Leaflet map centered on Philadelphia.
+- Displays a Leaflet map with scroll-wheel zoom, citywide reset, a City Limits outline, and highlighted community suggestions.
 - Shows a three-page introduction on first visit, with a daylighting diagram and eight intervention photographs.
 - Uses a map-first desktop layout and stacked mobile layout, with separate Suggest an Intersection and Community Ideas views.
 - Lets visitors click the map or use a local intersection autocomplete backed by Philadelphia's [Street Nodes dataset](https://opendataphilly.org/datasets/street-nodes/). Search terms stay in the browser; there is no external geocoding request.
@@ -109,7 +109,7 @@ intersections/{intersectionId}/residentDetails/{firebaseUserId}
 
 - The five-suggestion limit is a browser-side convenience, not a secure global limit.
 - Anonymous authentication identifies a browser account, not a verified person or organization.
-- Map clicks at zoom level 16 or higher snap to the nearest named Street Nodes point within 40 meters. Clicks farther away or at lower zoom levels retain any previous selection and display guidance. Snapping uses all eligible named nodes, before autocomplete duplicate grouping; the selected coordinates are real source nodes. The app still uses rectangular bounds for validation, not exact municipal-boundary enforcement. The Firestore rules are unchanged.
+- Map clicks at zoom level 16 or higher snap to the nearest named Street Nodes point within 40 meters. Clicks farther away or at lower zoom levels retain any previous selection and display guidance. Snapping uses all eligible named nodes, before autocomplete duplicate grouping; the selected coordinates are real source nodes. The browser checks the click, named node, autocomplete results, and final submission against the local City Limits polygon. The polygon is an archived City of Philadelphia dataset, not a live legal survey. Firestore rules retain their existing rectangular bounds: direct database writes can bypass the browser's polygon check. Existing suggestions are preserved.
 - The local `data/intersections.json` file contains columns `node_id`, `name`, `lat`, and `lng`, with 24,961 source nodes. The browser loads it once on the first street-name search or eligible map click. Update this file when the underlying Street Nodes dataset is refreshed. Dead-end labels are excluded from autocomplete, but remain in the source file. Same-name nodes within approximately 60 meters are represented by one real node; farther-apart same-name locations are listed separately from north to south. The current database schema remains unchanged. Some complex intersections and street aliases may not match recorded names.
 - Address geocoding and automatic proximity calculation are not implemented.
 - Planner roles require secure custom-claim provisioning; a planner dashboard is not implemented.
@@ -118,12 +118,14 @@ intersections/{intersectionId}/residentDetails/{firebaseUserId}
 - Target [WCAG 2.2 Level AA](https://www.w3.org/WAI/standards-guidelines/wcag/) and use [The A11Y Project checklist](https://www.a11yproject.com/checklist/). Test keyboard navigation (Tab, Shift+Tab, Enter, Escape), dialog focus and focus restoration, screen-reader announcements, informative image alternatives, contrast, text zoom and reflow, and equivalent nonvisual map participation. Use automated and manual tests; conformance has not been established.
 - Review content moderation before launch.
 
+- `data/city-limits.geojson` is a local copy of the City of Philadelphia City Limits geometry, obtained from the Penn Digital Scholarship [archived file](https://github.com/upenndigitalscholarship/petrodelphia/blob/1607fb17c07f59fdb5de19bae51072a4a5a8f6b0/assets/js/city_limits.geojson). Source catalog: [OpenDataPhilly City Limits](https://opendataphilly.org/datasets/city-limits/). Geometry coordinates are preserved; source attributes were removed and attribution added. Update the local file when the source changes. The boundary loads before new location selection; a load failure blocks new selections until retry succeeds.
+
 ## 9. Test the updated flow
 
 1. Publish the updated `firestore.rules` in Firebase Console.
 2. Run the app locally.
 3. Confirm the introduction appears; use Next, Back, Skip Introduction, and Explore the Map!. Close it and test reopening it from the header.
-4. Test both participation views, zoomed-out map clicks, snapping near a named intersection, clicks more than 40 meters from any named node, and local intersection autocomplete (e.g. Broad, Broad St & Washington Ave, and Washington Ave & Broad St), selection by mouse and keyboard (Arrow keys, Enter, Escape and Tab), and Clear Selection. Check keyboard navigation and mobile reflow. Submit a test suggestion with no address.
+4. Test scroll-wheel zoom, Reset Map View, city outline, clicks outside the city, highlighted markers and their idea cards, both participation views, zoomed-out map clicks, snapping near a named intersection, clicks more than 40 meters from any named node, and local intersection autocomplete (e.g. Broad, Broad St & Washington Ave, and Washington Ave & Broad St), selection by mouse and keyboard (Arrow keys, Enter, Escape and Tab), and Clear Selection. Check keyboard navigation and mobile reflow. Submit a test suggestion with no address.
 5. Submit a test suggestion with a test address and the consent box checked.
 7. In Firestore, verify the public intersection document contains no address. Verify the separate `residentDetails` document exists.
 8. While signed in as the submitting anonymous user, verify the own-record read works through the Firebase Emulator or an authorized test query.
