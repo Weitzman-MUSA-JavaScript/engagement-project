@@ -8,31 +8,29 @@ import {
 
 const PHILADELPHIA_CENTER = [39.9526, -75.1636];
 const MAX_IDEAS_PER_BROWSER = 5;
-const INTRO_SEEN_KEY = 'daylighting-intro-seen-v1';
+const INTRO_SEEN_KEY = 'daylighting-intro-seen-v2';
 
 function initializeIntroduction() {
   const overlay = document.querySelector('#intro-overlay');
   const slides = [...document.querySelectorAll('[data-intro-slide]')];
   const openButton = document.querySelector('#open-intro');
   const closeButton = document.querySelector('#intro-close');
-  const nextButton = document.querySelector('[data-intro-next]');
-  const previousButton = document.querySelector('[data-intro-previous]');
+  const dialog = overlay.querySelector('.intro-dialog');
+  const pageContent = [...document.querySelectorAll('.site-header, main, .site-footer')];
+  let activeSlide = 0;
   const finishButton = document.querySelector('[data-intro-finish]');
   let previousFocus = null;
 
   function showSlide(index, moveFocus = false) {
-    const activeSlide = Math.max(0, Math.min(index, slides.length - 1));
+    activeSlide = Math.max(0, Math.min(index, slides.length - 1));
     slides.forEach((slide, slideIndex) => {
       slide.hidden = slideIndex !== activeSlide;
     });
-    overlay.setAttribute(
-      'aria-labelledby',
-      activeSlide === 0 ? 'intro-slide-1-title' : 'intro-slide-2-title',
-    );
+    const heading = slides[activeSlide].querySelector('h2');
+    overlay.setAttribute('aria-labelledby', heading.id);
     if (moveFocus) {
-      const heading = slides[activeSlide].querySelector('h2');
-      heading.setAttribute('tabindex', '-1');
-      heading.focus();
+      dialog.scrollTop = 0;
+      heading.focus({ preventScroll: true });
     }
   }
 
@@ -46,6 +44,7 @@ function initializeIntroduction() {
 
   function closeIntroduction() {
     overlay.hidden = true;
+    pageContent.forEach((element) => { element.inert = false; });
     document.body.classList.remove('intro-open');
     markIntroductionSeen();
     const target =
@@ -57,20 +56,25 @@ function initializeIntroduction() {
 
   function openIntroduction() {
     previousFocus = document.activeElement;
-    showSlide(0);
     overlay.hidden = false;
+    pageContent.forEach((element) => { element.inert = true; });
     document.body.classList.add('intro-open');
-    closeButton.focus();
+    showSlide(0, true);
   }
 
   closeButton.addEventListener('click', closeIntroduction);
-  nextButton.addEventListener('click', () => showSlide(1, true));
-  previousButton.addEventListener('click', () => showSlide(0, true));
+  overlay.querySelectorAll('[data-intro-next]').forEach((button) => {
+    button.addEventListener('click', () => showSlide(activeSlide + 1, true));
+  });
+  overlay.querySelectorAll('[data-intro-previous]').forEach((button) => {
+    button.addEventListener('click', () => showSlide(activeSlide - 1, true));
+  });
   finishButton.addEventListener('click', closeIntroduction);
   openButton.addEventListener('click', openIntroduction);
 
   overlay.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      event.preventDefault();
       closeIntroduction();
       return;
     }
