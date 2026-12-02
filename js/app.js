@@ -8,6 +8,7 @@ import {
 
 const PHILADELPHIA_CENTER = [39.9526, -75.1636];
 const INTERSECTIONS_PATH = './data/intersections.json';
+const CITY_LIMITS_PATH = './data/city-limits.geojson';
 const MAX_SEARCH_RESULTS = 8;
 const SNAP_DISTANCE_METERS = 40;
 const MIN_SNAP_ZOOM = 16;
@@ -114,14 +115,20 @@ function initializeIntroduction() {
 
 initializeIntroduction();
 
-const map = L.map('map', { scrollWheelZoom: false }).setView(PHILADELPHIA_CENTER, 13);
+const map = L.map('map', { scrollWheelZoom: true }).setView(PHILADELPHIA_CENTER, 12);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
   attribution: '&copy; OpenStreetMap contributors',
 }).addTo(map);
 
+const boundaryLayer = L.layerGroup().addTo(map);
 const ideasLayer = L.layerGroup().addTo(map);
+const ideaMarkers = new Map();
+let highlightedIdeaId = null;
+let cityPolygons = [];
+let cityBounds = null;
+let boundaryPromise = null;
 let selectedMarker = null;
 let selectedCoordinates = null;
 let mapSelectionRequest = 0;
@@ -131,7 +138,8 @@ let unsubscribeIdeas = null;
 
 const form = document.querySelector('#suggestion-form');
 const submitButton = document.querySelector('#submit-suggestion');
-const clearButton = document.querySelector('#clear-location');
+const resetMapButton = document.querySelector('#reset-map');
+const boundaryStatus = document.querySelector('#boundary-status');
 const selectionStatus = document.querySelector('#selection-status');
 const formStatus = document.querySelector('#form-status');
 const ideasList = document.querySelector('#ideas-list');
@@ -168,6 +176,7 @@ function setFormStatus(message, isError = false) {
 
 function switchPanel(panel) {
   const showingIdeas = panel === 'ideas';
+  if (!showingIdeas) highlightIdea(null);
   if (showingIdeas) {
     cancelMapSelection();
     closeIntersectionDropdown();
@@ -191,9 +200,115 @@ function validCoordinates(latitude, longitude) {
     longitude >= -75.4 && longitude <= -74.9;
 }
 
+// The local City Limits polygon is used for both map clicks and street search.
+// Cache edge buckets by latitude to keep the first autocomplete search fast.
+const ringCache = new WeakMap();
+
+function indexRing(ring) {
+  const bucketCount = 128;
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+  for (const point of ring) {
+    minLat = Math.min(minLat, point[1]);
+    maxLat = Math.max(maxLat, point[1]);
+  }
+  const span = maxLat - minLat;
+  const buckets = Array.from({ length: bucketCount }, () => []);
+  const bucketFor = (latitude) => Math.max(0, Math.min(bucketCount - 1, Math.floor((latitude - minLat) / (span || 1) * bucketCount)));
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    const low = bucketFor(Math.min(yi, yj));
+    const high = bucketFor(Math.max(yi, yj));
+    for (let b = low; b <= high; b += 1) {
+      buckets[b].push([xi, yi, xj, yj]);
+    }
+  }
+  const indexed = { minLat, maxLat, buckets, bucketFor };
+  ringCache.set(ring, indexed);
+  return indexed;
+}
+
+function ringContains(ring, longitude, latitude) {
+  const indexed = ringCache.get(ring) || indexRing(ring);
+  if (latitude < indexed.minLat || latitude > indexed.maxLat) return false;
+  let inside = false;
+  for (const [xi, yi, xj, yj] of indexed.buckets[indexed.bucketFor(latitude)]) {
+    if ((yi > latitude) !== (yj > latitude)) {
+      const crossing = (xj - xi) * (latitude - yi) / (yj - yi) + xi;
+      if (longitude < crossing) inside = !inside;
+    }
+  }
+  return inside;
+}
+
+function boundaryPolygons(data) {
+  if (data?.type !== 'FeatureCollection' || !Array.isArray(data.features)) {
+    throw new Error('Invalid City Limits data.');
+  }
+  const polygons = [];
+  for (const feature of data.features) {
+    const geometry = feature.geometry;
+    if (geometry?.type === 'Polygon') polygons.push(geometry.coordinates);
+    else if (geometry?.type === 'MultiPolygon') polygons.push(...geometry.coordinates);
+  }
+  if (!polygons.length) throw new Error('City Limits data has no polygons.');
+  return polygons;
+}
+
+function pointInCity(polygons, latitude, longitude) {
+  return validCoordinates(latitude, longitude) && polygons.some((polygon) => (
+    ringContains(polygon[0], longitude, latitude) &&
+    !polygon.slice(1).some((ring) => ringContains(ring, longitude, latitude))
+  ));
+}
+
+function loadCityBoundary() {
+  if (cityPolygons.length) return Promise.resolve(cityPolygons);
+  if (!boundaryPromise) {
+    boundaryPromise = fetch(CITY_LIMITS_PATH)
+      .then((response) => {
+        if (!response.ok) throw new Error('Could not load City Limits.');
+        return response.json();
+      })
+      .then((data) => {
+        const polygons = boundaryPolygons(data);
+        const layer = L.geoJSON(data, {
+          interactive: false,
+          style: { color: '#263b73', weight: 3, opacity: 1, fill: false, dashArray: '7 5' },
+        });
+        boundaryLayer.clearLayers();
+        layer.addTo(boundaryLayer);
+        layer.bringToBack();
+        cityBounds = layer.getBounds();
+        cityPolygons = polygons;
+        boundaryStatus.textContent = '';
+        return polygons;
+      })
+      .catch((error) => {
+        boundaryStatus.textContent = 'City boundary could not load. Location selection will retry when you search or click.';
+        throw error;
+      })
+      .finally(() => { boundaryPromise = null; });
+  }
+  return boundaryPromise;
+}
+
+function resetMapView() {
+  cancelMapSelection();
+  highlightIdea(null);
+  if (cityBounds?.isValid()) {
+    map.fitBounds(cityBounds, { padding: [18, 18], animate: false });
+  } else {
+    map.setView(PHILADELPHIA_CENTER, 12, { animate: false });
+  }
+}
+
+resetMapButton.addEventListener('click', resetMapView);
+
 function selectLocation(latitude, longitude, name = '') {
-  if (!validCoordinates(latitude, longitude)) {
-    setFormStatus('Choose a location within the Philadelphia area.', true);
+  if (!pointInCity(cityPolygons, latitude, longitude)) {
+    setFormStatus('Choose an intersection within Philadelphia city limits.', true);
     return false;
   }
   selectedCoordinates = { lat: latitude, lng: longitude };
@@ -272,6 +387,10 @@ map.on('click', async (event) => {
   try {
     await loadIntersectionIndex();
     if (request !== mapSelectionRequest) return;
+    if (!pointInCity(cityPolygons, event.latlng.lat, event.latlng.lng)) {
+      mapSelectionMessage('Choose a location within Philadelphia city limits.');
+      return;
+    }
     const nearest = findNearestIntersection(snapNodes, event.latlng.lat, event.latlng.lng);
     if (!nearest) {
       mapSelectionMessage('No named intersection within 40 meters. Click closer to an intersection or search by street name.');
@@ -295,7 +414,6 @@ map.on('click', async (event) => {
   }
 });
 
-clearButton.addEventListener('click', clearSelectedLocation);
 formClear.addEventListener('click', clearSelectedLocation);
 
 function selectFoundLocation(latitude, longitude, name = '') {
@@ -337,7 +455,7 @@ function displayIntersection(name) {
   return name.toLowerCase().replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
 }
 
-function buildIntersectionIndex(data) {
+function buildIntersectionIndex(data, polygons) {
   if (!Array.isArray(data?.columns) || !Array.isArray(data?.intersections)) {
     throw new Error('Invalid intersection dataset.');
   }
@@ -348,7 +466,7 @@ function buildIntersectionIndex(data) {
   for (const row of data.intersections) {
     if (!Array.isArray(row)) continue;
     const [id, name, lat, lng] = columns.map((column) => row[column]);
-    if (typeof name !== 'string' || !validCoordinates(lat, lng)) continue;
+    if (typeof name !== 'string' || !pointInCity(polygons, lat, lng)) continue;
     const sides = name.split(/\s*&\s*/).map(normalizeStreet);
     if (sides.length !== 2 || sides.some((side) => !side || /^DEAD END\b/.test(side))) continue;
     const key = [...sides].sort().join(' & ');
@@ -406,13 +524,12 @@ function findNearestIntersection(nodes, latitude, longitude) {
 function loadIntersectionIndex() {
   if (intersectionIndex) return Promise.resolve(intersectionIndex);
   if (!indexPromise) {
-    indexPromise = fetch(INTERSECTIONS_PATH)
-      .then((response) => {
+    indexPromise = Promise.all([loadCityBoundary(), fetch(INTERSECTIONS_PATH)])
+      .then(async ([polygons, response]) => {
         if (!response.ok) throw new Error('Could not load intersection data.');
-        return response.json();
+        return buildIntersectionIndex(await response.json(), polygons);
       })
-      .then((data) => {
-        const { index, nodes } = buildIntersectionIndex(data);
+      .then(({ index, nodes }) => {
         intersectionIndex = index;
         snapNodes = nodes;
         return intersectionIndex;
@@ -664,6 +781,10 @@ form.addEventListener('submit', async (event) => {
   }
 
   if (submitting || !sessionReady || mapSelectionPending) return;
+  if (!pointInCity(cityPolygons, selectedCoordinates.lat, selectedCoordinates.lng)) {
+    setFormStatus('Choose an intersection within Philadelphia city limits.', true);
+    return;
+  }
   submitting = true;
   updateSubmitButton();
   submitButton.textContent = 'Submitting…';
@@ -704,6 +825,23 @@ form.addEventListener('submit', async (event) => {
     updateSubmitButton();
   }
 });
+
+function highlightIdea(id) {
+  highlightedIdeaId = id;
+  for (const [ideaId, marker] of ideaMarkers) {
+    const active = ideaId === id;
+    marker.setStyle({
+      color: active ? '#263b73' : '#14566a',
+      weight: active ? 5 : 3,
+      fillColor: active ? '#c5d5ff' : '#56a7b7',
+      fillOpacity: 1,
+    });
+    if (active) marker.bringToFront();
+  }
+  for (const card of ideasList.children) {
+    card.classList.toggle('idea-highlighted', Boolean(id) && card.dataset.ideaId === id);
+  }
+}
 
 function makeIdeaCard(idea) {
   const card = document.createElement('article');
@@ -749,6 +887,7 @@ function makeIdeaCard(idea) {
     viewButton.textContent = 'View on Map';
     viewButton.setAttribute('aria-label', 'View on Map: ' + title.textContent);
     viewButton.addEventListener('click', () => {
+      highlightIdea(idea.id);
       map.setView([idea.lat, idea.lng], Math.max(map.getZoom(), 16), { animate: false });
       voteStatus.textContent = 'Map centered on ' + title.textContent + '.';
       document.querySelector('#map').scrollIntoView({ block: 'nearest' });
@@ -803,6 +942,7 @@ function renderIdeas(ideas) {
   const focusedId = focused?.closest('.idea-card')?.dataset.ideaId;
   const focusedAction = focused?.dataset.action;
   ideasLayer.clearLayers();
+  ideaMarkers.clear();
   ideasList.replaceChildren();
   ideaCount.textContent = String(ideas.length);
 
@@ -815,21 +955,23 @@ function renderIdeas(ideas) {
   }
 
   ideas.forEach((idea) => {
-    if (typeof idea.lat === 'number' && typeof idea.lng === 'number') {
+    if (validCoordinates(idea.lat, idea.lng)) {
       const marker = L.circleMarker([idea.lat, idea.lng], {
-        radius: Math.min(8 + Math.sqrt(idea.upvotes || 0), 16),
+        radius: Math.min(10 + Math.sqrt(Math.max(0, Number(idea.upvotes) || 0)), 20),
         bubblingMouseEvents: false,
         color: '#14566a',
-        weight: 2,
+        weight: 3,
         fillColor: '#56a7b7',
-        fillOpacity: 0.75,
+        fillOpacity: 1,
       }).addTo(ideasLayer);
 
       const tooltip = document.createElement('span');
-      tooltip.textContent = idea.title || 'Community Suggestion';
+      tooltip.textContent = (idea.title || 'Community Suggestion') + ' — ' + (Number(idea.upvotes) || 0) + ' upvotes';
+      ideaMarkers.set(idea.id, marker);
       marker.bindTooltip(tooltip);
       marker.on('click', () => {
         switchPanel('ideas');
+        highlightIdea(idea.id);
         map.setView([idea.lat, idea.lng], Math.max(map.getZoom(), 16), { animate: false });
         const card = [...ideasList.children].find((element) => element.dataset.ideaId === idea.id);
         card?.focus();
@@ -838,6 +980,7 @@ function renderIdeas(ideas) {
 
     ideasList.append(makeIdeaCard(idea));
   });
+  highlightIdea(ideaMarkers.has(highlightedIdeaId) ? highlightedIdeaId : null);
   if (focusedId && !ideasPanel.hidden) {
     const card = [...ideasList.children].find((element) => element.dataset.ideaId === focusedId);
     const button = focusedAction && card?.querySelector('[data-action="' + focusedAction + '"]');
@@ -873,5 +1016,12 @@ window.addEventListener('beforeunload', () => {
     unsubscribeIdeas();
   }
 });
+
+// Load the boundary immediately, independently of Firebase. Keep the user's view if they have already moved the map.
+let mapMoved = false;
+map.once('movestart', () => { mapMoved = true; });
+loadCityBoundary().then(() => {
+  if (!mapMoved) resetMapView();
+}).catch((error) => console.warn('Could not display city boundary:', error));
 
 initializeApp();
