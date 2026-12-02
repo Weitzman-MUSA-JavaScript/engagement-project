@@ -179,9 +179,9 @@ function updateSubmitButton() {
 }
 
 function validCoordinates(latitude, longitude) {
-  return Number.isFinite(latitude) && Number.isFinite(longitude)
-    && latitude >= 39.6 && latitude <= 40.2
-    && longitude >= -75.4 && longitude <= -74.9;
+  return Number.isFinite(latitude) && Number.isFinite(longitude) &&
+    latitude >= 39.6 && latitude <= 40.2 &&
+    longitude >= -75.4 && longitude <= -74.9;
 }
 
 function selectLocation(latitude, longitude, name = '') {
