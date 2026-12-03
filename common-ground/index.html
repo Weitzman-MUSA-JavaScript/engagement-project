@@ -15,6 +15,13 @@
   body { margin: 0; color: #333; background: #e9e9e9; }
   button, input, textarea, select { font: inherit; font-size: 13px; color: inherit; }
 
+  /* custom cursor everywhere */
+  body, #map, button, .pin, ul.list li, .chips span {
+    cursor: url('cursor.cur'), auto;
+  }
+  /* keep the crosshair while placing a pin */
+  #map.adding { cursor: crosshair; }
+
   /* window */
   .window { height: 100vh; display: flex; flex-direction: column; }
   .titlebar {
@@ -97,7 +104,7 @@
     <input id="q" placeholder="🔎 Search an address">
     <button class="btn">GO</button>
   </form>
-  <footer>Sites from CPLN 5400 class research on potential development sites · Zoning: City of Philadelphia · Basemap: CARTO © OpenStreetMap contributors · Chloe Alimurong MUSA 6110</footer>
+  <footer>Dev Sites: CPLN 5400 class field research · Zoning: City of Philadelphia · Basemap: CARTO © OpenStreetMap contributors · Cursor: Cursor.cc · Chloe Alimurong MUSA 6110</footer>
 </div>
 
 <script>
