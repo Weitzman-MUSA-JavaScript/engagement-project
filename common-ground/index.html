@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common Ground · Philadelphia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gruppo&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-tile@1"></script>
+<script src="js/sites.js"></script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#panel">Skip to the side panel</a>
+<div class="window">
+  <header>
+  <h1 class="titlebar">
+    COMMON GROUND <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#6fa833" stroke-width="2" stroke-dasharray="2 2" pathLength="48"/></svg> PHILADELPHIA: Residents say what they'd welcome & developers find sites that fit.</h1>
+  </header>
+  <nav class="tabs" aria-label="View">
+    <button data-role="resident" class="on" aria-pressed="true">Residents</button><span aria-hidden="true">|</span><button data-role="developer" aria-pressed="false">Developers</button>
+    <button id="help">How it works</button>
+  </nav>
+  <main class="body">
+    <div class="card map-wrap">
+      <svg id="map" role="img" aria-label="Map of Philadelphia with development sites, neighbor wishes and the city limit. The same sites and wishes are listed in the side panel."></svg>
+      <div class="legend"><i style="background:#8cc63f"></i>Development site <i style="background:#2e6b12;border:2px solid #fff;box-shadow:0 0 0 1px #2e6b12"></i>Neighbor wish <i class="limit"></i>City limit</div>
+    </div>
+    <aside class="card" id="panel" tabindex="-1" aria-label="Side panel"></aside>
+  </main>
+
+  <form class="searchbar" id="search" role="search">
+    <label for="q" class="sr-only">Search an address</label>
+    <input id="q" placeholder="Search an address, e.g. 1500 Market St" autocomplete="street-address">
+    <button class="btn">Search</button>
+  </form>
+  <footer>Dev Sites: CPLN 5400 class field research · Zoning: City of Philadelphia · Basemap: CARTO © OpenStreetMap contributors · Cursor: Cursor.cc · Chloe Alimurong MUSA 6110</footer>
+</div>
+
+<dialog id="tutorial" aria-labelledby="tip-title">
+  <div id="spot"></div>
+  <svg id="arrow" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 8 Q26 2 50 24 M50 24 L37 23 M50 24 L46 11"/></svg>
+  <div id="tip"></div>
+</dialog>
+
+<script src="js/main.js"></script>
+</body>
+</html>
