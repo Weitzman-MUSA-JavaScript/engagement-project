@@ -70,11 +70,11 @@ Commit your code and push it to the `main` branch of your GitHub repository. Ens
 
 - [✓] Pushed latest code to the `main` branch of your repository
 - [✓] Updated the `README.md` file with a description of your project, completed guiding statements, data citations, and technical details
-- [ ] Added wireframes to the Pull Request description (and optionally in a `docs/` folder)
-- [ ] Added plan for completion to the Pull Request description
+- [✓] Added wireframes to the Pull Request description (and optionally in a `docs/` folder)
+- [NA] Added plan for completion to the Pull Request description
 - [ ] Linted JS and CSS code
 - [ ] Verified a11y of your site
 - [✓] Turned on GitHub Pages for the repository and verified that your site works when deployed
 - [✓] Submitted a pull request to the original repository in the class organization
 - [✓] In the PR **title**, included your name at least (and partner names if completing an approved group project)
-- [ ] In the PR **description**, included your guiding statements, wireframes, plan for completion, and a brief description of the tool
+- [✓] In the PR **description**, included your guiding statements, wireframes, plan for completion, and a brief description of the tool
