@@ -1,6 +1,7 @@
 /* global mapboxgl */
 const accessToken = 'pk.eyJ1IjoiY3RyYWMiLCJhIjoiY214bTZpdjJ1MWd2MjJ6b2syYXBjOGM3ZSJ9.QyFRxPh5gosSvrLfNYPigg';
 
+mapboxgl.accessToken = accessToken;
 
 const map = new mapboxgl.Map({
   container: 'map',
