@@ -1,10 +1,6 @@
-# Project Name WIP
+# Penn Free Food Project
 
-Penn Free Food Project
 
-## Project Proposal
-
-Complete the following guiding statements to define the purpose and audience for your participation tool:
 
 1. The specific participants/community I want to engage are members of the Penn community, specifically those who may be food insecure.  
    <!-- Describe the specific participants or community members you want to invite to participate. Be more specific than "the general public". -->
@@ -35,3 +31,30 @@ Complete the following guiding statements to define the purpose and audience for
 ## Technical Details
 
 <!-- Document key technical choices (e.g. Vanilla JS or Vue + Vite, Firebase/Firestore configuration, mapping libraries, external APIs, and instructions for running or deploying the project). -->
+
+penn
+ben's hungry
+food on ben 
+
+
+Food on Penn
+Ben's Got It
+Ben's Hungry
+
+Design Detials
+- button
+
+## Map
+
+The site now includes an interactive MapLibre GL JS map centered on the University of Pennsylvania. It uses the OpenFreeMap Bright style, with map data from OpenStreetMap contributors. Map navigation and scale controls are enabled.
+
+* [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/)
+* [OpenFreeMap](https://openfreemap.org/)
+* [OpenStreetMap copyright and attribution](https://www.openstreetmap.org/copyright)
+
+<details>
+<summary>Mock-Ups</summary>
+
+Content goes here.
+
+</details>
