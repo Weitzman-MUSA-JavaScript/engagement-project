@@ -1,9 +1,6 @@
-# Bangkok Community Ideas for Infill Development
+# Portland, OR Community Ideas for Infill Development
 
-Bangkok currently has an estimated 320 unfinished high-rise projects and 730,000 vacant housing and condominium units that can be utilized for something more meaningful to the community.
-
-A brief title and one-line description of your project.
-
+Portland, OR is one of the more unique cities in the planning perspective. Through regional planning, the regional government that oversees the metropolitan area designated mandatory urban growth boundaries (UBG) for every community.
 
 ## Project Proposal
 
@@ -11,45 +8,119 @@ Complete the following guiding statements to define the purpose and audience for
 
 1. **The specific participants/community I want to engage are...**
    <!-- Describe the specific participants or community members you want to invite to participate. Be more specific than "the general public". -->
-   I am interested in getting the opinions of younger age groups (18-36). Thailand has an aging population structure, almost as bad as Japan's, so this group will be the ones who benefit from current planning the most. With their participation, this method of community engagement can provide developers with information on willingness to pay for different developments.
+   I am interested in engaging younger adults in Portland, especially those between the ages of 18 and 36. This group will experience the long-term impacts of today’s planning and development decisions most directly, especially in relation to housing affordability, transportation access, public space, and neighborhood change.
+   
+   Their participation can help planners and developers better understand what kinds of infill development are desirable, where those preferences are concentrated, and how strongly people support different redevelopment ideas.
 
 2. **The contributions/input I am inviting them to make are...**
    <!-- Describe what data, annotations, suggestions, or reports participants will contribute. -->
-   Abandoned buildings data, current land use, and the zoning map will be used for the basemap for participants to better understand areas of growth opportunity. Participants will contribute by annotating and commenting on different ideas for the use of abandoned or blighted areas. They will also be able to upvote ideas and provide feedback.
+   Participants are invited to interact with a map of **abandoned or vacant buildings and parcels in Portland**. Using the map interface, they can:
+
+   - view redevelopment opportunity sites
+   - annotate locations with ideas for future use
+   - comment on proposals from other users
+   - upvote ideas they support
+   - provide feedback on what kinds of development they would like to see in different neighborhoods
+
+   The basemap and reference layers will include **abandoned buildings data, current land use, and zoning information** so participants can better understand the planning context of each site.
 
 3. **The participants will benefit from contributing their input by...**
    <!-- Explain how the participants themselves benefit from taking part. -->
-   By directly showing their demands and their willingness to pay for different service developments, developers can use this information to build projects that are beneficial and wanted by the community. Some examples are repurposing high-rises into affordable housing, open park space, recreation areas, vertical farming, markets, etc.
+   Participants benefit by having a direct voice in shaping how underused land and buildings in Portland could be redeveloped. Their input can help influence projects toward uses that better reflect community priorities, such as:
+
+   - affordable housing
+   - open space and parks
+   - recreation areas
+   - neighborhood services
+   - markets and small business space
+   - mixed-use development
+   - adaptive reuse of existing buildings
+
+   By expressing both preferences and support levels, residents can help create a clearer signal to planners and developers about what kinds of projects are most wanted and most likely to succeed.
 
 4. **The users that will use the collected data are...**
    <!-- Identify who will use the resulting data (these could be the same as the contributors, or a different group such as planners, organizers, or dispatchers). -->
-   Developers and planners can use this data as a way to asses the needs of the community. The former can directly use this data to estimate their customer base while the latter can use the data as community engagement to create more favorable zoning for such developments.
+   The primary users of the collected data are:
+
+   - **planners**
+   - **developers**
+   - **community organizations**
+   - **local decision-makers**
+
+   These groups can use the data to better understand neighborhood priorities, identify patterns in redevelopment preferences, and support more responsive planning and investment decisions.
 
 5. **The collected data will benefit those users by...**
    <!-- (Optional, if the users of the data are different from the participants contributing the input) Explain how the data will help those users make decisions or take action. -->
-   Participate in more meaningful projects that lead to more sustainable growth and are more likely to be successful.
+   The collected data will help these users pursue projects that are more aligned with community needs and therefore more likely to be socially beneficial, economically viable, and publicly supported.
+
+   For planners, the data can support stronger community engagement and better-informed land use or zoning decisions. For developers, it can provide insight into local demand, preferred amenities, and redevelopment concepts that may attract long-term community support.
 
 ## Overview
 
 <!-- Provide a high-level overview of the application, how it works, and how users interact with the map and interface. -->
 
-The application will have a map dashboard with a side panel on the left, displaying some statistics such as the proportion of land use types and giving the user the option to view areas and individual buildings. The area option would allow users to search by area and provide an overview of abondoned buildings, economic opportunities, and population. Building view allows the users to click on buildings, get statistics such as the area (m^2) and distance to parks, parking lots, and other public services. There will be a search bar on the top for addresses and individual buildings, as well as areas.
+The application is designed as a **map-based dashboard** with an interactive interface for exploring redevelopment opportunities across Portland.
+
+### Core interface elements
+- **Top search bar** for addresses, buildings, and areas
+- **Main map view** displaying abandoned or vacant buildings and parcels
+- **Left-side panel** with summary statistics, charts, filters, and trending properties
+- **Building detail view** showing site-specific information when a user clicks on a property
+- **Commenting and voting tools** for collecting community ideas and feedback
+- **Export/report tools** for reviewing and sharing results
+
+### How it works
+Users can search for a specific address, building, or neighborhood and then explore available redevelopment sites. The tool supports two main ways of viewing information:
+
+#### Area view
+The area view gives users a neighborhood- or district-level overview, including:
+- abandoned or vacant buildings
+- surrounding land use patterns
+- zoning context
+- development opportunities
+- basic neighborhood statistics
+
+#### Building view
+The building view allows users to click on individual sites and see more detailed information, such as:
+- building area
+- nearby parks
+- nearby parking
+- surrounding services
+- comments and ideas submitted by other users
+- support levels through upvotes or reactions
+
+This structure allows users to move between broad neighborhood patterns and site-specific redevelopment ideas.
 
 ## Data & Citations
 
 <!-- List all data sources used by your application and include citations. -->
 
 * **Reference Data:** <!-- Describe any reference layers (e.g. basemaps, boundaries, transit lines) and cite their sources. -->
-   - ![Abandoned projects](http://www.unfinishedbuildings.org/bangkok.html)
-   - ![Vacant housing](https://www.nationthailand.com/business/property/40057639)
-   - OpenData Portals: ![Dateno](https://dateno.io/search?q=farm&size=n_10_n&filters%5B0%5D%5Bfield%5D=source.name&filters%5B0%5D%5Bvalues%5D%5B0%5D=Open%20Government%20Data%20of%20Thailand&filters%5B0%5D%5Btype%5D=any&filters%5B0%5D%5Bpersistent%5D=false), ![BMA](https://citydataportal.bangkok.go.th/cms/home), ![NSO](https://www.nso.go.th/nsoweb/nso/statistics_and_indicators#gsc.tab=0), ![GISTDA](https://opendata.gistda.or.th/), ![Census](https://gdcatalog.go.th/dataset/?organization=a71046a9-2f29-4edb-85f1-d9bfa23c5a03&res_format=GeoJSON)
+- **Abandoned/Vacant Buildings:** [Overpass Turbo / OpenStreetMap](https://overpass-turbo.eu/)
+- **City of Portland Open Data:** [Portland OpenData Portal](https://gis-pdx.opendata.arcgis.com/)
 
-* **Participant Contributed Data:** <!-- Describe the schema/structure of the data that participants generate or contribute. -->
-GEOJSON files for each abanonded building/plot that contains all ideas, number of upvotes, and top 5 comments in the features section.
+Additional reference layers may include:
+- zoning
+- land use
+- administrative boundaries
+- transportation infrastructure
+- parks and public facilities
+
+* **Participant Contributed Data:** 
+<!-- Describe the schema/structure of the data that participants generate or contribute. -->
+Participants generate data through map interactions and feedback submissions.
+
+Proposed output structure:
+- **GeoJSON features** for each abandoned building or redevelopment site
+- attributes containing:
+  - submitted ideas
+  - number of upvotes
+  - comments
+  - top-ranked responses
+  - possible tags for preferred land use or redevelopment type
 
 ## Technical Details
-
 <!-- Document key technical choices (e.g. Vanilla JS or Vue + Vite, Firebase/Firestore configuration, mapping libraries, external APIs, and instructions for running or deploying the project). -->
 - MapLibre
-- Vue + Vite
+- Vanilla JS
 - Firestore
