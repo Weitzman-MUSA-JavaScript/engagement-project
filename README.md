@@ -1,6 +1,6 @@
 # Portland, OR Community Ideas for Infill Development
 
-Portland, OR is one of the more unique cities in the planning perspective. Through regional planning, the regional government that oversees the metropolitan area designated mandatory urban growth boundaries (UBG) for every community.
+Portland, OR is one of the more unique cities in the planning perspective. Through regional planning, the regional government that oversees the metropolitan area designated mandatory urban growth boundaries (UBG) for every community, which limit suburban sprawl. Initially, the boundaries were established, leaving adequate land for future growth in mind, but the metropolitan area has outgrown those projections, resulting in higher development costs due to high demand and low supply. Therefore, infill development and adaptive reuse will be key for the city and its surrounding area's future.
 
 ## Project Proposal
 
