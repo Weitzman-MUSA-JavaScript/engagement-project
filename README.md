@@ -1,57 +1,62 @@
-# Community Safety Sessions - a safety planning pilot
-## Project by Jamie Song, MPH for MUSA 6110, Professor Mjumbe Poe
+# Community safety mapping
 
-This participatory mapping project is a pilot mockup for safety planning focus groups to be held across the City of Philadelphia.
+[Open the site](https://frogzorz.github.io/engagement-project/)
 
-## Project Proposal
+Jamie Song, MPH · MUSA 6110 · Fall 2026 · Professor Mjumbe Poe
 
-Complete the following guiding statements to define the purpose and audience for your participation tool:
+AI assistance was used to draft and edit portions of this README.
 
-1. **The specific participants/community I want to engage are...**
-   Community members in Philadelphia, primarily community and organizational leadership with developed knowledge bases about their local areas, who will be recruited to attend focus group sessions in their neighborhoods through a collaboration between the Philadelphia Department of Public Health, the University of Pennsylvania, and neighborhood community organizations.
+Community safety mapping is a participatory map for a facilitated neighborhood safety discussion in Philadelphia. Participants pin places on a map and describe a concern, a helpful community asset, or an idea for improvement. After they contribute on their own, they review and respond to other people's contributions, and a facilitator can lead a group review and export the results. It builds on the firearm violence story map (Project 1) and dashboard (Project 2), which show where burden has persisted, by inviting the people who live and work in those places to add what the data can't show.
 
-2. **The contributions/input I am inviting them to make are...**
-   Ideas for improving safety, locations where safety could be improved, community assets that will help with safety planning.
+## What participants can do
 
-3. **The participants will benefit from contributing their input by...**
-   Engaging with each other's ideas, developing further knowledge about their communities and viewpoints expressed by fellow community members, making contributions that could positively impact their own communities.
+1. **Start or resume.** Each participant gets a practice identity with a return code, so they can come back later on the same or another device.
+2. **Add a place.** Search for a Philadelphia address, intersection or landmark, click the map, enter coordinates, or describe a place in words without placing a pin. Choose whether it is a concern, an asset or an idea, add a topic and optional time context, and save. A confirmation receipt shows what was saved.
+3. **Review earlier input.** After contributing independently, participants move to review, where they can filter other contributions by session, topic, type, text or location and answer structured questions about each one.
+4. **Group review.** A facilitator can step through contributions one at a time on an aerial basemap and export contributions as CSV, JSON or GeoJSON for follow-up.
 
-4. **The users that will use the collected data are...**
-   Community members themselves who can use the collected data to advocate for change, along with their councilmembers' offices; city planners and public health officials who can collaborate to implement changes to improve safety; university faculty and staff who can study the collected data and share with colleagues, as well as use the data to generate hypotheses.
+Contributions can be edited or withdrawn, and each saved version is kept. Counts describe the records that were submitted. They don't measure how common a problem is or establish neighborhood-wide agreement.
 
-## Overview
+## Guiding statements
 
-Community Safety Sessions is an interactive mapping application for sharing place-specific safety concerns, community assets, and improvement ideas. The current implementation is a working development mockup of the proposed focus-group tool.
+1. **The specific participants/community I want to engage are...** residents, workers and community organizers in Philadelphia neighborhoods, especially those where firearm injury rates stayed above the historical benchmark in both 2020–2022 and 2023–2025, along with the facilitators who lead neighborhood safety conversations, such as staff at community-based violence prevention programs, recreation centers and civic associations.
+2. **The contributions/input I am inviting them to make are...** places that matter for safety in their neighborhood: concerns about specific locations, community assets that help people feel safe, and ideas for improvement. Each contribution can be pinned on the map or described in words, with optional notes on topic and time of day. Participants also respond to each other's contributions, saying whether they share an experience and adding their own perspective.
+3. **The participants will benefit from contributing their input by...** seeing their local knowledge recorded alongside their neighbors' rather than lost after a meeting, learning how others experience the same places, and having a shared, concrete record to bring to conversations with community organizations and the city.
+4. **The users that will use the collected data are...** the participants themselves, the facilitators who run the sessions, and the community organizations and city staff who plan outreach, programming and physical improvements in these neighborhoods, such as violence prevention outreach teams and neighborhood planners.
+5. **The collected data will benefit those users by...** pointing them to specific places and ideas, in residents' own words, that tract-level injury rates can't show. It helps them decide where to focus outreach, which assets to protect or expand, and which improvement ideas to explore further with residents. The contributions describe lived experience and are not a count of incidents or a measure of agreement across the neighborhood.
 
-The application follows this participation workflow:
+## Data sources
 
-1. **Contribute independently:** Start a practice session and describe a place before viewing other participants' input. Locate it by clicking the map, searching for a Philadelphia address, intersection, or listed landmark, entering coordinates, or describing the place without a map point.
-2. **Describe what matters:** Choose a safety concern, community asset, or improvement idea; write a description; and optionally add a topic and time context, such as after dark or on the way to school. Save the contribution to shared storage. A return code allows participants to resume their practice identity and edit or withdraw their own contributions.
-3. **Review and respond:** Choose to enter review, then browse existing contributions through a map, list, or table, and filter by session, topic, contribution type, text, or whether a place has a map point. Responses record similar or different experiences for concerns and assets, or support for improvement ideas, with an unsure option and optional explanation.
-4. **Discuss places together:** Group review presents contributions one at a time alongside aerial imagery or a street map, with manual navigation and an optional external Street View link. Contributions and current-version responses can also be downloaded in JSON or CSV format during review.
+- Basemap: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Aerial imagery for group review: [PEMA 2021–2023 imagery via PASDA](https://imagery.pasda.psu.edu/arcgis/rest/services/PEMAImagery2021_2023cache/MapServer)
+- City boundary for display and point checks: [Philadelphia City Limits, OpenDataPhilly](https://opendataphilly.org/datasets/city-limits/)
+- Address and intersection lookup: [City of Philadelphia geocoder](https://citygeo-geocoder-pub.databridge.phila.gov/arcgis/rest/services/Geocoders/Philly_Composite_Locator/GeocodeServer)
+- Contributions and responses: submitted by participants through this site and stored in Cloud Firestore. The example contributions included during development are fictional.
 
-The current build contains fictional starting examples and saves new entries as demo records. Real focus-group collection and participant usability testing remain future pilot work. The collected data support discussion of experiences and ideas.
+The map and footer credit these sources in the interface.
 
-## Data & Citations
+## Technical details
 
-### Reference data
+- **Front end:** plain HTML, CSS and JavaScript in `site/public/`, with no framework. The map is a lightweight custom SVG map with OpenStreetMap tiles, sharing one Web Mercator viewport so tiles and points line up.
+- **Persistence:** the GitHub Pages build connects directly from the browser to Firebase Authentication and Cloud Firestore. `site/firestore.rules` enforces access, ownership and versioning. A Node/SQLite server is used for local development.
+- **Exports:** contributions download as CSV, JSON and GeoJSON (WGS84, longitude and latitude order). Participant credentials and response comments are excluded.
+- **Styling:** IBM Plex Sans and the shared color theme used in the story map and dashboard.
+- **Accessibility:** labeled native form controls, visible focus, keyboard-reachable map placement and a text alternative to placing a pin, modal focus management, and layouts that reflow at narrow widths and with enlarged text.
 
-- **Street basemap:** [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
-- **Philadelphia boundary:** City of Philadelphia, [City Limits dataset](https://opendataphilly.org/datasets/city-limits/)
-- **Address and intersection lookup:** City of Philadelphia, [Philly Composite Locator](https://citygeo-geocoder-pub.databridge.phila.gov/arcgis/rest/services/Geocoders/Philly_Composite_Locator/GeocodeServer)
-- **Group-review aerial imagery:** Pennsylvania Emergency Management Agency (PEMA), [2021–2023 imagery service hosted by Pennsylvania Spatial Data Access (PASDA)](https://imagery.pasda.psu.edu/arcgis/rest/services/PEMAImagery2021_2023cache/MapServer)
-- **Optional street-level context:** [Google Maps Street View](https://developers.google.com/maps/documentation/urls/get-started#street-view-action)
+The earlier low-fidelity [wireframe](wireframe/README.md) is preserved in `wireframe/`. Firebase setup is documented in [site/FIREBASE-SETUP.md](site/FIREBASE-SETUP.md).
 
-### Participant-contributed data
+### Run and check locally
 
-Each contribution stores a stable identifier, version, source session, contribution type, topic, place label, description, optional time context, creation/update timestamps, and participation-phase metadata. A mapped location is a GeoJSON Point using WGS84 coordinates in longitude/latitude order. Location source and precision are recorded. Descriptions without a point have null geometry and remain available in the list and review views.
+With Node 24, from this folder:
 
-Responses are stored separately and linked to the contribution identifier, its version, the responding session, and a practice identity. Each response contains a structured choice, question identifier, optional comment, and timing information. One saved response is allowed per practice identity, contribution version, and responding session; it can be updated or removed. Return codes authorize access to a participant's practice records but do not verify a unique person.
+```sh
+npm ci --include=dev
+npm run dev            # local server at http://127.0.0.1:8012/
+npm run test:site
+npm run test:wireframe
+npm run js-lint
+npm run css-lint
+npm run build:pages    # GitHub Pages build in site/dist/pages/
+```
 
-Review-phase exports cover all available sessions regardless of the current view filters. They include contributions and responses to current versions; contribution records retain demo/example flags. Withdrawn contributions, earlier-version responses, return codes, identity hashes, and free-text response comments are excluded. Participants should leave identifying details out of practice entries; visibility, retention, moderation, and return-of-findings arrangements must be finalized before real collection.
-
-## Technical Details
-
-The application uses vanilla HTML, CSS, and JavaScript modules. A custom map component combines raster basemap tiles, SVG boundary graphics, and interactive point controls. The map uses Web Mercator for display while storing contribution coordinates in WGS84 longitude/latitude. The list and forms provide a way to contribute and review without manipulating the map.
-
-The frontend communicates with a shared-data API. Local development uses Node.js 24 or later and its built-in SQLite module; the hosted development version runs a Cloudflare Worker with a Cloudflare D1 database through Sites. Server-side validation checks submitted fields, Philadelphia point locations, record ownership, and contribution versions. Database migrations are stored in `site/drizzle/`. The application has no third-party runtime package dependencies; development tools include ESLint, Stylelint, and axe-core.
+`npm run test:firebase` runs the Firestore rules tests and needs the Firebase emulator.
