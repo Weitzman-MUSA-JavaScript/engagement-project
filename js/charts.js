@@ -122,7 +122,7 @@ export function renderPie(el, series, { total, hole = 0, arcLabel = false } = {}
   const root = clear(el);
   const width = el.clientWidth || 600;
   const cols = width < 420 ? 1 : series.length;
-  const GUESS_PIE_SCALE = 0.75;
+  const GUESS_PIE_SCALE = 1; // the guess pie's size, as a share of the room it has (lower = smaller)
   const single = series.length === 1;
   const cap = single ? Math.min(1100, window.innerHeight - 140) : 450;
   const fit = Math.min(cap, (width - (cols - 1) * 24) / cols);
