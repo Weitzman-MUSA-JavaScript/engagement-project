@@ -292,7 +292,7 @@ function renderPieNote() {
       text = 'You’re the only guess so far, so the average guesser is you!';
     } else {
       const c = biggestGap(guess, average);
-      text = `Your guess matches the average guesser on <strong>${short(overlap(guess, average))}</strong> of the budget. ` +
+      text = `Your guess matches the average guesser on ${short(overlap(guess, average))} of the budget. ` +
         `You disagree most about ${c.name}: you said ${short(guess[c.id])}, they said ${short(average[c.id])}.`;
     }
   } else {
