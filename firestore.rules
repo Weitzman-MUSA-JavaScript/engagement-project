@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function owned(data) {
+      return signedIn() && data.author == request.auth.uid && data.created == request.time;
+    }
+    function text(value, limit) {
+      return value is string && value.size() <= limit && value.matches('(?s).*[^[:space:]].*');
+    }
+    function validReport(id) {
+      return id in ['AMA-101','AMA-102','AMA-103','AMA-104','AMA-105','AMA-106','AMA-107','AMA-108']
+        || exists(/databases/$(database)/documents/reports/$(id));
+    }
+    function validImpact(data) {
+      return data.impact == "I'm not sure"
+        || (data.category == 'Blocked drain' && data.impact in ['Blocked without flooding', 'Water on the road or footpath', 'Water entering property'])
+        || (data.category == 'Uncollected waste' && data.impact in ['Waste accumulating', 'Blocking a walkway', 'Blocking a road'])
+        || (data.category == 'Damaged drain cover' && data.impact in ['Loose cover', 'Partly exposed drain', 'Open drain']);
+    }
+    function validAttachment(kind, id) {
+      return request.resource.data.hasPhoto is bool
+        && request.resource.data.hasPhoto == existsAfter(/databases/$(database)/documents/$(kind)/$(id)/photos/main);
+    }
+    match /{kind}/{id}/photos/main {
+      allow get: if kind in ['reports', 'observations'];
+      // Only the original author's submission can create the attached photo.
+      allow create: if kind in ['reports', 'observations']
+        && owned(getAfter(/databases/$(database)/documents/$(kind)/$(id)).data)
+        && request.resource.data.keys().hasOnly(['jpeg'])
+        && request.resource.data.jpeg is string && request.resource.data.jpeg.size() <= 600000
+        && request.resource.data.jpeg.matches('data:image/jpeg;base64,/9j/[A-Za-z0-9+/=]+');
+    }
+    match /reviewers/{uid} {
+      allow get: if signedIn() && uid == request.auth.uid;
+    }
+    match /reports/{id} {
+      allow read: if true;
+      allow create: if id.matches('AMA-[A-F0-9]{12}') && validSubmission(request.resource.data);
+      function validSubmission(d) {
+        return owned(d) && d.keys().hasOnly(['author','created','category','lat','lng','landmark','description','impact','observed','hasPhoto'])
+          && d.category in ['Blocked drain','Uncollected waste','Damaged drain cover']
+          && validImpact(d) && text(d.landmark, 90) && text(d.description, 600)
+          // Enclosing rectangle from src/accra.json. The form checks the full outline.
+          && d.lat is number && d.lat >= 5.523182 && d.lat <= 5.599611
+          && d.lng is number && d.lng >= -0.255609 && d.lng <= -0.200833
+          && d.observed.matches('[0-9]{4}-[01][0-9]-[0-3][0-9]') && validAttachment('reports', id);
+      }
+    }
+    match /support/{id} {
+      allow read: if true;
+      allow create: if owned(request.resource.data)
+        && request.resource.data.keys().hasOnly(['author','created','report'])
+        && validReport(request.resource.data.report)
+        && id == request.resource.data.report + '_' + request.auth.uid;
+      allow delete: if signedIn() && resource.data.author == request.auth.uid;
+    }
+    match /users/{uid}/following/{id} {
+      allow read, delete: if signedIn() && uid == request.auth.uid;
+      allow create: if signedIn() && uid == request.auth.uid && validReport(id)
+        && request.resource.data.keys().hasOnly(['created']) && request.resource.data.created == request.time;
+    }
+    match /observations/{id} {
+      allow read: if true;
+      allow create: if owned(request.resource.data) && validReport(request.resource.data.report)
+        && request.resource.data.keys().hasOnly(['author','created','report','message','hasPhoto'])
+        && text(request.resource.data.message, 600) && validAttachment('observations', id);
+    }
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if owned(request.resource.data)
+        && exists(/databases/$(database)/documents/reviewers/$(request.auth.uid))
+        && validReview(request.resource.data);
+      function validReview(d) {
+        let statuses = ['Submitted','Acknowledged','In progress','Resolved','Referred'];
+        return d.keys().hasOnly(['author','created','report','previous','status','team','priority','reason','message'])
+          && validReport(d.report) && d.previous in statuses && d.status in statuses
+          && d.priority in ['High','Normal','Low']
+          && d.team in ['Drainage','Waste management','Roads','External referral']
+          && text(d.reason, 300) && text(d.message, 600);
+      }
+    }
+  }
+}
