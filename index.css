@@ -195,42 +195,37 @@ html { overflow-x: clip; }
   mask-image: linear-gradient(to bottom, transparent, #000);
 }
 
-.lede,
 .table-wrap,
 .chart-caption,
 .about {
-  background: rgb(251 241 216 / 0.88);
+  background: rgb(251 241 216 / 0.7);
   border-radius: var(--radius, 6px);
 }
 
-.lede,
 .table-wrap,
 .about { padding: var(--space-2) var(--space-3); }
 
 a { color: var(--accent); }
 
-.lede {
-  max-width: 28vw;
+/* The title of the guess donut. main.js moves it into the donut's hole
+   (.is-inside) and sets its width and text size to fit the hole; when the
+   hole is too small for it, it stays above the donut as a plain title. */
+.pie-title {
+  margin: 0;
   font-family: var(--font-head);
+  font-size: var(--text-lg);
+  line-height: 1.3;
+  text-align: center;
 }
 
-.guess-chart .lede {
+.pie-title.is-inside {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-
+  z-index: 1;
+  transform: translate(-50%, -50%); /* centered on the point main.js gives */
+  pointer-events: none; /* so the slices under it still show their tooltips */
 }
 
-.pie-ring text {
-  fill: var(--text);
-  font-family: var(--font-head);
-  font-size: 1rem;
-}
-
-.pie-ring-strong { font-weight: 700; }
+.guess-chart-body { position: relative; }
 
 .notice {
   max-width: 70ch;
@@ -243,8 +238,7 @@ a { color: var(--accent); }
 
 .notice-error { border-left-color: var(--bad); }
 
-/* "You've already submitted a guess": a small alert pinned to the page's
-   top-left corner, over the sky, so it doesn't push anything down. */
+
 #already-submitted {
   position: absolute;
   top: var(--space-3);
@@ -259,18 +253,35 @@ a { color: var(--accent); }
   color: var(--text);
 }
 
+
 .about {
-  max-width: 70ch;
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--space-5);
+  width: 90vw;
+  margin: var(--space-5) auto 0;
+  padding: var(--space-3) var(--space-4);
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--text-sm);
+  line-height: 1.45;
 }
 
 .about h2 {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-2);
   color: var(--text);
   font-size: var(--text-md);
+}
+
+.about p { margin: 0; }
+
+@media (width <= 700px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    width: auto;
+  }
 }
 
 .fine-print {
@@ -378,9 +389,18 @@ button:disabled {
 }
 
 
+/* The category boxes grow and shrink with the window, like the pie: the
+   text size follows the window width (between a floor and a ceiling), and
+   everything inside the boxes is sized in em, so it scales with the text.
+   Raise the middle number in clamp() to make them grow faster. */
+.category-inputs {
+  margin-top: 26px; /* nudges the boxes down a little */
+  font-size: clamp(0.8rem, 0.55rem + 0.45vw, 1.3rem);
+}
+
 .category-group {
-  margin: 0 0 var(--space-4);
-  padding: var(--space-3);
+  margin: 0 0 1.5em;
+  padding: 1em;
   border: 2px solid var(--border);
   border-radius: var(--radius);
   background: var(--panel);
@@ -390,11 +410,11 @@ button:disabled {
 .category-group legend {
   float: left;
   width: 100%;
-  margin-bottom: var(--space-2);
+  margin-bottom: 0.4em;
   padding: 0;
 
   font-family: var(--font-head);
-  font-size: var(--text-lg);
+  font-size: 1.25em;
 }
 
 .category-group legend + .category-list { clear: both; }
@@ -412,17 +432,17 @@ button:disabled {
 .category-row {
   display: flex;
   flex-direction: column;
-  padding: var(--space-3) 0;
+  padding: 1em 0;
   border-bottom: .3px solid var(--line);
 }
 
 .category-row:nth-child(odd) {
-  padding-inline: 0 var(--space-4);
+  padding-inline: 0 1.5em;
   border-inline-end: .3px solid var(--line);
 }
 
 .category-row:nth-child(even) {
-  padding-inline: var(--space-4) 0;
+  padding-inline: 1.5em 0;
 }
 
 .category-row:last-child,
@@ -435,7 +455,7 @@ button:disabled {
    when the name wraps). The name and description are indented to make
    room for it. */
 .category-text {
-  padding-left: calc(4px + var(--space-2));
+  padding-left: calc(4px + 0.5em);
   top: .15em; /* nudges the text down so the swatch is vertically centered on the first line */
   bottom: .15em; /* nudges the text up so the swatch is vertically centered on the last line */
 }
@@ -447,36 +467,36 @@ button:disabled {
 
 .category-text .category-swatch {
   position: absolute;
-  left: calc(-1 * (4px + var(--space-2)));
+  left: calc(-1 * (4px + 0.5em));
   top: 0.1em;
   height: 4em; /* the same for every category */
   margin: 0;
 }
 
 .category-desc {
-  margin: var(--space-1) 0 var(--space-2);
+  margin: 0.25em 0 0.5em;
   color: var(--muted);
-  font-size: var(--text-sm);
+  font-size: 0.8125em;
   line-height: 1.3;
 }
 
 .category-controls {
   display: flex;
-  gap: var(--space-2);
+  gap: 0.5em;
   align-items: center;
   margin-top: auto;
 }
 
 .pct-field {
   display: inline-flex;
-  gap: var(--space-1);
+  gap: 0.25em;
   align-items: center;
   white-space: nowrap;
 }
 
 .pct-field input {
-  width: 4.5rem;
-  padding: var(--space-1) var(--space-2);
+  width: 4.5em;
+  padding: 0.25em 0.5em;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: #fff;
@@ -656,8 +676,7 @@ td { white-space: nowrap; }
     margin-top: 3px;
 }
 
-/* The little note under the pies. Its squiggly outline is an SVG that
-   main.js draws to fit the note's size (drawSquiggle). */
+
 .pie-note {
   position: relative;
   isolation: isolate; /* keeps the squiggle behind the text */
@@ -792,6 +811,14 @@ td { white-space: nowrap; }
 
 .pie-label-pct { font-weight: 700; }
 
+/* A pie's name curved over its top (the guess donut's "Your guess"). */
+.pie-arc-label text {
+  fill: var(--text);
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
 .pie-center text {
   fill: var(--muted);
   font-size: 13px;
@@ -841,6 +868,8 @@ td { white-space: nowrap; }
   .guess-chart { position: static; }
 
   .category-list { grid-template-columns: 1fr; }
+
+  .category-inputs { font-size: var(--text-md); } /* phones: one column, normal size */
 
   .category-row,
   .category-row:nth-child(odd),

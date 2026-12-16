@@ -65,6 +65,14 @@ function buildInputs() {
     number.addEventListener('change', () => {
       number.value = state.guess[c.id];
     });
+    // Clicking into a box that says 0 empties it, so you can type straight
+    // away; leaving it empty puts the 0 back.
+    number.addEventListener('focus', () => {
+      if (Number(number.value) === 0) number.value = '';
+    });
+    number.addEventListener('blur', () => {
+      if (number.value === '') number.value = state.guess[c.id];
+    });
   });
 }
 
@@ -112,25 +120,43 @@ function updateGuessSummary() {
   $('#scale-button').disabled = total === 0 || isComplete();
 }
 
-// The intro text's two lines (the .lede-line spans in index.html), as pieces
-// of text for the pie to curve around its top. <strong> parts become bold.
-function ledeLines() {
-  return [...document.querySelectorAll('.guess-chart .lede-line')].map((line) => {
-    const parts = [...line.childNodes].map((node) => ({
-      text: node.textContent.replace(/\s+/g, ' '),
-      bold: node.nodeName === 'STRONG',
-    }));
-    parts[0].text = parts[0].text.trimStart();
-    parts[parts.length - 1].text = parts[parts.length - 1].text.trimEnd();
-    return parts;
+// The guess pie is a donut, with its title in the hole. DONUT_HOLE is the
+// hole's size as a share of the donut: raise it for a thinner ring and more
+// room for the title.
+const DONUT_HOLE = 0.45;
+
+// Center the title in the donut's hole, sized to fit inside it. If the hole
+// is too small to read it there (e.g. on phones), leave it above the donut.
+function placePieTitle() {
+  const title = $('.pie-title');
+  const svg = $('#guess-chart svg');
+  if (!title || !svg) return;
+  const body = title.parentElement.getBoundingClientRect();
+  const pie = svg.getBoundingClientRect();
+  const hole = (pie.width / 2 - 4) * DONUT_HOLE; // the hole's radius
+  const inside = hole >= 95;
+  title.classList.toggle('is-inside', inside);
+  if (!inside) {
+    title.removeAttribute('style');
+    return;
+  }
+  // A box about 1.5 radii wide fits inside the circle with room to spare.
+  Object.assign(title.style, {
+    left: `${pie.left - body.left + pie.width / 2}px`,
+    top: `${pie.bottom - body.top - pie.width / 2}px`, // the pie is the square at the bottom of the svg
+    width: `${hole * 1.5}px`,
+    fontSize: `${Math.min(22, hole * 0.115)}px`,
   });
 }
 
 function renderGuessChart() {
   renderPie($('#guess-chart'), [{ key: 'guess', label: SERIES.guess, values: state.guess }], {
     total: state.budget?.total,
-    ring: ledeLines(),
+    hole: DONUT_HOLE,
+    arcLabel: true, // "Your guess" curved over the top
   });
+  placePieTitle();
+  keepPieAboveRiver(); // the pie's height may have changed
 }
 
 async function submitGuess(event) {
@@ -379,6 +405,36 @@ function observeResize() {
   observer.observe($('#main'));
 }
 
+// The guess pie sticks to the top of the window while you scroll, but stops
+// just above the footer river image, so the running total under the pie
+// never ends up on top of the river. The river fades in from transparent at
+// its top: RIVER_FADE is how much of it (0 to 1) the pie may still overlap.
+// Raise it to let the pie ride further down, lower it to stop sooner.
+const RIVER_FADE = 0.15;
+const STICKY_TOP = 16; // the gap above the pie while it sticks, in px
+
+function keepPieAboveRiver() {
+  const chart = $('.guess-chart');
+  const river = $('.footer-river');
+  if (!chart || !river || $('#guess-page').hidden) return;
+  const box = river.getBoundingClientRect();
+  const riverStart = box.top + box.height * RIVER_FADE;
+  // Stick where it normally would, or higher if the river is coming up.
+  chart.style.top = `${Math.min(STICKY_TOP, riverStart - chart.offsetHeight - STICKY_TOP)}px`;
+}
+
+function observeScroll() {
+  let frame;
+  const update = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(keepPieAboveRiver);
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update); // once the river image has its height
+  update();
+}
+
 async function init() {
   buildInputs();
   updateGuessSummary();
@@ -413,6 +469,7 @@ async function init() {
   window.addEventListener('hashchange', route);
   route();
   observeResize();
+  observeScroll();
 }
 
 init();

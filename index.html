@@ -16,10 +16,6 @@
     <h1>Guess the Philadelphia General Fund Budget</h1>
     <div class="skyline-wrap">
       <img class="header-skyline" src="images/philly_skyline_cutout.png" alt="">
-      <!-- The title again, curving along the rooftops. It uses the picture's own
-           measurements (2400 x 1100), so it scales with it. The path is a
-           smoothed line traced just above the buildings. Screen readers read
-           the <h1> above instead, so this copy is hidden from them. -->
       <svg class="skyline-title" viewBox="0 0 2400 1100" aria-hidden="true" focusable="false">
         <path id="skyline-title-path" d="M1060,618 L1080,610 L1100,600 L1120,589 L1140,577 L1160,566 L1180,556 L1200,547 L1220,540 L1240,535 L1260,532 L1280,530 L1300,529 L1320,529 L1340,528 L1360,528 L1380,528 L1400,528 L1420,528 L1440,528 L1460,528 L1480,529 L1500,529 L1520,530 L1540,531 L1560,532 L1580,534 L1600,536 L1620,536 L1640,536 L1660,532 L1680,526 L1700,518 L1720,508 L1740,497 L1760,487 L1780,478 L1800,471 L1820,466 L1840,461 L1860,457 L1880,452 L1900,446 L1920,437 L1940,425 L1960,411 L1980,395 L2000,379 L2020,364 L2040,351 L2060,341 L2080,334 L2100,329 L2120,327 L2140,325 L2160,325 L2180,324 L2200,324 L2220,324 L2240,324 L2260,324 L2280,324 L2300,324 L2320,324 L2340,324 L2360,324 L2380,324" fill="none"/>
         <text><textPath href="#skyline-title-path" startOffset="50%" text-anchor="middle">Guess the Philadelphia General Fund Budget</textPath></text>
@@ -53,16 +49,16 @@
         </form>
 
         <div class="guess-chart panel">
-          <!-- The intro text. On the page it's drawn on two curved lines around
-               the top of the pie (js/charts.js copies these two lines; <strong>
-               becomes bold). This paragraph stays for screen readers, so edit
-               the wording here. -->
-          <p class="lede">
-            <span class="lede-line">The City’s proposed General Fund for fiscal year 2027 is <strong id="budget-total">about $7 billion</strong>.</span>
-            <span class="lede-line">What percent do you think goes to each of these areas?</span>
-          </p>
-          <!-- The pie, with the running total under its "Your guess" label. -->
+          <!-- The donut, with the running total under its "Your guess" label. -->
           <div class="guess-chart-body">
+            <!-- The title, placed inside the donut's hole by main.js (or above
+                 the donut when the hole is too small, e.g. on phones). main.js
+                 also fills in the budget total. -->
+            <p class="pie-title">
+              Philadelphia's General Fund for fiscal year 2027 is <strong id="budget-total">about $7 billion</strong>. <br>
+              <br>
+              How do you think it is divided?
+            </p>
             <div id="guess-chart" class="chart"></div>
             <div class="total-bar" aria-live="polite">
               <div class="total-meter" aria-hidden="true"><span id="total-meter-fill"></span></div>

@@ -77,7 +77,7 @@ function setLines(text, lines) {
   });
 }
 
-function fitsInSlice(node, d, center, outer) {
+function fitsInSlice(node, d, center, outer, inner = 0) {
   const box = node.getBBox();
   const pad = 2;
   const corners = [
@@ -87,7 +87,8 @@ function fitsInSlice(node, d, center, outer) {
   return corners.every(([x, y]) => {
     const px = center[0] + x;
     const py = center[1] + y;
-    if (Math.hypot(px, py) > outer - pad) return false;
+    const dist = Math.hypot(px, py);
+    if (dist > outer - pad || dist < inner + pad) return false;
     // d3 measures angles clockwise from 12 o'clock.
     let angle = Math.atan2(px, -py);
     if (angle < 0) angle += 2 * Math.PI;
@@ -95,14 +96,14 @@ function fitsInSlice(node, d, center, outer) {
   });
 }
 
-function labelSlice(text, d, center, outer, name, pct) {
+function labelSlice(text, d, center, outer, inner, name, pct) {
   const tries = [
     [...wrapWords(name, 14).map((t) => ({ text: t })), { text: pct, strong: true }],
     [{ text: pct, strong: true }],
   ];
   for (const lines of tries) {
     setLines(text, lines);
-    if (fitsInSlice(text.node(), d, center, outer)) return;
+    if (fitsInSlice(text.node(), d, center, outer, inner)) return;
   }
   text.remove();
 }
@@ -113,66 +114,39 @@ function clear(el) {
   return root;
 }
 
-// ---------- Text curved around the top of a pie ----------
-
-const RING_GAP = 10;
-const RING_LINE = 24;
-let ringCount = 0; // gives each curve its own id
-
-function curveTextAround(svg, outer, lines) {
-  const g = svg.append('g').attr('class', 'pie-ring').attr('aria-hidden', 'true');
-  lines.forEach((parts, i) => {
-    const r = outer + RING_GAP + (lines.length - 1 - i) * RING_LINE;
-    const id = `pie-ring-${++ringCount}`;
-    // Left to right over the top: from 9 o'clock, clockwise, to 3 o'clock.
-    const path = g.append('path')
-      .attr('id', id)
-      .attr('d', `M ${-r},0 A ${r},${r} 0 0 1 ${r},0`)
-      .attr('fill', 'none');
-    const text = g.append('text');
-    const textPath = text.append('textPath')
-      .attr('href', `#${id}`)
-      .attr('startOffset', '50%')
-      .attr('text-anchor', 'middle');
-    parts.forEach((part) => {
-      textPath.append('tspan').attr('class', part.bold ? 'pie-ring-strong' : null).text(part.text);
-    });
-    const room = path.node().getTotalLength() * 0.9;
-    const length = text.node().getComputedTextLength();
-    if (length > room) {
-      const size = parseFloat(getComputedStyle(text.node()).fontSize);
-      text.style('font-size', `${(size * room) / length}px`);
-    }
-  });
-}
-
 // ---------- Pie, one per series ----------
 
-export function renderPie(el, series, { total, ring } = {}) {
+// hole: for a donut, the size of the hole as a share of the pie (0 = a full pie).
+// arcLabel: curve the pie's name over its top, instead of a caption underneath.
+export function renderPie(el, series, { total, hole = 0, arcLabel = false } = {}) {
   const root = clear(el);
   const width = el.clientWidth || 600;
   const cols = width < 420 ? 1 : series.length;
-  // Extra space around the pie (top and sides) for the curved text.
-  const pad = ring && series.length === 1 ? RING_GAP + ring.length * RING_LINE + 6 : 0;
-  // As big as the column allows, up to a cap. The single pie (your guess) is
-  // also kept to 50% of the window height, so it and the running total under
-  // it fit on screen together.
-  const cap = series.length === 1 ? Math.min(750, window.innerHeight * 0.75) : 450;
-  // The pie shrinks by the room the curved text needs on each side.
-  const size = Math.max(160, Math.min(cap - pad, (width - (cols - 1) * 24) / cols - 2 * pad));
+  const GUESS_PIE_SCALE = 0.75;
+  const single = series.length === 1;
+  const cap = single ? Math.min(1100, window.innerHeight - 140) : 450;
+  const fit = Math.min(cap, (width - (cols - 1) * 24) / cols);
+  const size = Math.max(160, single ? fit * GUESS_PIE_SCALE : fit);
   const grid = root.append('div')
     .attr('class', 'pie-grid')
     .style('grid-template-columns', `repeat(${cols}, minmax(0, 1fr))`);
 
-  series.forEach((s) => drawPie(grid, s, { size, pad, ring, total }));
+  series.forEach((s) => drawPie(grid, s, { size, total, hole, arcLabel }));
 }
 
 // One pie in a <figure> (with its label as the caption), added to parent.
-function drawPie(parent, s, { size, pad = 0, ring, total }) {
+// Room above the pie for a name curved over its top (arcLabel), in px.
+const ARC_LABEL_ROOM = 34;
+let arcLabelCount = 0; // gives each curve its own id
+
+function drawPie(parent, s, { size, total, hole = 0, arcLabel = false }) {
   const outer = size / 2 - 4;
-  // A full pie (no hole in the middle). Labels sit 60% of the way out.
-  const arc = d3.arc().innerRadius(0).outerRadius(outer);
-  const labelArc = d3.arc().innerRadius(outer * 0.6).outerRadius(outer * 0.6);
+  const inner = outer * hole;
+  const top = arcLabel ? ARC_LABEL_ROOM : 0; // room above the pie for its curved name
+  // Labels sit 60% of the way out on a full pie, or halfway across a donut's ring.
+  const labelR = hole ? (outer + inner) / 2 : outer * 0.6;
+  const arc = d3.arc().innerRadius(inner).outerRadius(outer);
+  const labelArc = d3.arc().innerRadius(labelR).outerRadius(labelR);
   const pie = d3.pie().sort(null).value((d) => d.value);
   const slices = CATEGORIES.map((c) => ({ category: c, value: s.values[c.id] || 0 }));
   const sum = d3.sum(slices, (d) => d.value);
@@ -184,9 +158,9 @@ function drawPie(parent, s, { size, pad = 0, ring, total }) {
     .join(', ');
   const figure = parent.append('figure').attr('class', 'pie');
   const svg = figure.append('svg')
-    .attr('viewBox', `${-size / 2 - pad} ${-size / 2 - pad} ${size + 2 * pad} ${size + pad}`)
-    .attr('width', size + 2 * pad)
-    .attr('height', size + pad)
+    .attr('viewBox', `${-size / 2} ${-size / 2 - top} ${size} ${size + top}`)
+    .attr('width', size)
+    .attr('height', size + top)
     .attr('role', 'img')
     .attr('aria-label', `${s.label}: ${description || 'nothing allocated yet'}`);
 
@@ -221,19 +195,33 @@ function drawPie(parent, s, { size, pad = 0, ring, total }) {
     const name = d.data.category ? d.data.category.name : 'Not yet allocated';
     // The gray "not yet allocated" slice only gets a label once there's a guess.
     if (!d.data.category && sum === 0) { text.remove(); return; }
-    labelSlice(text, d, center, outer, name, formatPct(d.data.value));
+    labelSlice(text, d, center, outer, inner, name, formatPct(d.data.value));
   });
 
   // Before anything is entered the pie is all gray
   // (The running total sits next to the pie, so it isn't repeated here.)
-  if (!small && sum === 0) {
+  if (!small && !hole && sum === 0) {
     svg.append('g').attr('class', 'pie-center')
       .append('text').attr('dy', '0.35em').text('Enter a percent');
   }
 
-  if (pad) curveTextAround(svg, outer, ring);
-
-  figure.append('figcaption').text(s.label);
+  if (arcLabel) {
+    // The name, centered over the top of the pie on an arc just outside it.
+    const r = outer + 10;
+    const id = `pie-arc-label-${++arcLabelCount}`;
+    const g = svg.append('g').attr('class', 'pie-arc-label').attr('aria-hidden', 'true');
+    g.append('path')
+      .attr('id', id)
+      .attr('d', `M ${-r},0 A ${r},${r} 0 0 1 ${r},0`) // 9 o'clock, over the top, to 3 o'clock
+      .attr('fill', 'none');
+    g.append('text').append('textPath')
+      .attr('href', `#${id}`)
+      .attr('startOffset', '50%')
+      .attr('text-anchor', 'middle')
+      .text(s.label);
+  } else {
+    figure.append('figcaption').text(s.label);
+  }
   return figure;
 }
 
