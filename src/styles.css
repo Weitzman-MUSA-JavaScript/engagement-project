@@ -380,6 +380,7 @@ input::placeholder, textarea::placeholder {
 .map-panel .map {
   position: absolute;
   inset: 0;
+  container-type: size;
 }
 
 .map.picking canvas {
@@ -442,6 +443,56 @@ input::placeholder, textarea::placeholder {
 
 .map-message {
   top: 25%;
+}
+
+.has-report .map-message {
+  top: auto;
+  bottom: 0;
+}
+
+.report-popup .maplibregl-popup-content {
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 3px 16px #163c3933;
+  font: 14px/1.3 Inter, "Helvetica Neue", Arial, sans-serif;
+}
+
+.report-popup .maplibregl-popup-close-button {
+  width: 38px;
+  min-height: 38px;
+  font-size: 21px;
+}
+
+.report-popup .maplibregl-popup-content > div {
+  max-height: min(210px, 100cqh - 105px);
+  overflow: auto;
+}
+
+.popup-summary {
+  display: flex;
+  gap: 10px;
+  padding-right: 22px;
+}
+
+.popup-summary .place {
+  margin: 4px 0 7px;
+}
+
+.report-popup p {
+  margin: 9px 0 5px;
+  font-size: 14px;
+}
+
+@container (height < 240px) {
+  .popup-summary .place {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .report-popup small, .report-popup p {
+    display: none;
+  }
 }
 
 .load-error {
@@ -522,6 +573,13 @@ img {
 .photo img {
   display: block;
   max-height: 180px;
+}
+
+.popup-summary img {
+  flex: none;
+  width: 32%;
+  height: 80px;
+  object-fit: cover;
 }
 
 .stack p + button, .stack small, .stack img {
@@ -713,6 +771,18 @@ dialog > * + * {
     flex: 0 0 min(27%, 210px);
   }
 
+  .split-view .has-report {
+    flex-basis: clamp(200px, 37%, 270px);
+  }
+
+  .report-popup p {
+    display: none;
+  }
+
+  .report-popup small {
+    margin-top: 6px;
+  }
+
   .legend {
     bottom: 80px;
   }
@@ -797,6 +867,12 @@ dialog > * + * {
   }
 }
 
+@media (height <= 500px) {
+  .map:not(.picking) ~ .legend {
+    display: none;
+  }
+}
+
 @media (560px <= width <= 825px) and (height <= 500px) {
   main.split-view {
     flex-direction: row;
@@ -815,6 +891,10 @@ dialog > * + * {
 @media (width < 560px) and (height <= 500px) {
   .split-view .map-panel {
     flex-basis: 118px;
+  }
+
+  .split-view .has-report {
+    flex-basis: 185px;
   }
 
   .writing-report, .split-view + footer {

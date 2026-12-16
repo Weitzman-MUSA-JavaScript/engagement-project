@@ -9,7 +9,7 @@ import ReviewerPanel from './ReviewerPanel.vue';
 const props = defineProps({
   report: Object, drafting: Boolean, reviewer: Boolean, busy: Boolean, failure: String, success: String,
 });
-const emit = defineEmits(['back', 'support', 'follow', 'observe', 'publish']);
+const emit = defineEmits(['back', 'support', 'follow', 'observe', 'publish', 'photoLoaded']);
 const message = ref('');
 const photo = ref('');
 const preparing = ref(false);
@@ -53,7 +53,7 @@ function sendObservation() {
     </div>
     <p>{{ report.description }}</p>
     <ReportPhoto v-if="report.hasPhoto || report.photo" path="reports" :record="report"
-      :alt="report.category + ' at ' + report.landmark" />
+      :alt="report.category + ' at ' + report.landmark" @loaded="emit('photoLoaded', $event)" />
     <dl>
       <dt>Observed impact</dt><dd>{{ report.impact }}</dd>
       <dt>Support</dt><dd>{{ report.support }} people</dd>

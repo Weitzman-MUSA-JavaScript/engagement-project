@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from 'vue';
 import { local, storageLabel } from './backend.js';
 import { watchAccount, logOut } from './auth.js';
 import { watchRecords, saveRecord } from './reports.js';
@@ -23,6 +23,8 @@ const panel = ref(null);
 const view = ref('Reports');
 const mobileMap = ref(false);
 const selectedId = ref('');
+const reportPhoto = ref('');
+watch(selectedId, () => { reportPhoto.value = ''; });
 const drafting = ref(false);
 const location = ref(null);
 const filters = ref({ search: '', category: '', status: '' });
@@ -235,7 +237,7 @@ function postUpdate(path, data) {
         @locate="startReport" @select="selectReport" @submit="submitReport" @step="showPanel" @login="authOpen = true" @cancel="navigate('Reports')" />
       <ReportDetails v-if="selected" :key="selected.id + '-' + editCount" :report="selected" :reviewer="reviewing" :drafting="drafting"
         :busy="busy" :success="success" :failure="failure" @back="back" @support="toggleSupport" @follow="toggleFollow"
-        @observe="postUpdate('observations', $event)" @publish="postUpdate('reviews', $event)" />
+        @photo-loaded="reportPhoto = $event" @observe="postUpdate('observations', $event)" @publish="postUpdate('reviews', $event)" />
       <template v-else-if="!drafting">
         <div class="list-header">
           <div class="spread">
@@ -256,7 +258,7 @@ function postUpdate(path, data) {
       </template>
     </aside>
     <ReportMap :reports="drafting ? allReports : filtered" :selected="selected" :location="selected ? null : location" :picking="drafting && !selected" :visible="mobileMap || (drafting && !selected)"
-      @select="selectReport" @locate="startReport" />
+      :photo="selected?.photo || reportPhoto" @select="selectReport" @locate="startReport" />
     <button v-if="mobileMap" class="toggle return" @click="mobileMap = false">Show list ({{ filtered.length }})</button>
   </main>
   <footer>
