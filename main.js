@@ -198,7 +198,7 @@ async function showResults() {
     state.results.count = guesses.length;
   } catch (err) {
     console.error(err);
-    $('#average-note').textContent = 'The average voter’s guess couldn’t be loaded right now. Try reloading the page.';
+    $('#average-note').textContent = 'The average guess couldn’t be loaded right now. Try reloading the page.';
   }
   renderResults();
 }
@@ -289,10 +289,10 @@ function renderPieNote() {
         `It actually gets ${short(actual[c.id])}.`;
   } else if (key === 'average') {
     if (count <= 1) {
-      text = 'You’re the only guess so far, so the average voter is… you!';
+      text = 'You’re the only guess so far, so the average guesser is you!';
     } else {
       const c = biggestGap(guess, average);
-      text = `Your guess matches the average voter’s on <strong>${short(overlap(guess, average))}</strong> of the budget. ` +
+      text = `Your guess matches the average guesser on <strong>${short(overlap(guess, average))}</strong> of the budget. ` +
         `You disagree most about ${c.name}: you said ${short(guess[c.id])}, they said ${short(average[c.id])}.`;
     }
   } else {
