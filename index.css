@@ -1,0 +1,854 @@
+
+:root {
+  /* Colors */
+  --surface: #fbf1d8; /* page and chart background; also the thin gaps between slices */
+  --panel: #fff8e5; /* cards, inputs and boxes sit on this lighter cream */
+  --text: #484543; /* warm near-black */
+  --muted: #898076; /* secondary text */
+  --line: #bfb59756; /* hairlines inside boxes and tables */
+  --border: #c9bc9fa9; /* box, input and button borders */
+  --accent: #254db4e7; /* buttons, focus rings, links */
+  --accent-ink: #fff; /* text on the accent color */
+  --good: #3f7d2c;
+  --bad: #b3261e;
+  --unallocated: #e7dcc3; /* slice for the part of a guess not yet allocated */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+
+  --font-body: verdana, "Segoe UI", sans-serif;
+  --font-head: georgia, "Times New Roman", serif;
+  --text-sm: 0.8125rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 2.25rem;
+
+  --radius: 6px;
+
+  /* One color per category, softly saturated. Each group keeps its own color family,
+     and inside a family the shades alternate light and dark, so neighboring
+     slices stay easy to tell apart, also for colorblind readers (checked
+     around the whole pie, including the beige "not yet allocated" slice).
+     Changing one means re-checking its neighbors. */
+  /* City services: muted greens */
+  --cat-sanitation: #134201;
+  --cat-library: #6e8f56;
+  --cat-parks: #485942;
+  --cat-arts: #127007;
+  --cat-transit: #bbdd8e;
+
+  /* Public safety: slate blues */
+  --cat-police: #b4d4f6;
+  --cat-fire: #297a90;
+  --cat-courts: #779de4;
+  --cat-publicsafety: #07195a;
+  --cat-prisons: #053bc2;
+
+  /* People & neighborhoods: dusty roses and plums */
+  --cat-social: #f58bb1;
+  --cat-planning: #84376f;
+  --cat-education: #c690c3;
+  --cat-commerce: #725471;
+
+  /* Running the government: terracottas and browns */
+  --cat-facilities: #ba1010;
+  --cat-elected: #d75a5a;
+  --cat-other: #570505;
+
+  /* Fixed costs: ochres */
+  --cat-benefits: #cfb80a;
+  --cat-debt: #604e04;
+
+  /* Text color drawn on top of each category color. */
+  --on-cat-sanitation: #fff;
+  --on-cat-library: #0b0b0b;
+  --on-cat-parks: #fff;
+  --on-cat-arts: #0b0b0b;
+  --on-cat-transit: #fff;
+  --on-cat-police: #ffffff;
+  --on-cat-fire: #fff;
+  --on-cat-courts: #0b0b0b;
+  --on-cat-publicsafety: #fff;
+  --on-cat-prisons: #0b0b0b;
+  --on-cat-social: #0b0b0b;
+  --on-cat-planning: #fff;
+  --on-cat-education: #0b0b0b;
+  --on-cat-commerce: #fff;
+  --on-cat-facilities: #0b0b0b;
+  --on-cat-elected: #fff;
+  --on-cat-other: #ffffff;
+  --on-cat-benefits: #fff;
+  --on-cat-debt: #ffffff;
+
+
+  --series-guess: #1f4e8c;
+  --series-average: #8fb0dc;
+  --series-actual: #2b2118;
+}
+
+
+body {
+  max-width: 95%;
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  margin: 0 0 var(--space-3);
+  font-family: verdana, "Segoe UI", sans-serif;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-med); }
+
+p { margin: 0 0 var(--space-3);
+}
+
+.header-skyline {
+  display: block;
+  position: relative;
+  top: var(--skyline-shift); /* set on .site-header below */
+  z-index: -1; /* behind the boxes */
+  width: 100vw;
+  max-width: none;
+  height: auto;
+  margin: var(--space-3) 0 -34vw calc(50% - 50vw); /* -34vw: how far the boxes overlap it */
+}
+
+.site-header {
+  position: relative;
+  pointer-events: none;
+  /* How far up the skyline (and the curved title on it) is moved. */
+  --skyline-shift: -16vw;
+}
+
+.skyline-wrap { position: relative; }
+
+.skyline-title {
+  position: absolute;
+  top: var(--skyline-shift);
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: auto;
+  aspect-ratio: 2400 / 1100;
+  overflow: visible;
+}
+
+.skyline-title text {
+  fill: var(--text);
+  font-family: var(--font-head);
+  font-size: 68px;
+}
+
+.skyline-title .skyline-results-heading {
+  display: none;
+  font-size: 52px;
+}
+
+.on-results .skyline-title .skyline-results-heading { display: inline; }
+
+@media (min-width: 701px) {
+  .site-header h1 { opacity: 0; }
+
+  #results-heading { opacity: 0; }
+}
+
+.site-header h1 {
+  position: relative; /* stays in the same place on the screen while scrolling */
+  text-align: left;  
+  font-family: var(--font-head);
+  font-size: 4vw;
+  top: 8vw;
+}
+
+@media (max-width: 700px) {
+  .site-header h1 {
+    position: static;
+    max-width: none;
+    transform: none; /* otherwise it still slides left by half its width */
+  }
+
+  .skyline-title { display: none; }
+}
+
+html { overflow-x: clip; }
+
+.footer-river {
+  display: block;
+  position: relative;
+  z-index: -3; /* behind everything else on the page */
+  width: 100vw;
+  max-width: none;
+  height: auto;
+  margin: calc(-60vw * 7 / 8) 0 calc(-1 * var(--space-4)) calc(50% - 50vw);
+  mask-image: linear-gradient(to bottom, transparent, #000);
+}
+
+.lede,
+.table-wrap,
+.chart-caption,
+.about {
+  background: rgb(251 241 216 / 0.88);
+  border-radius: var(--radius, 6px);
+}
+
+.lede,
+.table-wrap,
+.about { padding: var(--space-2) var(--space-3); }
+
+a { color: var(--accent); }
+
+.lede {
+  max-width: 28vw;
+  font-family: var(--font-head);
+}
+
+.guess-chart .lede {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+
+}
+
+.pie-ring text {
+  fill: var(--text);
+  font-family: var(--font-head);
+  font-size: 1rem;
+}
+
+.pie-ring-strong { font-weight: 700; }
+
+.notice {
+  max-width: 70ch;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.notice-error { border-left-color: var(--bad); }
+
+/* "You've already submitted a guess": a small alert pinned to the page's
+   top-left corner, over the sky, so it doesn't push anything down. */
+#already-submitted {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 5;
+  max-width: 34ch;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgb(72 69 67 / 0.15);
+  color: var(--text);
+}
+
+.about {
+  max-width: 70ch;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.about h2 {
+  color: var(--text);
+  font-size: var(--text-md);
+}
+
+.fine-print {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Accessibility ---------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus { left: var(--space-3); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- Buttons ---------- */
+
+button,
+.button-secondary {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button-secondary:hover { border-color: var(--text); }
+
+
+button:disabled {
+  border-color: color-mix(in srgb, var(--border) 45%, var(--panel));
+  color: color-mix(in srgb, var(--text) 45%, var(--panel));
+  cursor: not-allowed;
+}
+
+/* The one strong action on the page. */
+.button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: bold;
+}
+
+.button-primary:disabled {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--panel));
+  background: color-mix(in srgb, var(--accent) 45%, var(--panel));
+  color: var(--accent-ink);
+}
+
+.button-primary:hover:not(:disabled) { border-color: var(--text); }
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.form-actions .button-primary { margin-left: auto; }
+
+.form-actions button {
+  padding: 6px 8px;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+/* ---------- Guess page layout ---------- */
+
+.guess-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-5);
+  align-items: start;
+  margin-top: 8vw; /* so the boxes don't overlap the skyline on wide screens */
+}
+
+.guess-chart {
+  position: sticky;
+  top: var(--space-3);
+  margin-top: 5vw; /* so the chart doesn't overlap the skyline on wide screens */
+}
+
+
+.category-group {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+
+.category-group legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--space-2);
+  padding: 0;
+
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+}
+
+.category-group legend + .category-list { clear: both; }
+
+.category-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0; /* no gap, so the inner lines meet in a clean cross (see .category-row) */
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+  list-style: none;
+}                                                       
+
+.category-row {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3) 0;
+  border-bottom: .3px solid var(--line);
+}
+
+.category-row:nth-child(odd) {
+  padding-inline: 0 var(--space-4);
+  border-inline-end: .3px solid var(--line);
+}
+
+.category-row:nth-child(even) {
+  padding-inline: var(--space-4) 0;
+}
+
+.category-row:last-child,
+.category-row:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+
+.category-name { font-weight: .5 bold; }
+
+/* On the guess page the colored line sits to the left of the category
+   name, the same height for every category (one line of the name, even
+   when the name wraps). The name and description are indented to make
+   room for it. */
+.category-text {
+  padding-left: calc(4px + var(--space-2));
+  top: .15em; /* nudges the text down so the swatch is vertically centered on the first line */
+  bottom: .15em; /* nudges the text up so the swatch is vertically centered on the last line */
+}
+
+.category-text .category-name {
+  display: block;
+  position: relative;
+}
+
+.category-text .category-swatch {
+  position: absolute;
+  left: calc(-1 * (4px + var(--space-2)));
+  top: 0.1em;
+  height: 4em; /* the same for every category */
+  margin: 0;
+}
+
+.category-desc {
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.category-controls {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: auto;
+}
+
+.pct-field {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  white-space: nowrap;
+}
+
+.pct-field input {
+  width: 4.5rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  appearance: textfield;
+}
+
+.pct-field input::-webkit-inner-spin-button,
+.pct-field input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.category-dollars {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Total meter (KEEP: JS sets the width and classes) ---------- */
+
+.total-bar {
+  width: min(100%, 340px);
+  text-align: center;
+}
+
+.total-meter {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.total-meter span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.15s ease;
+}
+
+.total-meter span.is-done { background: var(--good); }
+.total-meter span.is-over { background: var(--bad); }
+
+.total-status {
+  margin: var(--space-2) 0 0;
+  font-weight: bold;
+  font-family: var(--font-head);
+}
+
+.form-error {
+  color: var(--bad);
+  font-weight: bold;
+}
+
+/* ---------- Color swatches  ---------- */
+
+.category-swatch,
+.tip-swatch {
+  display: inline-block;
+  flex: none;
+  /* A thick vertical line, about as tall as a capital letter, in the
+     category's color (set inline). */
+  width: 4px;
+  height: 0.95em;
+  margin-right: var(--space-2);
+  border-radius: 1px;
+  vertical-align: -0.1em;
+}
+
+/* ---------- Results page ---------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  padding-bottom: var(--space-3);
+  text-align: left;
+}
+
+.table-sub {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  }
+
+th,
+td {
+  padding: var(--space-1) var(--space-3);
+  text-align: right;
+  font-family: var(--font-body);
+}
+
+tbody th { font-weight: normal; }
+
+.group-row th {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-1);
+  color: var(--muted);
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  font-weight: normal;
+  text-align: left;
+}
+
+/* An ultra-light line under every category row, so the eye keeps its
+   place reading across. */
+tbody tr:not(.group-row) th,
+tbody tr:not(.group-row) td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.actual-pct,
+.actual-dollars {
+  display: inline-block;
+  text-align: right;
+}
+
+.actual-pct { min-width: 5.5ch; }
+
+.actual-dollars {
+  min-width: 8ch;
+  color: var(--muted);
+  
+}
+
+.no-average .col-average { display: none; }
+
+/* Column headings: small, uppercase, tracked out, and pinned to the top of
+   the window while you scroll the table. The bottom line is drawn as an inset
+   shadow, because a collapsed table border stays behind when the heading sticks. */
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-top: var(--space-3);
+  background: var(--surface); /* solid, so rows scroll underneath cleanly */
+  box-shadow: inset 0 -1.5px 0 var(--muted);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+th:first-child { text-align: left; }
+
+td { white-space: nowrap; }
+
+/* (Sideways scrolling for the wide table is turned on for phones only, in the
+   small-screens section: it would stop the column headings from sticking.) */
+
+.results-layout {
+  display: grid;
+  font-family: var(--font-head);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.results-chart {
+  margin: 7vw 0 var(--space-5); /* top: so the pies only just overlap the skyline */
+  text-align: center;
+}
+
+.results-chart .chart-caption { 
+    display: inline-block;
+    margin-top: 3px;
+}
+
+/* The little note under the pies. Its squiggly outline is an SVG that
+   main.js draws to fit the note's size (drawSquiggle). */
+.pie-note {
+  position: relative;
+  isolation: isolate; /* keeps the squiggle behind the text */
+  width: 25ch;
+  max-width: 30ch;
+  margin: var(--space-4) auto var(--space-5); /* room for the lumps */
+  padding: var(--space-4) var(--space-4); /* so lumps that dip inward miss the text */
+  text-align: center;
+  border-radius: var(--radius);
+  line-height: 1.25;
+}
+
+.pie-note-text { margin: 0; }
+
+.pie-note-squiggle {
+  position: absolute;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pie-note-squiggle path {
+  fill: var(--panel);
+  stroke: var(--border);
+  stroke-width: 5px;
+  stroke-linejoin: curve;
+
+}
+
+.pie-note.is-popping { animation: pie-note-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@keyframes pie-note-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pie-note.is-popping { animation: none; }
+}
+
+.pie-carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.pie-carousel .pie {
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+
+.pie-carousel.is-ready .pie { transition: transform 0.5s ease; }
+
+.pie-carousel .pie svg {
+  width: 100%;
+  max-width: none;
+}
+
+.pie-carousel .pie:not(.is-selected) { cursor: pointer; }
+.pie-carousel .pie:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 4px; }
+.pie-carousel .pie:not(.is-selected) figcaption { font-size: 1.6em; }
+
+.pie-carousel .pie.is-selected figcaption {
+  font-size: var(--text-lg);
+  color:#484543;
+  font-weight: 700;
+  font-family: var(--font-head);
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pie-carousel.is-ready .pie { transition: none; }
+}
+
+/* ---------- Charts  ---------- */
+
+.chart-caption {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+}
+
+.chart { margin-top: var(--space-2); }
+
+.guess-chart-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.guess-chart-body .chart {
+  width: 100%;
+  min-width: 0;
+  top: 8vw; /* so the chart doesn't overlap the skyline on wide screens */
+}
+
+.chart svg {
+  display: block;
+  max-width: 150%;
+  height: auto;
+}
+
+.viz-empty { color: var(--muted); }
+
+.pie-grid {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.pie { margin: 0; }
+
+.pie figcaption {
+  margin-top: var(--space-2);
+  font-family: var(--font-head);
+  text-align: center;
+}
+
+.pie-slice {
+  stroke: var(--surface);
+  stroke-width: 2px; /* slices in the same group share a color, so the gap tells them apart */
+}
+
+.pie-labels text {
+  font-size: 12px;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.pie-label-pct { font-weight: 700; }
+
+.pie-center text {
+  fill: var(--muted);
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+/* ---------- Tooltip ---------- */
+
+.viz-tooltip {
+  position: fixed;
+  z-index: 20;
+  max-width: 260px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 4px 12px rgb(43 33 24 / 12%);
+  font-size: var(--text-sm);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.viz-tooltip.is-visible { opacity: 1; }
+
+.tip-title {
+  margin-bottom: var(--space-1);
+  font-weight: bold;
+}
+
+.tip-muted { color: var(--muted); }
+.tip-strong { font-weight: bold; }
+
+/* ---------- Small screens ---------- */
+
+@media (width <= 700px) {
+  /* The table is wider than a phone: let it scroll sideways. */
+  .table-wrap { overflow-x: auto; }
+
+  #already-submitted {
+    position: static;
+    margin-bottom: var(--space-3);
+  }
+
+  .guess-layout,
+  .results-layout { grid-template-columns: 1fr; }
+
+  .guess-chart { position: static; }
+
+  .category-list { grid-template-columns: 1fr; }
+
+  .category-row,
+  .category-row:nth-child(odd),
+  .category-row:nth-child(even) {
+    padding-inline: 0;
+    border-inline-end: 0;
+  }
+
+  .category-row:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--line); }
+
+}

@@ -36,3 +36,31 @@ I am planning to use these sources:
 
 I plan to just use Vanilla JS, but want to explore Vite. I will not be using mapping libraries because I am not going to map any data as it is irrelevant to the goal of the tool. I will, instead, be using D3 to visualize and compare the various data sets. I'll be pulling data from OpenDataPhilly with an API. 
 
+
+### How it's built
+
+Plain HTML, CSS and JavaScript modules with no build step, so it runs as-is on GitHub Pages. [D3 v7](https://d3js.org/) is loaded from a CDN, and Firebase is loaded only once it's configured.
+
+| File | What it does |
+|---|---|
+| `index.html` | Both pages: the guess form and the results view (switched with `#guess` / `#results` in the URL) |
+| `main.js` | App state, the input form, submitting, and the results page |
+| `js/categories.js` | The 19 budget categories (shown under 5 group headings on the form), plus the scale-to-100% helpers |
+| `js/charts.js` | The D3 pie chart |
+| `js/budget.js` | Loads `data/budget-fy2027.json` and totals the line items by category |
+| `js/store.js` | Saves guesses to Firestore and averages them (falls back to `localStorage` in demo mode) |
+| `data/budget-fy2027.json` | All 73 FY2027 proposed General Fund line items ($6,967,811,000 total), each tagged with its category |
+| `firestore.rules` | Security rules: anyone may read guesses or add a valid one; nobody may edit or delete them |
+
+
+### Setting up Firebase (to collect everyone's guesses)
+
+Until this is done, the site runs in demo mode and saves guesses only in the visitor's own browser.
+
+1. Create a project at <https://console.firebase.google.com>, add a **Web app**, and create a **Firestore Database**.
+2. Copy the web app's config object into `js/firebase-config.js`.
+3. In Firestore → Rules, paste in the contents of `firestore.rules` and publish.
+
+### Running locally
+
+The site fetches a JSON file, so open it through a local server rather than as a file, for example with the VS Code Live Server extension.
