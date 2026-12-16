@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// Security rules: anyone may read guesses or add a valid one; nobody may edit or delete them.
+//
+// Deploy with: firebase deploy --only firestore:rules
+// (or paste into Firebase console → Firestore Database → Rules)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /guesses/{guessId} {
+      // Anyone can read guesses so the app can show the average voter's guess.
+      allow read: if true;
+
+      // Anyone can add a guess, but only in the exact shape the app sends:
+      // the 19 categories in js/categories.js, each 0-100, summing to 100.
+      allow create: if isValidGuess(request.resource.data);
+
+      // Submitted guesses can never be changed or removed from the browser.
+      allow update, delete: if false;
+    }
+  }
+
+  function isPct(v) {
+    return v is number && v >= 0 && v <= 100;
+  }
+
+  function isValidGuess(d) {
+    let p = d.percents;
+    return d.keys().hasOnly(['fiscalYear', 'categoriesVersion', 'percents', 'createdAt'])
+      && d.fiscalYear == 'FY2027'
+      && d.categoriesVersion == 8
+      && d.createdAt == request.time
+      && p is map
+      && p.keys().hasOnly([
+        'sanitation', 'library', 'parks', 'arts', 'transit',
+        'police', 'fire', 'courts', 'publicsafety', 'prisons',
+        'social', 'planning', 'education', 'commerce', 'facilities',
+        'elected', 'other', 'benefits', 'debt'
+      ])
+      && p.keys().size() == 19
+      && isPct(p.sanitation) && isPct(p.library) && isPct(p.parks) && isPct(p.arts)
+      && isPct(p.transit) && isPct(p.police) && isPct(p.fire) && isPct(p.courts)
+      && isPct(p.publicsafety) && isPct(p.prisons) && isPct(p.social) && isPct(p.planning)
+      && isPct(p.education) && isPct(p.commerce) && isPct(p.facilities) && isPct(p.elected)
+      && isPct(p.other) && isPct(p.benefits) && isPct(p.debt)
+      && math.abs(
+        p.sanitation + p.library + p.parks + p.arts + p.transit + p.police
+        + p.fire + p.courts + p.publicsafety + p.prisons + p.social + p.planning
+        + p.education + p.commerce + p.facilities + p.elected + p.other + p.benefits
+        + p.debt
+        - 100
+      ) < 0.05;
+  }
+}

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the Budget: Philadelphia</title>
+  <meta name="description" content="How do you think Philadelphia divides its General Fund? Make your guess, then compare it with the real FY2027 budget and other Philadelphia residents.">
+  <link rel="stylesheet" href="index.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <h1>Guess the Philadelphia General Fund Budget</h1>
+    <!-- Small screens, results page only: "How close were you?" right under the
+         title... The real heading for screen readers is #results-heading. -->
+    <p class="header-results-heading" aria-hidden="true">How close were you?</p>
+    <div class="skyline-wrap">
+      <img class="header-skyline" src="images/philly_skyline_cutout.png" alt="">
+      <svg class="skyline-title" viewBox="0 0 2400 1100" aria-hidden="true" focusable="false">
+        <path id="skyline-title-path" d="M1060,618 L1080,610 L1100,600 L1120,589 L1140,577 L1160,566 L1180,556 L1200,547 L1220,540 L1240,535 L1260,532 L1280,530 L1300,529 L1320,529 L1340,528 L1360,528 L1380,528 L1400,528 L1420,528 L1440,528 L1460,528 L1480,529 L1500,529 L1520,530 L1540,531 L1560,532 L1580,534 L1600,536 L1620,536 L1640,536 L1660,532 L1680,526 L1700,518 L1720,508 L1740,497 L1760,487 L1780,478 L1800,471 L1820,466 L1840,461 L1860,457 L1880,452 L1900,446 L1920,437 L1940,425 L1960,411 L1980,395 L2000,379 L2020,364 L2040,351 L2060,341 L2080,334 L2100,329 L2120,327 L2140,325 L2160,325 L2180,324 L2200,324 L2220,324 L2240,324 L2260,324 L2280,324 L2300,324 L2320,324 L2340,324 L2360,324 L2380,324" fill="none"/>
+        <text><textPath href="#skyline-title-path" startOffset="50%" text-anchor="middle">Guess the Philadelphia General Fund Budget</textPath></text>
+        <!-- Results page only: its heading, curved along the bottom of the skyline on the right side. -->
+        <path id="skyline-results-path" d="M1570,945 L1580,944 L1590,944 L1600,943 L1610,943 L1620,942 L1630,941 L1640,940 L1650,938 L1660,936 L1670,933 L1680,930 L1690,926 L1700,921 L1710,916 L1720,910 L1730,903 L1740,895 L1750,888 L1760,880 L1770,872 L1780,865 L1790,858 L1800,852 L1810,846 L1820,842 L1830,838 L1840,835 L1850,832 L1860,830 L1870,828 L1880,827 L1890,826 L1900,825 L1910,824 L1920,823 L1930,822 L1940,821 L1950,820 L1960,819 L1970,818 L1980,817 L1990,816 L2000,814 L2010,813 L2020,811 L2030,810 L2040,808 L2050,806 L2060,803 L2070,801 L2080,798 L2090,795 L2100,792 L2110,789 L2120,785 L2130,781 L2140,777 L2150,773 L2160,769 L2170,765 L2180,761 L2190,757 L2200,753 L2210,749 L2220,744 L2230,740 L2240,735 L2250,731 L2260,727 L2270,723 L2280,720 L2290,716 L2300,713 L2310,710 L2320,708 L2330,705 L2340,703" fill="none"/>
+        <text class="skyline-results-heading"><textPath href="#skyline-results-path" startOffset="50%" text-anchor="middle">How close were you?</textPath></text>
+      </svg>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p id="load-error" class="notice notice-error" role="alert" hidden></p>
+
+    <!-- ========== Page 1: make a guess ========== -->
+    <section id="guess-page" aria-labelledby="guess-heading">
+      <h2 id="guess-heading" class="visually-hidden">Make your guess</h2>
+      <p id="already-submitted" class="notice" hidden>
+        You’ve already submitted a guess from this browser. <a href="#results">See your results</a>.
+      </p>
+
+      <div class="guess-layout">
+        <form id="guess-form" class="guess-form" novalidate>
+          <div id="category-inputs" class="category-inputs"></div>
+
+          <div class="form-actions">
+            <button type="button" id="scale-button" class="button-secondary">Scale to 100%</button>
+            <button type="button" id="reset-button" class="button-secondary">Start over</button>
+            <button type="submit" id="submit-button" class="button-primary" disabled>Submit my guess</button>
+          </div>
+          <p id="submit-error" class="form-error" role="alert" hidden></p>
+        </form>
+
+        <div class="guess-chart panel">
+          <!-- The donut, with the running total under its "Your guess" label. -->
+          <div class="guess-chart-body">
+            <!-- The title, placed inside the donut's hole by main.js (or above
+                 the donut when the hole is too small, e.g. on phones). main.js
+                 also fills in the budget total. -->
+            <p class="pie-title">
+              Philadelphia's General Fund for fiscal year 2027 is <strong id="budget-total">about $7 billion</strong>. <br>
+              <br>
+              How do you think it is divided?
+            </p>
+            <div id="guess-chart" class="chart"></div>
+            <div class="total-bar" aria-live="polite">
+              <div class="total-meter" aria-hidden="true"><span id="total-meter-fill"></span></div>
+              <p id="total-status" class="total-status"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Page 2: results ========== -->
+    <section id="results-page" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading" tabindex="-1">How close were you?</h2>
+
+      <div class="results-chart panel">
+        <div id="results-chart" class="chart"></div>
+        <!-- A little note about whichever pie is in the middle (filled in by main.js). -->
+        <div id="pie-note" class="pie-note" aria-live="polite">
+          <p id="pie-note-text" class="pie-note-text"></p>
+        </div>
+        <p id="results-chart-caption" class="chart-caption"></p>
+      </div>
+
+
+      <div class="results-layout">
+        <div class="table-wrap">
+          <table id="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Your guess</th>
+                <th scope="col" class="col-average">Average guess</th>
+                <th scope="col">Actual</th>
+                <th scope="col">Difference<span class="visually-hidden"> (percentage points)</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <p id="average-note" class="fine-print"></p>
+      <p><a href="#guess" class="button-secondary">Back to my guess</a></p>
+    </section>
+
+    <section class="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About this tool</h2>
+      <p>
+       City of Philadelphia, <em>FY2027 Operating Budget</em>,
+        General Fund appropriations by department. Data compiled by Aaron Couch,
+        <a href="https://github.com/acouch/phila-budget-site">phila-budget-site</a>.
+        The 73 department line items are grouped into 19 categories for this tool; the grouping for every line is listed in
+        <a href="data/budget-fy2027.json">data/budget-fy2027.json</a>.
+        Employee benefits and pensions for all departments are budgeted centrally in one Finance Department account,
+        so they are shown as their own category rather than split among departments.
+        See also <a href="https://opendataphilly.org/">OpenDataPhilly</a>.
+      </p>
+      <p>
+        This tool is intended to give Philadelphia residents a sense of how the City divides its General Fund. If you opt to submit your guess, your data will be stored anonymously and used to calculate the average guess of all participants.
+      </p>
+      <p>
+        Photograph of Philadelphia skyline and Schuylkill River by Sara Cerami
+      </p>
+    </section>
+  </main>
+
+  <img class="footer-river" src="images/philly_river_cutout.png" alt="">
+</body>
+</html>
