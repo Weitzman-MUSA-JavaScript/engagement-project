@@ -1,3 +1,6 @@
+# Link to Tool
+https://saracerami.github.io/engagement-project/#results
+
 # Project Name
 
 Guess the budget! Estimate how Philadelphia General Fund money is distributed amongst each city department. 
@@ -34,7 +37,7 @@ I am planning to use these sources:
 
 ## Technical Details
 
-I plan to just use Vanilla JS, but want to explore Vite. I will not be using mapping libraries because I am not going to map any data as it is irrelevant to the goal of the tool. I will, instead, be using D3 to visualize and compare the various data sets. I'll be pulling data from OpenDataPhilly with an API. 
+I plan to just use Vanilla JS. I will not be using mapping libraries because I am not going to map any data as it is irrelevant to the goal of the tool. I will, instead, be using D3 to visualize and compare the various data sets. I'll be pulling data from OpenDataPhilly with an API. 
 
 
 ### How it's built
@@ -53,14 +56,3 @@ Plain HTML, CSS and JavaScript modules with no build step, so it runs as-is on G
 | `firestore.rules` | Security rules: anyone may read guesses or add a valid one; nobody may edit or delete them |
 
 
-### Setting up Firebase (to collect everyone's guesses)
-
-Until this is done, the site runs in demo mode and saves guesses only in the visitor's own browser.
-
-1. Create a project at <https://console.firebase.google.com>, add a **Web app**, and create a **Firestore Database**.
-2. Copy the web app's config object into `js/firebase-config.js`.
-3. In Firestore → Rules, paste in the contents of `firestore.rules` and publish.
-
-### Running locally
-
-The site fetches a JSON file, so open it through a local server rather than as a file, for example with the VS Code Live Server extension.
