@@ -1,12 +1,12 @@
-const properties = ['sessionId', 'version', 'kind', 'topic', 'placeLabel', 'description', 'context', 'locationStatus', 'locationSource', 'precision', 'createdAt', 'updatedAt', 'createdPhase', 'revisionPhase', 'reviewEnteredAt', 'fixture'];
+const properties = ['sessionId', 'version', 'kind', 'topic', 'placeLabel', 'description', 'context', 'locationStatus', 'locationSource', 'precision', 'createdAt', 'updatedAt', 'createdPhase', 'revisionPhase', 'reviewEnteredAt'];
 
 export function exportGeoJSON(contributions) {
   return {
     type: 'FeatureCollection',
-    name: 'Community safety practice contributions',
+    name: 'Community safety mapping contributions',
     demo: true,
     exportedAt: new Date().toISOString(),
-    limitations: 'Fictional examples and practice input, not representative community findings. All available sessions are included, regardless of view filters. Descriptions without a confirmed point have null geometry. Answers, response comments, and participant credentials are omitted.',
+    limitations: 'Practice input, not representative community findings. All available sessions are included, regardless of view filters. Descriptions without a confirmed point have null geometry. Answers, response comments, and participant credentials are omitted.',
     features: contributions.map((pin) => ({
       type: 'Feature',
       id: pin.id,

@@ -1,18 +1,17 @@
 import { isPhiladelphiaPoint } from './geography.js';
 
 export const KINDS = { concern: 'Safety concern', asset: 'Community asset', idea: 'Improvement idea' };
-export const TOPICS = { walking: 'Walking & crossings', lighting: 'Lighting & visibility', gathering: 'Gathering & support', public_space: 'Public spaces', violence: 'Violence & conflict', other: 'Other / not sure' };
+export const TOPICS = { walking: 'Walking & crossings', lighting: 'Lighting & visibility', gathering: 'Gathering & support', public_space: 'Public spaces', violence: 'Violence & conflict', other: 'Other or not given' };
 export function contributionPrompt(kind) {
   const prompts = {
     concern: { label: 'Describe your safety concern or experience (required)', help: 'What makes safety harder at this place? Describe your experience and any conditions that matter.' },
     asset: { label: 'Describe what makes this place helpful (required)', help: 'How does this place support safety, connection, or access to help? Describe what you value about it.' },
-    idea: { label: 'Describe your improvement idea (required)', help: 'What would you like to change at this place, and how could it help? Saving an idea does not promise action or funding.' },
+    idea: { label: 'Describe your improvement idea (required)', help: 'What would you like to change here, and how would it help? Sharing an idea doesn’t mean anyone has agreed to act on it.' },
   };
-  return Object.hasOwn(prompts, kind) ? prompts[kind] : { label: 'Describe one experience or idea (required)', help: 'What affects safety here? Describe a concern, a community asset, or an improvement.' };
+  return Object.hasOwn(prompts, kind) ? prompts[kind] : { label: 'Tell us about this place (required)', help: 'Choose a type above for a more specific prompt. What affects safety here?' };
 }
 export const SESSIONS = [
-  { id: 'practice-current', title: 'Community safety practice session', date: '2026-11-08', accepting: true, prompt: 'Describe a safety concern, a community asset, or an improvement. When does it affect safety?', protocol: 'independent-then-review-v1' },
-  { id: 'example-earlier', title: 'Earlier illustrative session', date: '2026-10-14', accepting: false, prompt: 'Illustrative accounts for practicing review.', protocol: 'illustrative-v1' },
+  { id: 'practice-current', title: 'Community safety mapping session', date: '2026-11-08', accepting: true, prompt: 'Describe a safety concern, a community asset, or an improvement. When does it affect safety?', protocol: 'independent-then-review-v1' },
 ];
 export const PLACES = [
   { label: 'Clark Park, West Philadelphia', coordinates: [-75.2095, 39.9495] },
@@ -24,13 +23,6 @@ export const PLACES = [
   { label: 'Malcolm X Park, West Philadelphia', coordinates: [-75.2211, 39.9510] },
   { label: 'Cobbs Creek Park, Walnut Street entrance', coordinates: [-75.2475, 39.9571] },
 ];
-const example = (id, kind, topic, place, description, context) => ({ id, sessionId: 'example-earlier', version: 1, kind, topic, placeLabel: place.label, geometry: { type: 'Point', coordinates: place.coordinates }, precision: 'approximate', locationStatus: 'placed', locationSource: 'illustrative-place', description, context, createdAt: '2026-10-14T15:00:00Z', updatedAt: '2026-10-14T15:00:00Z', demo: true, fixture: true });
-export const EXAMPLES = [
-  example('example-crossing', 'concern', 'walking', PLACES[1], 'I sometimes need more time to cross this intersection when walking with someone who moves slowly.', 'Afternoon'),
-  example('example-gathering', 'asset', 'gathering', PLACES[0], 'A familiar outdoor gathering place helps me feel connected to neighbors.', 'During the day'),
-  example('example-lighting', 'concern', 'lighting', PLACES[2], 'The walking route can be difficult to see after dark. My experience may differ from someone using it in daylight.', 'After dark'),
-  example('example-support', 'idea', 'violence', PLACES[3], 'I would like to discuss a clearly marked place to find information about community conflict support.', ''),
-];
 export class ValidationError extends Error {
   constructor(errors) { super('Please check the highlighted fields.'); this.errors = errors; }
 }
@@ -39,7 +31,7 @@ export function validateContribution(raw) {
   const errors = {};
   const value = { kind: raw.kind, topic: raw.topic || 'other', placeLabel: cleanText(raw.placeLabel, 140), description: cleanText(raw.description, 800), context: cleanText(raw.context, 120), precision: raw.precision === 'approximate' ? 'approximate' : 'point', geometry: raw.geometry ?? null, locationSource: ['map', 'catalog', 'geocoder', 'coordinates', 'description'].includes(raw.locationSource) ? raw.locationSource : 'description', locationStatus: raw.geometry ? 'placed' : 'unconfirmed', demo: true };
   if (!Object.hasOwn(KINDS, value.kind)) errors.kind = 'Choose a contribution type.';
-  if (!Object.hasOwn(TOPICS, value.topic)) errors.topic = 'Choose a topic or Other / not sure.';
+  if (!Object.hasOwn(TOPICS, value.topic)) errors.topic = 'Choose a topic from the list.';
   if (!value.placeLabel || value.placeLabel.length > 140) errors.placeLabel = 'Describe the place in 1–140 characters.';
   if (!value.description || value.description.length > 800) errors.description = 'Describe one experience or idea in 1–800 characters.';
   if (value.context.length > 120) errors.context = 'Keep the time/context note to 120 characters.';
@@ -58,7 +50,7 @@ export function validateContribution(raw) {
 export function responseQuestion(kind) {
   return kind === 'idea'
     ? { id: 'support-v1', text: 'Do you support this specific improvement idea?', options: { similar: 'I support this idea', different: 'I do not support this idea', unsure: 'I need more information / am not sure' } }
-    : { id: 'experience-v1', text: 'How does this account compare with your experience of this place?', options: { similar: 'My experience is similar', different: 'My experience is different', unsure: 'I am not familiar enough to say' } };
+    : { id: 'experience-v1', text: 'How does this compare with your experience of this place?', options: { similar: 'My experience is similar', different: 'My experience is different', unsure: 'I am not familiar enough to say' } };
 }
 export function validateResponse(raw, kind) {
   const question = responseQuestion(kind);

@@ -23,7 +23,7 @@ export function describeContributionView(pins, available) {
     if (!pin.geometry) described += 1;
   }
   const count = (value, label) => `${value} ${label}${value === 1 ? '' : 's'}`;
-  return `Showing ${pins.length} of ${available} available ${available === 1 ? 'account' : 'accounts'}: ${count(counts.concern, 'safety concern')}, ${count(counts.asset, 'community asset')}, ${count(counts.idea, 'improvement idea')}. ${described} described without a point. Accounts are not counts of people.`;
+  return `Showing ${pins.length} of ${available} ${available === 1 ? 'place' : 'places'}: ${count(counts.concern, 'safety concern')}, ${count(counts.asset, 'community asset')}, ${count(counts.idea, 'improvement idea')}${described ? `. ${described} without a pin` : ''}.`;
 }
 
 export function summarizeContributionView(pins) {
@@ -31,13 +31,12 @@ export function summarizeContributionView(pins) {
     total: pins.length,
     kinds: Object.fromEntries(Object.keys(KINDS).map((key) => [key, 0])),
     topics: Object.fromEntries(Object.keys(TOPICS).map((key) => [key, 0])),
-    mapped: 0, described: 0, examples: 0, withContext: 0,
+    mapped: 0, described: 0, withContext: 0,
   };
   for (const pin of pins) {
     if (Object.hasOwn(summary.kinds, pin.kind)) summary.kinds[pin.kind] += 1;
     if (Object.hasOwn(summary.topics, pin.topic)) summary.topics[pin.topic] += 1;
     if (pin.geometry) summary.mapped += 1; else summary.described += 1;
-    if (pin.fixture) summary.examples += 1;
     if (pin.context?.trim()) summary.withContext += 1;
   }
   return summary;

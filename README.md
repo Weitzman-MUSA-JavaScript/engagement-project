@@ -10,9 +10,9 @@ Community safety mapping is a participatory map for a facilitated neighborhood s
 
 ## What participants can do
 
-1. **Start or resume.** Each participant gets a practice identity with a return code, so they can come back later on the same or another device.
+1. **Start or resume.** Each participant gets an anonymous identity with a return code, so they can come back later on the same or another device.
 2. **Add a place.** Search for a Philadelphia address, intersection or landmark, click the map, enter coordinates, or describe a place in words without placing a pin. Choose whether it is a concern, an asset or an idea, add a topic and optional time context, and save. A confirmation receipt shows what was saved.
-3. **Review earlier input.** After contributing independently, participants move to review, where they can filter other contributions by session, topic, type, text or location and answer structured questions about each one.
+3. **See what others shared.** After contributing independently, participants open everyone's places on the map, colored by type over the persistently elevated tracts, filter them by topic, type, text or location, and answer structured questions about each one.
 4. **Group review.** A facilitator can step through contributions one at a time on an aerial basemap and export contributions as CSV, JSON or GeoJSON for follow-up.
 
 Contributions can be edited or withdrawn, and each saved version is kept. Counts describe the records that were submitted. They don't measure how common a problem is or establish neighborhood-wide agreement.
@@ -31,7 +31,8 @@ Contributions can be edited or withdrawn, and each saved version is kept. Counts
 - Aerial imagery for group review: [PEMA 2021–2023 imagery via PASDA](https://imagery.pasda.psu.edu/arcgis/rest/services/PEMAImagery2021_2023cache/MapServer)
 - City boundary for display and point checks: [Philadelphia City Limits, OpenDataPhilly](https://opendataphilly.org/datasets/city-limits/)
 - Address and intersection lookup: [City of Philadelphia geocoder](https://citygeo-geocoder-pub.databridge.phila.gov/arcgis/rest/services/Geocoders/Philly_Composite_Locator/GeocodeServer)
-- Contributions and responses: submitted by participants through this site and stored in Cloud Firestore. The example contributions included during development are fictional.
+- Persistently elevated census tracts (map layer): tracts whose shooting-victim rate was above the fixed 2015–2019 upper-quartile benchmark in both 2020–2022 and 2023–2025, from the Project 1 analysis of [City of Philadelphia shooting victims (OpenDataPhilly)](https://opendataphilly.org/datasets/shooting-victims/) and 2020–2024 ACS population. Dissolved and simplified for display in `site/public/js/elevated-tracts.js`.
+- Contributions and responses: submitted by participants through this site and stored in Cloud Firestore.
 
 The map and footer credit these sources in the interface.
 
