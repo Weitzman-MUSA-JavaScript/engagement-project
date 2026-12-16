@@ -11,7 +11,7 @@ import {
 import { loadBudget } from './js/budget.js';
 import { renderPie, renderPieCarousel } from './js/charts.js';
 import { formatMoney, formatPct, formatPct1, formatSignedPoints } from './js/format.js';
-import { averageGuesses, loadGuesses, loadMyGuess, saveGuess, usingFirestore } from './js/store.js';
+import { averageGuesses, loadGuesses, loadMyGuess, saveGuess, startAnalytics, usingFirestore } from './js/store.js';
 
 const state = {
   budget: null,
@@ -473,3 +473,4 @@ async function init() {
 }
 
 init();
+startAnalytics();

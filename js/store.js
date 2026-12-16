@@ -10,17 +10,43 @@ const MY_GUESS_KEY = 'philly-budget-my-guess-v8';
 
 export const usingFirestore = Boolean(firebaseConfig.apiKey) && !firebaseConfig.apiKey.startsWith('YOUR_');
 
+// Firebase is loaded from Google's CDN (no build step needed), only when used.
+const FIREBASE_BASE = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`;
+
+// One Firebase app, shared by Firestore and Analytics.
+let appPromise;
+function firebaseApp() {
+  if (!appPromise) {
+    appPromise = import(`${FIREBASE_BASE}/firebase-app.js`)
+      .then(({ initializeApp }) => initializeApp(firebaseConfig));
+  }
+  return appPromise;
+}
+
 let firestorePromise;
 function firestore() {
   if (!firestorePromise) {
     firestorePromise = (async () => {
-      const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`;
-      const { initializeApp } = await import(`${base}/firebase-app.js`);
-      const fs = await import(`${base}/firebase-firestore.js`);
-      return { db: fs.getFirestore(initializeApp(firebaseConfig)), fs };
+      const app = await firebaseApp();
+      const fs = await import(`${FIREBASE_BASE}/firebase-firestore.js`);
+      return { db: fs.getFirestore(app), fs };
     })();
   }
   return firestorePromise;
+}
+
+// Google Analytics for Firebase (page views and visits), if the config has a
+// measurementId. Never blocks the page: if it can't load (e.g. an ad
+// blocker), the tool works the same without it.
+export async function startAnalytics() {
+  if (!usingFirestore || !firebaseConfig.measurementId) return;
+  try {
+    const app = await firebaseApp();
+    const { getAnalytics, isSupported } = await import(`${FIREBASE_BASE}/firebase-analytics.js`);
+    if (await isSupported()) getAnalytics(app);
+  } catch (err) {
+    console.warn('Analytics did not load:', err);
+  }
 }
 
 function readDemo() {
