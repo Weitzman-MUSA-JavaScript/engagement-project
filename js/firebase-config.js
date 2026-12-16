@@ -3,10 +3,11 @@
 // what protect the data. Until apiKey is filled in, the app runs in demo mode
 // and stores guesses only in the current browser's localStorage.
 export const firebaseConfig = {
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT.firebaseapp.com',
-  projectId: 'YOUR_PROJECT',
-  storageBucket: 'YOUR_PROJECT.appspot.com',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID',
+    apiKey: "AIzaSyDoKZ4719wRZ9y2ypzVeGb8K_4LlhwLQm0",
+    authDomain: "philadelphia-genfund-guesser.firebaseapp.com",
+    projectId: "philadelphia-genfund-guesser",
+    storageBucket: "philadelphia-genfund-guesser.firebasestorage.app",
+    messagingSenderId: "63788394024",
+    appId: "1:63788394024:web:4f97ece08d53f51eaff71d",
+    measurementId: "G-L7YP69E42M"
 };

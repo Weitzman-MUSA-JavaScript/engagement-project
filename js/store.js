@@ -4,8 +4,6 @@ import { CATEGORY_IDS } from './categories.js';
 const FIREBASE_VERSION = '10.12.2';
 const COLLECTION = 'guesses';
 const FISCAL_YEAR = 'FY2027';
-// Bump when the category list changes, so guesses made with a different set of
-// categories are never averaged together.
 const CATEGORIES_VERSION = 8;
 const DEMO_KEY = 'philly-budget-demo-guesses-v8';
 const MY_GUESS_KEY = 'philly-budget-my-guess-v8';

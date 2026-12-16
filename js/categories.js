@@ -1,9 +1,3 @@
-// The budget categories a participant guesses at, organized into groups.
-// Every General Fund line item in data/budget-fy2027.json is tagged with one category id.
-//
-// Each category has its own muted color (--cat-<id> in index.css), and each
-// group is one color family (greens, blues, roses, browns, ochres). Groups are
-// the headings on the input form.
 export const GROUPS = [
   { id: 'people', name: 'People & neighborhoods' },
   { id: 'safety', name: 'Public safety' },
@@ -12,10 +6,9 @@ export const GROUPS = [
   { id: 'fixed', name: 'Fixed costs' },
 ];
 
-// Order matters: it is the input order and the order of slices around the pies.
 // The colors in index.css were chosen for this order, so that neighboring
 // slices (including last next to first) stay easy to tell apart, also for
-// colorblind readers. Reordering means re-checking them.
+// colorblind readers. 
 export const CATEGORIES = [
     // City services
   { id: 'sanitation', group: 'services', name: 'Sanitation', description: 'Trash and recycling collection' },
@@ -50,7 +43,7 @@ export function swatchBackground(category) {
   return `var(--cat-${category.id})`;
 }
 
-// The three data sets compared on the results page, in the order they are drawn.
+// The three data sets compared on the results page
 export const SERIES = {
   guess: 'Your guess',
   average: 'Average guess',

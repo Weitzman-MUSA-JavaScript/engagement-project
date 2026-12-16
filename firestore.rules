@@ -1,5 +1,7 @@
 rules_version = '2';
 
+// Security rules: anyone may read guesses or add a valid one; nobody may edit or delete them.
+//
 // Deploy with: firebase deploy --only firestore:rules
 // (or paste into Firebase console → Firestore Database → Rules)
 service cloud.firestore {
@@ -9,7 +11,7 @@ service cloud.firestore {
       allow read: if true;
 
       // Anyone can add a guess, but only in the exact shape the app sends:
-      // the 29 categories in js/categories.js, each 0-100, summing to 100.
+      // the 19 categories in js/categories.js, each 0-100, summing to 100.
       allow create: if isValidGuess(request.resource.data);
 
       // Submitted guesses can never be changed or removed from the browser.
