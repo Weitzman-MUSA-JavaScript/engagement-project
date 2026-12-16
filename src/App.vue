@@ -249,6 +249,7 @@ function postUpdate(path, data) {
             <span role="status">{{ filtered.length }} {{ filtered.length === 1 ? 'report' : 'reports' }}</span>
             <button v-if="filters.category || filters.search || filters.status" @click="navigate(view)">Clear filters</button>
             <span v-else>Newest first</span>
+            <button @click="about.showModal()">Sources</button>
           </div>
         </div>
         <p v-if="success" class="notice" role="status">{{ success }}</p>
@@ -261,10 +262,6 @@ function postUpdate(path, data) {
       :photo="selected?.photo || reportPhoto" @select="selectReport" @locate="startReport" />
     <button v-if="mobileMap" class="toggle return" @click="mobileMap = false">Show list ({{ filtered.length }})</button>
   </main>
-  <footer>
-    <span>Accra · {{ storageLabel }} · No reports sent to the assembly</span>
-    <button @click="about.showModal()">About &amp; sources</button>
-  </footer>
   <p v-if="loadError" class="load-error" role="alert">{{ loadError }} <button @click="loadData">Retry</button></p>
   <AuthPanel v-if="authOpen" @close="authOpen = false" />
   <dialog ref="about" aria-labelledby="about-title">

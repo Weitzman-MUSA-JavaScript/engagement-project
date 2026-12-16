@@ -45,11 +45,6 @@ button {
   min-height: 40px;
 }
 
-footer button {
-  font-size: 13px;
-  color: var(--green);
-}
-
 header button {
   padding: 0 14px;
   font-size: 15px;
@@ -111,7 +106,7 @@ h3 {
   font-size: 18px;
 }
 
-header, nav, footer, .spread, .row-meta, .legend, .legend span {
+header, nav, .spread, .row-meta, .legend, .legend span {
   display: flex;
   align-items: center;
 }
@@ -199,7 +194,7 @@ aside:focus {
   padding: 27px 25px 0;
 }
 
-.spread, footer {
+.spread {
   justify-content: space-between;
   gap: 10px;
 }
@@ -499,13 +494,6 @@ input::placeholder, textarea::placeholder {
   top: 85px;
   right: 10px;
   z-index: 4;
-}
-
-footer {
-  border-top: 1px solid var(--line);
-  padding: 0 24px;
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .toggle {
@@ -835,15 +823,6 @@ dialog > * + * {
     font-size: 16px;
   }
 
-  footer {
-    padding: 0 10px;
-    font-size: 11px;
-  }
-
-  footer button {
-    font-size: 12px;
-    white-space: nowrap;
-  }
 }
 
 @media (width <= 825px), (pointer: coarse) {
@@ -897,7 +876,7 @@ dialog > * + * {
     flex-basis: 185px;
   }
 
-  .writing-report, .split-view + footer {
+  .writing-report {
     display: none;
   }
 }

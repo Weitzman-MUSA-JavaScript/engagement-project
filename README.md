@@ -146,7 +146,7 @@ mise exec -- npm ci
 mise exec -- npm run dev
 ```
 
-Open the Local URL printed by Vite. The footer and report confirmation show where submissions go. **Browser only** stores changes in this browser, **Local emulator** uses the Firebase emulator, and **Cloud Firestore** uses the configured Firebase project. Only the last option writes to the Firebase console.
+Open the Local URL printed by Vite. The report confirmation shows where submissions go. **Browser only** stores changes in this browser, **Local emulator** uses the Firebase emulator, and **Cloud Firestore** uses the configured Firebase project. Only the last option writes to the Firebase console.
 
 With no Firebase settings, choose **Sign in** to try either simulated role in the browser. Browser storage is limited, especially with photos. Use fictional data.
 
@@ -199,7 +199,7 @@ mise exec -- npm run preview
 1. Publish [firestore.rules](firestore.rules) in the [Firebase console](https://console.firebase.google.com/project/assembly-connect-208c0/firestore/rules) before using the new photo format. The Pages workflow only deploys the website. Refresh any open app tabs after updating the rules and site.
 2. Under [Actions variables](https://github.com/Freddie999/engagement-project/settings/variables/actions), add three repository variables. Copy `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_API_KEY` and `VITE_FIREBASE_APP_ID` from your working `.env.local`. Leave that file out of Git. Without the project ID the app runs in browser-only mode.
 3. In [Pages settings](https://github.com/Freddie999/engagement-project/settings/pages), choose **GitHub Actions** as the source. Push the app and workflow to `main`. Check [Actions](https://github.com/Freddie999/engagement-project/actions) for a successful build and deployment.
-4. Open [Assembly Connect](https://freddie999.github.io/engagement-project/) on a phone. Confirm **Cloud Firestore** appears in the footer. Submit a fictional report with a photo and open it in a second browser. Verify that the photo and reviewer updates appear.
+4. Open [Assembly Connect](https://freddie999.github.io/engagement-project/) on a phone. Submit a fictional report with a photo and check that the confirmation says **Cloud Firestore**. Open the report in a second browser and verify that the photo and reviewer updates appear.
 
 Local checks covered Chrome at widths from 320 to 1360 pixels, keyboard navigation, axe scans, denied geolocation, invalid and optional photos, a failed save and retry, and reload persistence. Two emulator sessions exercised support, following, observations and reviewer updates. Direct resident writes to reviewer roles, status and reviews were denied.
 
