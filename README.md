@@ -19,6 +19,7 @@ Because Portland's mandatory urban growth boundaries (UGB) limit suburban sprawl
 * **Reference Data:** Abandoned/vacant buildings from [Overpass Turbo / OpenStreetMap](https://overpass-turbo.eu/); zoning, land use, boundaries, transit, and parks from the [Portland OpenData Portal](https://gis-pdx.opendata.arcgis.com/).
 * **Contributed Data:** Stored as GeoJSON features containing submitted ideas, tags, comments, upvote counts, and top-ranked responses.
 * **Stack:** MapLibre GL JS, Vanilla JS, Cloud Firestore.
+* **AI:** This project was done with the assistance of Google Antigravity
 
 ## Future Work
 * Link reuse idea popups directly to corresponding zones on [Portland's Zoning Map](https://www.portlandmaps.com/bps/zoning/#/map/).
