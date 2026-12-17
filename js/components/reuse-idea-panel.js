@@ -1,22 +1,14 @@
 /**
- * Reuse Idea Content Panel Component (Bottom Sheet on Mobile, Side Panel on Desktop)
+ * Reuse Idea Panel Component
  *
- * Displays:
- * 1. Selected Reuse Idea Details & "Support This Idea (+1)" Endorsement Button
- * 2. New Reuse Idea Submission Form
+ * Computes spatial context for a clicked abandoned/vacant building (status,
+ * neighborhood, zoning, nearest park, opportunity zone, completeness score, SIA)
+ * and renders the adaptive reuse idea submission form.
  */
 
 import { reuseCategories } from '../config.js';
 import { Backend } from '../backend.js';
 import { BuildingAnalysis } from './vacant-buildings.js';
-
-/**
- * Tasks
- * 1. Load in zoning, scoring, parks, and opportunity zone layers
- * 2. Calculate distance to nearest park
- * 3. Figure out if the location is in an opportunity zone, type of zoning, and score
- * 4. Display the results in the panel --> update panel
- */
 
 /**
  * Initialize and display location information for the selected point

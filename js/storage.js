@@ -1,3 +1,10 @@
+/**
+ * Client-Side Persistence (`localStorage`)
+ *
+ * Stores user-specific preferences and per-idea vote state (`upvote` / `downvote`)
+ * so each user's votes persist across page reloads.
+ */
+
 const STORAGE_KEYS = {
   AUTHOR: 'author',
   FILTER: 'filter',

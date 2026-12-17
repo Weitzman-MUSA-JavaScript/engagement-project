@@ -1,3 +1,11 @@
+/**
+ * Neighborhood Search & Boundary Overlay Component
+ *
+ * Loads Portland neighborhood GeoJSON boundaries, powers the `#search-neighborhood`
+ * autocomplete/dropdown selector, flies the map to the chosen neighborhood, and
+ * renders/clears its polygon boundary on the map.
+ */
+
 import { dataSources, instanceSettings, fetchJsonSafe } from '../config.js';
 
 const NEIGHBORHOODS_URL = dataSources.neighborhoods;

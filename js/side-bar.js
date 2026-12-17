@@ -1,3 +1,11 @@
+/**
+ * Left Sidebar Trending Ideas Component
+ *
+ * Renders submitted adaptive reuse ideas in `#property-list-items` with
+ * category filtering, Reddit-style upvote/downvote controls, and click-to-fly
+ * selection on the map.
+ */
+
 import { reuseCategories } from './config.js';
 import { Backend } from './backend.js';
 import { UserStorage } from './storage.js';

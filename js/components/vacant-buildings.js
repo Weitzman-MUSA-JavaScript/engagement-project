@@ -1,3 +1,11 @@
+/**
+ * Vacant & Abandoned Buildings Search and Spatial Analysis
+ *
+ * Loads vacant/abandoned building features for `#search-address` autocomplete
+ * and provides `BuildingAnalysis` Turf.js spatial lookup methods (neighborhood,
+ * zoning, nearest park distance, opportunity zone, neighborhood score, and SIA).
+ */
+
 import { dataSources, instanceSettings, fetchJsonSafe } from '../config.js';
 import { getNeighborhoods } from './neighborhoods.js';
 import * as turf from 'https://cdn.jsdelivr.net/npm/@turf/turf@7/+esm';
@@ -97,7 +105,6 @@ async function getBuildings(url = PROPERTY_URL) {
  */
 async function buildingSelect(map) {
   const input = document.querySelector('#search-address');
-  const resetButton = document.querySelector('#address-clear');
   const suggestionsList = document.querySelector('#address-suggestions');
 
   if (!input || !suggestionsList) return;

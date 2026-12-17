@@ -1,7 +1,11 @@
 /**
  * Main Application Entry Point
- * - Backend Service (localStorage in starter / Firestore in final)
+ *
+ * Bootstraps the application on DOMContentLoaded: applies instance settings,
+ * initializes the map, search selectors, content panel, sidebar ideas list,
+ * Firestore backend, and the floating new-property button.
  */
+
 import { instanceSettings, reuseTypes } from './config.js';
 import { Backend } from './backend.js';
 import { initMap } from './map.js';

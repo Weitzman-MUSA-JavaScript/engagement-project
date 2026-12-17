@@ -2,7 +2,7 @@
  * Portland, OR Adaptive Reuse - Configuration
  *
  * Central settings for map camera, basemap styles, GeoJSON data sources,
- * and adaptive reuse property filters.
+ * adaptive reuse categories, property filter types, and Firebase config.
  */
 
 export const instanceSettings = {

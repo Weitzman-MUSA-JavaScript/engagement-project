@@ -1,3 +1,10 @@
+/**
+ * New Abandoned/Vacant Property Panel Component
+ *
+ * Prompts the user to select a map location if none is chosen yet, renders the
+ * new-property submission form, and persists new property reports to Firestore.
+ */
+
 import { Backend } from '../backend.js';
 import { propertyTypes } from '../config.js';
 

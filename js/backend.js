@@ -1,14 +1,8 @@
 /**
- * Backend Service - Completed Version (app_final/)
+ * Firestore Backend Service
  *
- * Persists all vibe observations and endorsements to Google Cloud Firestore!
- *
- * Demonstrates:
- * 1. Initializing Firebase & Firestore (initializeApp, getFirestore)
- * 2. Writing documents to a collection (addDoc, collection)
- * 3. Server-side query filtering (query, where)
- * 4. Real-time push subscriptions (onSnapshot)
- * 5. Atomic document field increments (doc, updateDoc, increment)
+ * Maintains new property submissions (`newProperties`), per-building reuse ideas
+ * (`reuseIdeas/{buildingId}/ideas/{ideaId}`), and vote counts stored in Google Cloud Firestore.
  */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js';
 import {

@@ -1,3 +1,11 @@
+/**
+ * Content Panel Controller
+ *
+ * Manages the right-side overlay panel (`#content-panel`), switching between
+ * property reuse details, the new-property alert form, and post-submission
+ * thank-you messages.
+ */
+
 import { initPropertyInfo } from './reuse-idea-panel.js';
 import { initAlertForm } from './new-property-panel.js';
 

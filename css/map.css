@@ -1,3 +1,6 @@
+/* Styling for elements in map-container and submission panels
+Mostly coded by Google AntiGravity */
+
 .map-container {
   position: relative;
   width: 100%;
@@ -344,7 +347,7 @@
   box-shadow: var(--shadow-md, 0 6px 18px rgb(0 0 0 / 18%));
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .search-container {
     max-width: none;
   }

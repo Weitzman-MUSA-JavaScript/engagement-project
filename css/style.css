@@ -1,3 +1,6 @@
+/* Styling for elements in left side bar and title
+Mostly coded by Google AntiGravity */
+
 :root {
   --font-serif: "Merriweather", georgia, serif;
   --font-sans: "Raleway", system-ui, -apple-system, sans-serif;
@@ -354,13 +357,13 @@ body {
 }
 
 /* Responsive Tablet / Mobile Layout */
-@media (max-width: 1024px) {
+@media (width <= 1024px) {
   .viewport-main {
     grid-template-columns: 20rem 1fr;
   }
 }
 
-@media (max-width: 820px) {
+@media (width <= 820px) {
   .app-header {
     height: auto;
     padding: 0.75rem 1rem;

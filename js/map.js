@@ -1,3 +1,10 @@
+/**
+ * Map Controller
+ *
+ * Initializes the MapLibre GL JS map, basemap/satellite overlays, vacant building
+ * layer, selection/new-property markers, hover popups, and map click/event handlers.
+ */
+
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs';
 import { dataSources, instanceSettings } from './config.js';
 import { deriveStatus } from './components/vacant-buildings.js';
