@@ -20,6 +20,8 @@ const UNIT_TYPES = {
 
 // Where the rent information goes
 let panelBodyElement = null;
+// Starts empty and fills with saved rents from Firestore
+let savedRents = [];
 
 // Find which neighborhood the point is in (Week 11 bikeshare)
 function findNeighborhood(point, hoods) {
@@ -84,6 +86,38 @@ function showRentForm(events, project, hoods) {
   const projectName = p.project_name || 'Unnamed Project';
   // finding project neighborhood (w3eek 11 example)
   const neighborhood = findNeighborhood(project, hoods);
+
+  // From Week 11 bikeshare. Get the saved rents for the project I clicked.
+  const projectRents = savedRents.filter(rent => {
+    return rent.projectId === p.objectid;
+  });
+
+  // Like the Nearby Stations box in Week 11. Show the saved rents or say there aren't any yet.
+  let savedRentsHtml = '';
+  if (projectRents.length > 0) {
+    savedRentsHtml += `
+      <div class="info-section">
+        <h3>Saved Rents</h3>
+    `;
+
+    projectRents.forEach((rent) => {
+      savedRentsHtml += `
+        <div class="rent-item">
+          <span class="rent-client">${rent.client}</span>
+          <span class="rent-date">${rent.rentDate}</span>
+        </div>
+      `;
+    });
+
+    savedRentsHtml += `</div>`;
+  } else {
+    savedRentsHtml += `
+      <div class="info-section">
+        <h3>Saved Rents</h3>
+        <p>No rents saved for this project yet.</p>
+      </div>
+    `;
+  }
 
   // making the form now, one row for each bedroom type
   // adapting from week 9 vibe-panel
@@ -281,6 +315,12 @@ function initRentForm(el, hoods, events) {
   events.addEventListener('project-selected', (e) => {
     showRentForm(events, e.detail.project, hoods);
   });
+
+  // Put the new rents here leave it empty if nothing comes in
+  events.addEventListener('rents-updated', (e) => {
+    savedRents = e.detail?.rents || [];
+  });
+
   // Show the thank-you when the save succeeds
   events.addEventListener('save-rent:success', (e) => {
     showThankYou(e.detail?.rent);
