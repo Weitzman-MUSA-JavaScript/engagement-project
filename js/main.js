@@ -2,11 +2,13 @@
  * Main Application Entry Point
  * - Backend Service (localStorage in starter / Firestore in final)
  */
-import { instanceSettings, propertyTypes } from './config.js';
+import { instanceSettings, reuseTypes } from './config.js';
+import { Backend } from './backend.js';
 import { initMap } from './map.js';
 import { initContentPanel } from './components/content-panel.js';
 import { neighborhoodSelect } from './components/neighborhoods.js';
-import { propertySelect } from './components/properties.js';
+import { buildingSelect } from './components/vacant-buildings.js';
+import { initIdeasSidebar } from './side-bar.js';
 
 function applyInstanceSettings() {
   if (instanceSettings.instanceTitle) {
@@ -20,17 +22,17 @@ function applyInstanceSettings() {
     if (taglineEl) taglineEl.textContent = instanceSettings.instanceTagline;
   }
 
-  const propertyTypeSelect = document.querySelector('#property-type');
-  if (propertyTypeSelect) {
-    if (propertyTypeSelect.options.length <= 1 && propertyTypes.length > 0) {
-      for (const type of propertyTypes) {
+  const reuseTypeselect = document.querySelector('#property-type');
+  if (reuseTypeselect) {
+    if (reuseTypeselect.options.length <= 1 && reuseTypes.length > 0) {
+      for (const type of reuseTypes) {
         const option = document.createElement('option');
         option.value = type;
         option.textContent = type;
-        propertyTypeSelect.appendChild(option);
+        reuseTypeselect.appendChild(option);
       }
     }
-    propertyTypeSelect.value = instanceSettings.defaultPropertyType;
+    reuseTypeselect.value = instanceSettings.defaultPropertyType;
   }
 }
 
@@ -42,14 +44,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const map = initMap(mapEl, events);
 
   neighborhoodSelect(map);
-  propertySelect(map, events);
+  buildingSelect(map, events);
 
   const contentPanelElement = document.querySelector('#content-panel');
   initContentPanel(events, contentPanelElement);
 
-  const alertPropertyBtn = document.querySelector('#alert-property');
-  alertPropertyBtn?.addEventListener('click', (evt) => {
-    evt.preventDefault();
-    events.dispatchEvent(new CustomEvent('show-suggestion-form'));
-  });
+  initIdeasSidebar(events, map);
+
+  Backend.init(events);
 });
