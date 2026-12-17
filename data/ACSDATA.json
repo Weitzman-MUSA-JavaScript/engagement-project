@@ -1,0 +1,3136 @@
+{
+  "42101000100": {
+    "median_household_income": null,
+    "poverty_rate": 4.4,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101000101",
+      "42101000102"
+    ]
+  },
+  "42101000200": {
+    "median_household_income": 102670,
+    "poverty_rate": 23.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101000200"
+    ]
+  },
+  "42101000300": {
+    "median_household_income": 102104,
+    "poverty_rate": 4.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101000300"
+    ]
+  },
+  "42101000401": {
+    "median_household_income": 92182,
+    "poverty_rate": 16.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101000401"
+    ]
+  },
+  "42101000402": {
+    "median_household_income": null,
+    "poverty_rate": 6.7,
+    "match": "split",
+    "tracts_2020": [
+      "42101000403",
+      "42101000404"
+    ]
+  },
+  "42101000500": {
+    "median_household_income": 69677,
+    "poverty_rate": 15.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101000500"
+    ]
+  },
+  "42101000600": {
+    "median_household_income": 126033,
+    "poverty_rate": 9.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101000600"
+    ]
+  },
+  "42101000700": {
+    "median_household_income": null,
+    "poverty_rate": 10.5,
+    "match": "split",
+    "tracts_2020": [
+      "42101000701",
+      "42101000702"
+    ]
+  },
+  "42101000801": {
+    "median_household_income": 116250,
+    "poverty_rate": 6.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101000801"
+    ]
+  },
+  "42101000803": {
+    "median_household_income": 104268,
+    "poverty_rate": 11.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101000803"
+    ]
+  },
+  "42101000804": {
+    "median_household_income": null,
+    "poverty_rate": 9.9,
+    "match": "split",
+    "tracts_2020": [
+      "42101000805",
+      "42101000806"
+    ]
+  },
+  "42101000901": {
+    "median_household_income": 51662,
+    "poverty_rate": 26.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101000901"
+    ]
+  },
+  "42101000902": {
+    "median_household_income": 73529,
+    "poverty_rate": 20.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101000902"
+    ]
+  },
+  "42101001001": {
+    "median_household_income": 107458,
+    "poverty_rate": 8.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101001001"
+    ]
+  },
+  "42101001002": {
+    "median_household_income": 117270,
+    "poverty_rate": 9.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101001002"
+    ]
+  },
+  "42101001101": {
+    "median_household_income": 67628,
+    "poverty_rate": 12.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101001101"
+    ]
+  },
+  "42101001102": {
+    "median_household_income": 136161,
+    "poverty_rate": 3.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101001102"
+    ]
+  },
+  "42101001201": {
+    "median_household_income": 124877,
+    "poverty_rate": 8.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101001201"
+    ]
+  },
+  "42101001202": {
+    "median_household_income": null,
+    "poverty_rate": 9.1,
+    "match": "split",
+    "tracts_2020": [
+      "42101001203",
+      "42101001204"
+    ]
+  },
+  "42101001300": {
+    "median_household_income": null,
+    "poverty_rate": 6.6,
+    "match": "split",
+    "tracts_2020": [
+      "42101001301",
+      "42101001302"
+    ]
+  },
+  "42101001400": {
+    "median_household_income": 118939,
+    "poverty_rate": 13.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101001400"
+    ]
+  },
+  "42101001500": {
+    "median_household_income": 120764,
+    "poverty_rate": 9.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101001500"
+    ]
+  },
+  "42101001600": {
+    "median_household_income": 149375,
+    "poverty_rate": 7.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101001600"
+    ]
+  },
+  "42101001700": {
+    "median_household_income": null,
+    "poverty_rate": 2.4,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101001700",
+      "42101036600"
+    ]
+  },
+  "42101001800": {
+    "median_household_income": 121969,
+    "poverty_rate": 3.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101001800"
+    ]
+  },
+  "42101001900": {
+    "median_household_income": 145932,
+    "poverty_rate": 9.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101001900"
+    ]
+  },
+  "42101002000": {
+    "median_household_income": 103021,
+    "poverty_rate": 27.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101002000"
+    ]
+  },
+  "42101002100": {
+    "median_household_income": 132763,
+    "poverty_rate": 8.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101002100"
+    ]
+  },
+  "42101002200": {
+    "median_household_income": 80104,
+    "poverty_rate": 16.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101002200"
+    ]
+  },
+  "42101002300": {
+    "median_household_income": 112396,
+    "poverty_rate": 5.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101002300"
+    ]
+  },
+  "42101002400": {
+    "median_household_income": 74663,
+    "poverty_rate": 19.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101002400"
+    ]
+  },
+  "42101002500": {
+    "median_household_income": null,
+    "poverty_rate": 20.2,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101002500",
+      "42101036600"
+    ]
+  },
+  "42101002701": {
+    "median_household_income": 97642,
+    "poverty_rate": 26.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101002701"
+    ]
+  },
+  "42101002702": {
+    "median_household_income": 106196,
+    "poverty_rate": 4.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101002702"
+    ]
+  },
+  "42101002801": {
+    "median_household_income": 65208,
+    "poverty_rate": 29.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101002801"
+    ]
+  },
+  "42101002802": {
+    "median_household_income": 114500,
+    "poverty_rate": 21.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101002802"
+    ]
+  },
+  "42101002900": {
+    "median_household_income": 113558,
+    "poverty_rate": 9.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101002900"
+    ]
+  },
+  "42101003001": {
+    "median_household_income": 67212,
+    "poverty_rate": 23.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003001"
+    ]
+  },
+  "42101003002": {
+    "median_household_income": 80313,
+    "poverty_rate": 19.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003002"
+    ]
+  },
+  "42101003100": {
+    "median_household_income": 86376,
+    "poverty_rate": 13.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003100"
+    ]
+  },
+  "42101003200": {
+    "median_household_income": 84107,
+    "poverty_rate": 5.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003200"
+    ]
+  },
+  "42101003300": {
+    "median_household_income": 87125,
+    "poverty_rate": 18.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003300"
+    ]
+  },
+  "42101003600": {
+    "median_household_income": 36793,
+    "poverty_rate": 26.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003600"
+    ]
+  },
+  "42101003701": {
+    "median_household_income": 62206,
+    "poverty_rate": 27.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003701"
+    ]
+  },
+  "42101003702": {
+    "median_household_income": 47500,
+    "poverty_rate": 15.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003702"
+    ]
+  },
+  "42101003800": {
+    "median_household_income": 97306,
+    "poverty_rate": 9.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003800"
+    ]
+  },
+  "42101003901": {
+    "median_household_income": 61578,
+    "poverty_rate": 10.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003901"
+    ]
+  },
+  "42101003902": {
+    "median_household_income": 84020,
+    "poverty_rate": 17.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101003902"
+    ]
+  },
+  "42101004001": {
+    "median_household_income": 84446,
+    "poverty_rate": 22.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101004001"
+    ]
+  },
+  "42101004002": {
+    "median_household_income": 98447,
+    "poverty_rate": 6.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101004002"
+    ]
+  },
+  "42101004101": {
+    "median_household_income": 68598,
+    "poverty_rate": 9.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101004101"
+    ]
+  },
+  "42101004102": {
+    "median_household_income": null,
+    "poverty_rate": 25.6,
+    "match": "split",
+    "tracts_2020": [
+      "42101004103",
+      "42101004104"
+    ]
+  },
+  "42101004201": {
+    "median_household_income": null,
+    "poverty_rate": 9.7,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101004201",
+      "42101980702"
+    ]
+  },
+  "42101004202": {
+    "median_household_income": 79746,
+    "poverty_rate": 11.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101004202"
+    ]
+  },
+  "42101005000": {
+    "median_household_income": null,
+    "poverty_rate": null,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101989200"
+    ]
+  },
+  "42101005400": {
+    "median_household_income": 59195,
+    "poverty_rate": 26.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101005400"
+    ]
+  },
+  "42101005500": {
+    "median_household_income": 73586,
+    "poverty_rate": 17.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101005500"
+    ]
+  },
+  "42101005600": {
+    "median_household_income": 32411,
+    "poverty_rate": 36.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101005600"
+    ]
+  },
+  "42101006000": {
+    "median_household_income": null,
+    "poverty_rate": 22.2,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101006000",
+      "42101980901"
+    ]
+  },
+  "42101006100": {
+    "median_household_income": 54246,
+    "poverty_rate": 15.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101006100"
+    ]
+  },
+  "42101006200": {
+    "median_household_income": 48610,
+    "poverty_rate": 12.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101006200"
+    ]
+  },
+  "42101006300": {
+    "median_household_income": 29464,
+    "poverty_rate": 48.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101006300"
+    ]
+  },
+  "42101006400": {
+    "median_household_income": 40119,
+    "poverty_rate": 20.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101006400"
+    ]
+  },
+  "42101006500": {
+    "median_household_income": 43158,
+    "poverty_rate": 18.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101006500"
+    ]
+  },
+  "42101006600": {
+    "median_household_income": 25547,
+    "poverty_rate": 43.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101006600"
+    ]
+  },
+  "42101006700": {
+    "median_household_income": 37184,
+    "poverty_rate": 28.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101006700"
+    ]
+  },
+  "42101006900": {
+    "median_household_income": null,
+    "poverty_rate": 51.1,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101039100"
+    ]
+  },
+  "42101007000": {
+    "median_household_income": 39708,
+    "poverty_rate": 20.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101007000"
+    ]
+  },
+  "42101007101": {
+    "median_household_income": 41627,
+    "poverty_rate": 19.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101007101"
+    ]
+  },
+  "42101007102": {
+    "median_household_income": 36538,
+    "poverty_rate": 21.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101007102"
+    ]
+  },
+  "42101007200": {
+    "median_household_income": 42963,
+    "poverty_rate": 27.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101007200"
+    ]
+  },
+  "42101007300": {
+    "median_household_income": 64262,
+    "poverty_rate": 11.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101007300"
+    ]
+  },
+  "42101007400": {
+    "median_household_income": 27902,
+    "poverty_rate": 37.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101007400"
+    ]
+  },
+  "42101007700": {
+    "median_household_income": 48021,
+    "poverty_rate": 20.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101007700"
+    ]
+  },
+  "42101007800": {
+    "median_household_income": 64294,
+    "poverty_rate": 20.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101007800"
+    ]
+  },
+  "42101007900": {
+    "median_household_income": 79531,
+    "poverty_rate": 13.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101007900"
+    ]
+  },
+  "42101008000": {
+    "median_household_income": 63359,
+    "poverty_rate": 11.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008000"
+    ]
+  },
+  "42101008101": {
+    "median_household_income": 37356,
+    "poverty_rate": 34.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008101"
+    ]
+  },
+  "42101008102": {
+    "median_household_income": 49872,
+    "poverty_rate": 18.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008102"
+    ]
+  },
+  "42101008200": {
+    "median_household_income": 35741,
+    "poverty_rate": 31.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008200"
+    ]
+  },
+  "42101008301": {
+    "median_household_income": 32008,
+    "poverty_rate": 29.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008301"
+    ]
+  },
+  "42101008302": {
+    "median_household_income": 41376,
+    "poverty_rate": 29.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008302"
+    ]
+  },
+  "42101008400": {
+    "median_household_income": 56232,
+    "poverty_rate": 16.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008400"
+    ]
+  },
+  "42101008500": {
+    "median_household_income": 36551,
+    "poverty_rate": 25.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008500"
+    ]
+  },
+  "42101008601": {
+    "median_household_income": 73818,
+    "poverty_rate": 14.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008601"
+    ]
+  },
+  "42101008602": {
+    "median_household_income": 37167,
+    "poverty_rate": 18.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008602"
+    ]
+  },
+  "42101008701": {
+    "median_household_income": 62083,
+    "poverty_rate": 16.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008701"
+    ]
+  },
+  "42101008702": {
+    "median_household_income": 51971,
+    "poverty_rate": 39.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008702"
+    ]
+  },
+  "42101008801": {
+    "median_household_income": 33400,
+    "poverty_rate": 47.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008801"
+    ]
+  },
+  "42101008802": {
+    "median_household_income": 25106,
+    "poverty_rate": 55.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101008802"
+    ]
+  },
+  "42101009000": {
+    "median_household_income": null,
+    "poverty_rate": 49.6,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101009000"
+    ]
+  },
+  "42101009100": {
+    "median_household_income": 36231,
+    "poverty_rate": 38.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101009100"
+    ]
+  },
+  "42101009200": {
+    "median_household_income": 64250,
+    "poverty_rate": 23.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101009200"
+    ]
+  },
+  "42101009300": {
+    "median_household_income": 42232,
+    "poverty_rate": 24.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101009300"
+    ]
+  },
+  "42101009400": {
+    "median_household_income": 34977,
+    "poverty_rate": 22.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101009400"
+    ]
+  },
+  "42101009500": {
+    "median_household_income": 30189,
+    "poverty_rate": 38.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101009500"
+    ]
+  },
+  "42101009600": {
+    "median_household_income": 40787,
+    "poverty_rate": 34.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101009600"
+    ]
+  },
+  "42101009801": {
+    "median_household_income": 78325,
+    "poverty_rate": 7.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101009801"
+    ]
+  },
+  "42101009802": {
+    "median_household_income": 88764,
+    "poverty_rate": 17.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101009802"
+    ]
+  },
+  "42101010000": {
+    "median_household_income": 50222,
+    "poverty_rate": 32.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101010000"
+    ]
+  },
+  "42101010100": {
+    "median_household_income": 47626,
+    "poverty_rate": 14.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101010100"
+    ]
+  },
+  "42101010200": {
+    "median_household_income": 22004,
+    "poverty_rate": 41.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101010200"
+    ]
+  },
+  "42101010300": {
+    "median_household_income": 35008,
+    "poverty_rate": 35.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101010300"
+    ]
+  },
+  "42101010400": {
+    "median_household_income": 30168,
+    "poverty_rate": 47.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101010400"
+    ]
+  },
+  "42101010500": {
+    "median_household_income": 37677,
+    "poverty_rate": 37.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101010500"
+    ]
+  },
+  "42101010600": {
+    "median_household_income": 18018,
+    "poverty_rate": 48.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101010600"
+    ]
+  },
+  "42101010700": {
+    "median_household_income": 49309,
+    "poverty_rate": 20.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101010700"
+    ]
+  },
+  "42101010800": {
+    "median_household_income": 35768,
+    "poverty_rate": 46.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101010800"
+    ]
+  },
+  "42101010900": {
+    "median_household_income": null,
+    "poverty_rate": 46.9,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101010900"
+    ]
+  },
+  "42101011000": {
+    "median_household_income": 35323,
+    "poverty_rate": 37.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101011000"
+    ]
+  },
+  "42101011100": {
+    "median_household_income": 48179,
+    "poverty_rate": 28.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101011100"
+    ]
+  },
+  "42101011200": {
+    "median_household_income": 24120,
+    "poverty_rate": 46.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101011200"
+    ]
+  },
+  "42101011300": {
+    "median_household_income": 46489,
+    "poverty_rate": 37.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101011300"
+    ]
+  },
+  "42101011400": {
+    "median_household_income": 45444,
+    "poverty_rate": 16.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101011400"
+    ]
+  },
+  "42101011500": {
+    "median_household_income": 79443,
+    "poverty_rate": 16.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101011500"
+    ]
+  },
+  "42101011700": {
+    "median_household_income": 107431,
+    "poverty_rate": 22.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101011700"
+    ]
+  },
+  "42101011800": {
+    "median_household_income": 48762,
+    "poverty_rate": 26.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101011800"
+    ]
+  },
+  "42101011900": {
+    "median_household_income": 66025,
+    "poverty_rate": 14.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101011900"
+    ]
+  },
+  "42101012000": {
+    "median_household_income": 59609,
+    "poverty_rate": 10.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101012000"
+    ]
+  },
+  "42101012100": {
+    "median_household_income": 57039,
+    "poverty_rate": 8.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101012100"
+    ]
+  },
+  "42101012201": {
+    "median_household_income": null,
+    "poverty_rate": 22.5,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101012201"
+    ]
+  },
+  "42101012203": {
+    "median_household_income": 72429,
+    "poverty_rate": 20.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101012203"
+    ]
+  },
+  "42101012204": {
+    "median_household_income": 41735,
+    "poverty_rate": 19.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101012204"
+    ]
+  },
+  "42101012500": {
+    "median_household_income": null,
+    "poverty_rate": 13.7,
+    "match": "split",
+    "tracts_2020": [
+      "42101012501",
+      "42101012502"
+    ]
+  },
+  "42101013100": {
+    "median_household_income": 32004,
+    "poverty_rate": 38.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101013100"
+    ]
+  },
+  "42101013200": {
+    "median_household_income": 60750,
+    "poverty_rate": 26.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101013200"
+    ]
+  },
+  "42101013300": {
+    "median_household_income": 95410,
+    "poverty_rate": 15.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101013300"
+    ]
+  },
+  "42101013401": {
+    "median_household_income": 145000,
+    "poverty_rate": 4.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101013401"
+    ]
+  },
+  "42101013402": {
+    "median_household_income": 99295,
+    "poverty_rate": 15.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101013402"
+    ]
+  },
+  "42101013500": {
+    "median_household_income": 152054,
+    "poverty_rate": 6.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101013500"
+    ]
+  },
+  "42101013601": {
+    "median_household_income": null,
+    "poverty_rate": 7.0,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101013601"
+    ]
+  },
+  "42101013602": {
+    "median_household_income": null,
+    "poverty_rate": 1.9,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101013602"
+    ]
+  },
+  "42101013700": {
+    "median_household_income": null,
+    "poverty_rate": 25.9,
+    "match": "split",
+    "tracts_2020": [
+      "42101013701",
+      "42101013702"
+    ]
+  },
+  "42101013800": {
+    "median_household_income": 71033,
+    "poverty_rate": 8.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101013800"
+    ]
+  },
+  "42101013900": {
+    "median_household_income": 44551,
+    "poverty_rate": 34.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101013900"
+    ]
+  },
+  "42101014000": {
+    "median_household_income": 49754,
+    "poverty_rate": 33.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101014000"
+    ]
+  },
+  "42101014100": {
+    "median_household_income": null,
+    "poverty_rate": 32.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101014100"
+    ]
+  },
+  "42101014200": {
+    "median_household_income": null,
+    "poverty_rate": 3.6,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101014201",
+      "42101014202"
+    ]
+  },
+  "42101014300": {
+    "median_household_income": 131645,
+    "poverty_rate": 6.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101014300"
+    ]
+  },
+  "42101014400": {
+    "median_household_income": 119576,
+    "poverty_rate": 12.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101014400"
+    ]
+  },
+  "42101014500": {
+    "median_household_income": 30643,
+    "poverty_rate": 38.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101014500"
+    ]
+  },
+  "42101014600": {
+    "median_household_income": 38490,
+    "poverty_rate": 51.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101014600"
+    ]
+  },
+  "42101014700": {
+    "median_household_income": 26061,
+    "poverty_rate": 74.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101014700"
+    ]
+  },
+  "42101014800": {
+    "median_household_income": 43529,
+    "poverty_rate": 26.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101014800"
+    ]
+  },
+  "42101014900": {
+    "median_household_income": null,
+    "poverty_rate": 35.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101014900"
+    ]
+  },
+  "42101015101": {
+    "median_household_income": 43529,
+    "poverty_rate": 24.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101015101"
+    ]
+  },
+  "42101015102": {
+    "median_household_income": 23387,
+    "poverty_rate": 41.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101015102"
+    ]
+  },
+  "42101015200": {
+    "median_household_income": 61993,
+    "poverty_rate": 27.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101015200"
+    ]
+  },
+  "42101015300": {
+    "median_household_income": 35278,
+    "poverty_rate": 39.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101015300"
+    ]
+  },
+  "42101015600": {
+    "median_household_income": 69750,
+    "poverty_rate": 42.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101015600"
+    ]
+  },
+  "42101015700": {
+    "median_household_income": 103393,
+    "poverty_rate": 12.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101015700"
+    ]
+  },
+  "42101015800": {
+    "median_household_income": 125625,
+    "poverty_rate": 6.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101015800"
+    ]
+  },
+  "42101016000": {
+    "median_household_income": null,
+    "poverty_rate": 12.4,
+    "match": "split",
+    "tracts_2020": [
+      "42101016001",
+      "42101016002"
+    ]
+  },
+  "42101016100": {
+    "median_household_income": 95742,
+    "poverty_rate": 11.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016100"
+    ]
+  },
+  "42101016200": {
+    "median_household_income": 50972,
+    "poverty_rate": 23.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016200"
+    ]
+  },
+  "42101016300": {
+    "median_household_income": 39754,
+    "poverty_rate": 22.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016300"
+    ]
+  },
+  "42101016400": {
+    "median_household_income": 34324,
+    "poverty_rate": 36.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016400"
+    ]
+  },
+  "42101016500": {
+    "median_household_income": 17875,
+    "poverty_rate": 48.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016500"
+    ]
+  },
+  "42101016600": {
+    "median_household_income": null,
+    "poverty_rate": 52.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016600"
+    ]
+  },
+  "42101016701": {
+    "median_household_income": 33343,
+    "poverty_rate": 30.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016701"
+    ]
+  },
+  "42101016702": {
+    "median_household_income": 33970,
+    "poverty_rate": 26.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016702"
+    ]
+  },
+  "42101016800": {
+    "median_household_income": 39398,
+    "poverty_rate": 28.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016800"
+    ]
+  },
+  "42101016901": {
+    "median_household_income": 39202,
+    "poverty_rate": 32.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016901"
+    ]
+  },
+  "42101016902": {
+    "median_household_income": 23458,
+    "poverty_rate": 50.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101016902"
+    ]
+  },
+  "42101017000": {
+    "median_household_income": 33295,
+    "poverty_rate": 31.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017000"
+    ]
+  },
+  "42101017100": {
+    "median_household_income": 22399,
+    "poverty_rate": 38.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017100"
+    ]
+  },
+  "42101017201": {
+    "median_household_income": null,
+    "poverty_rate": 36.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017201"
+    ]
+  },
+  "42101017202": {
+    "median_household_income": 55147,
+    "poverty_rate": 20.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017202"
+    ]
+  },
+  "42101017300": {
+    "median_household_income": 28372,
+    "poverty_rate": 41.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017300"
+    ]
+  },
+  "42101017400": {
+    "median_household_income": 24279,
+    "poverty_rate": 44.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017400"
+    ]
+  },
+  "42101017500": {
+    "median_household_income": 31261,
+    "poverty_rate": 47.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017500"
+    ]
+  },
+  "42101017601": {
+    "median_household_income": 22262,
+    "poverty_rate": 50.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017601"
+    ]
+  },
+  "42101017602": {
+    "median_household_income": 32744,
+    "poverty_rate": 44.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017602"
+    ]
+  },
+  "42101017701": {
+    "median_household_income": null,
+    "poverty_rate": 52.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017701"
+    ]
+  },
+  "42101017702": {
+    "median_household_income": 24420,
+    "poverty_rate": 51.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017702"
+    ]
+  },
+  "42101017800": {
+    "median_household_income": null,
+    "poverty_rate": 40.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017800"
+    ]
+  },
+  "42101017900": {
+    "median_household_income": 58417,
+    "poverty_rate": 26.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101017900"
+    ]
+  },
+  "42101018001": {
+    "median_household_income": 65357,
+    "poverty_rate": 10.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101018001"
+    ]
+  },
+  "42101018002": {
+    "median_household_income": 59983,
+    "poverty_rate": 7.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101018002"
+    ]
+  },
+  "42101018300": {
+    "median_household_income": 93393,
+    "poverty_rate": 8.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101018300"
+    ]
+  },
+  "42101018400": {
+    "median_household_income": 71579,
+    "poverty_rate": 13.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101018400"
+    ]
+  },
+  "42101018800": {
+    "median_household_income": null,
+    "poverty_rate": 51.1,
+    "match": "split",
+    "tracts_2020": [
+      "42101018801",
+      "42101018802"
+    ]
+  },
+  "42101019000": {
+    "median_household_income": 38856,
+    "poverty_rate": 29.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101019000"
+    ]
+  },
+  "42101019100": {
+    "median_household_income": 48004,
+    "poverty_rate": 29.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101019100"
+    ]
+  },
+  "42101019200": {
+    "median_household_income": null,
+    "poverty_rate": 32.3,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101019200"
+    ]
+  },
+  "42101019501": {
+    "median_household_income": 26594,
+    "poverty_rate": 41.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101019501"
+    ]
+  },
+  "42101019502": {
+    "median_household_income": 40859,
+    "poverty_rate": 46.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101019502"
+    ]
+  },
+  "42101019700": {
+    "median_household_income": 40274,
+    "poverty_rate": 47.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101019700"
+    ]
+  },
+  "42101019800": {
+    "median_household_income": 36116,
+    "poverty_rate": 30.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101019800"
+    ]
+  },
+  "42101019900": {
+    "median_household_income": 33808,
+    "poverty_rate": 38.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101019900"
+    ]
+  },
+  "42101020000": {
+    "median_household_income": 21944,
+    "poverty_rate": 28.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101020000"
+    ]
+  },
+  "42101020101": {
+    "median_household_income": 28190,
+    "poverty_rate": 30.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101020101"
+    ]
+  },
+  "42101020102": {
+    "median_household_income": 36901,
+    "poverty_rate": 47.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101020102"
+    ]
+  },
+  "42101020200": {
+    "median_household_income": 34926,
+    "poverty_rate": 33.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101020200"
+    ]
+  },
+  "42101020300": {
+    "median_household_income": 48028,
+    "poverty_rate": 20.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101020300"
+    ]
+  },
+  "42101020400": {
+    "median_household_income": 48804,
+    "poverty_rate": 39.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101020400"
+    ]
+  },
+  "42101020500": {
+    "median_household_income": null,
+    "poverty_rate": 25.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101020500"
+    ]
+  },
+  "42101020600": {
+    "median_household_income": 80895,
+    "poverty_rate": 8.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101020600"
+    ]
+  },
+  "42101020700": {
+    "median_household_income": null,
+    "poverty_rate": 8.9,
+    "match": "split",
+    "tracts_2020": [
+      "42101020701",
+      "42101020702"
+    ]
+  },
+  "42101020800": {
+    "median_household_income": 85043,
+    "poverty_rate": 8.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101020800"
+    ]
+  },
+  "42101020900": {
+    "median_household_income": 99741,
+    "poverty_rate": 7.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101020900"
+    ]
+  },
+  "42101021000": {
+    "median_household_income": 91056,
+    "poverty_rate": 12.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101021000"
+    ]
+  },
+  "42101021100": {
+    "median_household_income": null,
+    "poverty_rate": 7.6,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101021100"
+    ]
+  },
+  "42101021200": {
+    "median_household_income": 123816,
+    "poverty_rate": 5.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101021200"
+    ]
+  },
+  "42101021300": {
+    "median_household_income": 102459,
+    "poverty_rate": 8.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101021300"
+    ]
+  },
+  "42101021400": {
+    "median_household_income": 99236,
+    "poverty_rate": 7.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101021400"
+    ]
+  },
+  "42101021500": {
+    "median_household_income": 124506,
+    "poverty_rate": 1.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101021500"
+    ]
+  },
+  "42101021600": {
+    "median_household_income": 114537,
+    "poverty_rate": 5.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101021600"
+    ]
+  },
+  "42101021700": {
+    "median_household_income": 88791,
+    "poverty_rate": 12.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101021700"
+    ]
+  },
+  "42101021800": {
+    "median_household_income": null,
+    "poverty_rate": 9.2,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101021800",
+      "42101980100"
+    ]
+  },
+  "42101021900": {
+    "median_household_income": 81750,
+    "poverty_rate": 4.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101021900"
+    ]
+  },
+  "42101022000": {
+    "median_household_income": null,
+    "poverty_rate": 2.6,
+    "match": "split",
+    "tracts_2020": [
+      "42101022000"
+    ]
+  },
+  "42101023100": {
+    "median_household_income": 227656,
+    "poverty_rate": 6.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101023100"
+    ]
+  },
+  "42101023500": {
+    "median_household_income": null,
+    "poverty_rate": 3.7,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101023500"
+    ]
+  },
+  "42101023600": {
+    "median_household_income": 115352,
+    "poverty_rate": 7.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101023600"
+    ]
+  },
+  "42101023700": {
+    "median_household_income": 81615,
+    "poverty_rate": 10.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101023700"
+    ]
+  },
+  "42101023800": {
+    "median_household_income": 71467,
+    "poverty_rate": 18.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101023800"
+    ]
+  },
+  "42101023900": {
+    "median_household_income": 60329,
+    "poverty_rate": 11.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101023900"
+    ]
+  },
+  "42101024000": {
+    "median_household_income": 61543,
+    "poverty_rate": 24.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101024000"
+    ]
+  },
+  "42101024100": {
+    "median_household_income": null,
+    "poverty_rate": 21.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101024100"
+    ]
+  },
+  "42101024200": {
+    "median_household_income": 55123,
+    "poverty_rate": 28.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101024200"
+    ]
+  },
+  "42101024300": {
+    "median_household_income": 64066,
+    "poverty_rate": 11.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101024300"
+    ]
+  },
+  "42101024400": {
+    "median_household_income": 63125,
+    "poverty_rate": 16.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101024400"
+    ]
+  },
+  "42101024500": {
+    "median_household_income": 35025,
+    "poverty_rate": 36.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101024500"
+    ]
+  },
+  "42101024600": {
+    "median_household_income": 55978,
+    "poverty_rate": 22.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101024600"
+    ]
+  },
+  "42101024700": {
+    "median_household_income": 52105,
+    "poverty_rate": 23.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101024700"
+    ]
+  },
+  "42101024800": {
+    "median_household_income": 48594,
+    "poverty_rate": 42.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101024800"
+    ]
+  },
+  "42101024900": {
+    "median_household_income": 32083,
+    "poverty_rate": 38.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101024900"
+    ]
+  },
+  "42101025200": {
+    "median_household_income": 26638,
+    "poverty_rate": 28.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101025200"
+    ]
+  },
+  "42101025300": {
+    "median_household_income": 67404,
+    "poverty_rate": 6.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101025300"
+    ]
+  },
+  "42101025400": {
+    "median_household_income": 83380,
+    "poverty_rate": 9.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101025400"
+    ]
+  },
+  "42101025500": {
+    "median_household_income": 96250,
+    "poverty_rate": 6.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101025500"
+    ]
+  },
+  "42101025600": {
+    "median_household_income": 120357,
+    "poverty_rate": 4.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101025600"
+    ]
+  },
+  "42101025700": {
+    "median_household_income": 66045,
+    "poverty_rate": 7.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101025700"
+    ]
+  },
+  "42101025800": {
+    "median_household_income": 59904,
+    "poverty_rate": 4.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101025800"
+    ]
+  },
+  "42101025900": {
+    "median_household_income": 51191,
+    "poverty_rate": 12.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101025900"
+    ]
+  },
+  "42101026000": {
+    "median_household_income": 67842,
+    "poverty_rate": 13.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026000"
+    ]
+  },
+  "42101026100": {
+    "median_household_income": 58750,
+    "poverty_rate": 5.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026100"
+    ]
+  },
+  "42101026200": {
+    "median_household_income": 81386,
+    "poverty_rate": 8.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026200"
+    ]
+  },
+  "42101026301": {
+    "median_household_income": 75490,
+    "poverty_rate": 5.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026301"
+    ]
+  },
+  "42101026302": {
+    "median_household_income": 103182,
+    "poverty_rate": 11.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026302"
+    ]
+  },
+  "42101026400": {
+    "median_household_income": 72414,
+    "poverty_rate": 9.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026400"
+    ]
+  },
+  "42101026500": {
+    "median_household_income": 46357,
+    "poverty_rate": 24.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026500"
+    ]
+  },
+  "42101026600": {
+    "median_household_income": 66077,
+    "poverty_rate": 12.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026600"
+    ]
+  },
+  "42101026700": {
+    "median_household_income": 55613,
+    "poverty_rate": 17.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026700"
+    ]
+  },
+  "42101026800": {
+    "median_household_income": 43129,
+    "poverty_rate": 19.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026800"
+    ]
+  },
+  "42101026900": {
+    "median_household_income": 70625,
+    "poverty_rate": 10.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101026900"
+    ]
+  },
+  "42101027000": {
+    "median_household_income": 98238,
+    "poverty_rate": 6.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027000"
+    ]
+  },
+  "42101027100": {
+    "median_household_income": 59618,
+    "poverty_rate": 16.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027100"
+    ]
+  },
+  "42101027200": {
+    "median_household_income": 64023,
+    "poverty_rate": 7.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027200"
+    ]
+  },
+  "42101027300": {
+    "median_household_income": 48501,
+    "poverty_rate": 15.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027300"
+    ]
+  },
+  "42101027401": {
+    "median_household_income": 48828,
+    "poverty_rate": 26.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027401"
+    ]
+  },
+  "42101027402": {
+    "median_household_income": 86958,
+    "poverty_rate": 10.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027402"
+    ]
+  },
+  "42101027500": {
+    "median_household_income": 64196,
+    "poverty_rate": 13.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027500"
+    ]
+  },
+  "42101027600": {
+    "median_household_income": 55149,
+    "poverty_rate": 18.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027600"
+    ]
+  },
+  "42101027700": {
+    "median_household_income": 22865,
+    "poverty_rate": 48.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027700"
+    ]
+  },
+  "42101027800": {
+    "median_household_income": 48542,
+    "poverty_rate": 18.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027800"
+    ]
+  },
+  "42101027901": {
+    "median_household_income": 28824,
+    "poverty_rate": 32.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027901"
+    ]
+  },
+  "42101027902": {
+    "median_household_income": 51950,
+    "poverty_rate": 19.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101027902"
+    ]
+  },
+  "42101028000": {
+    "median_household_income": 35847,
+    "poverty_rate": 31.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101028000"
+    ]
+  },
+  "42101028100": {
+    "median_household_income": 62435,
+    "poverty_rate": 22.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101028100"
+    ]
+  },
+  "42101028200": {
+    "median_household_income": null,
+    "poverty_rate": 40.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101028200"
+    ]
+  },
+  "42101028300": {
+    "median_household_income": 47594,
+    "poverty_rate": 41.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101028300"
+    ]
+  },
+  "42101028400": {
+    "median_household_income": 32538,
+    "poverty_rate": 44.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101028400"
+    ]
+  },
+  "42101028500": {
+    "median_household_income": null,
+    "poverty_rate": 43.8,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101028500",
+      "42101028700"
+    ]
+  },
+  "42101028600": {
+    "median_household_income": null,
+    "poverty_rate": 25.6,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101028600",
+      "42101028700",
+      "42101028800"
+    ]
+  },
+  "42101028700": {
+    "median_household_income": null,
+    "poverty_rate": 44.9,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101028700"
+    ]
+  },
+  "42101028800": {
+    "median_household_income": null,
+    "poverty_rate": 13.9,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101028800"
+    ]
+  },
+  "42101028901": {
+    "median_household_income": null,
+    "poverty_rate": 27.5,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101028901"
+    ]
+  },
+  "42101028902": {
+    "median_household_income": null,
+    "poverty_rate": 37.9,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101028902"
+    ]
+  },
+  "42101029000": {
+    "median_household_income": null,
+    "poverty_rate": 17.6,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101028800",
+      "42101028902",
+      "42101029000"
+    ]
+  },
+  "42101029100": {
+    "median_household_income": 33073,
+    "poverty_rate": 41.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101029100"
+    ]
+  },
+  "42101029200": {
+    "median_household_income": 77188,
+    "poverty_rate": 10.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101029200"
+    ]
+  },
+  "42101029300": {
+    "median_household_income": 34339,
+    "poverty_rate": 43.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101029300"
+    ]
+  },
+  "42101029400": {
+    "median_household_income": 36025,
+    "poverty_rate": 33.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101029400"
+    ]
+  },
+  "42101029800": {
+    "median_household_income": 48113,
+    "poverty_rate": 37.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101029800"
+    ]
+  },
+  "42101029900": {
+    "median_household_income": 35833,
+    "poverty_rate": 46.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101029900"
+    ]
+  },
+  "42101030000": {
+    "median_household_income": 34196,
+    "poverty_rate": 28.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101030000"
+    ]
+  },
+  "42101030100": {
+    "median_household_income": 30175,
+    "poverty_rate": 43.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101030100"
+    ]
+  },
+  "42101030200": {
+    "median_household_income": 47902,
+    "poverty_rate": 26.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101030200"
+    ]
+  },
+  "42101030501": {
+    "median_household_income": 48846,
+    "poverty_rate": 25.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101030501"
+    ]
+  },
+  "42101030502": {
+    "median_household_income": 50411,
+    "poverty_rate": 28.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101030502"
+    ]
+  },
+  "42101030600": {
+    "median_household_income": 56250,
+    "poverty_rate": 13.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101030600"
+    ]
+  },
+  "42101030700": {
+    "median_household_income": 62344,
+    "poverty_rate": 16.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101030700"
+    ]
+  },
+  "42101030800": {
+    "median_household_income": 62411,
+    "poverty_rate": 16.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101030800"
+    ]
+  },
+  "42101030900": {
+    "median_household_income": 55000,
+    "poverty_rate": 15.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101030900"
+    ]
+  },
+  "42101031000": {
+    "median_household_income": 75434,
+    "poverty_rate": 20.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101031000"
+    ]
+  },
+  "42101031101": {
+    "median_household_income": 48096,
+    "poverty_rate": 24.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101031101"
+    ]
+  },
+  "42101031102": {
+    "median_household_income": 69237,
+    "poverty_rate": 12.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101031102"
+    ]
+  },
+  "42101031200": {
+    "median_household_income": null,
+    "poverty_rate": 19.0,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101031200",
+      "42101031800"
+    ]
+  },
+  "42101031300": {
+    "median_household_income": null,
+    "poverty_rate": 14.5,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101031300",
+      "42101031600"
+    ]
+  },
+  "42101031401": {
+    "median_household_income": 53002,
+    "poverty_rate": 29.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101031401"
+    ]
+  },
+  "42101031402": {
+    "median_household_income": null,
+    "poverty_rate": 23.5,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101031402",
+      "42101031502"
+    ]
+  },
+  "42101031501": {
+    "median_household_income": 71777,
+    "poverty_rate": 19.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101031501"
+    ]
+  },
+  "42101031502": {
+    "median_household_income": null,
+    "poverty_rate": 12.1,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101031502"
+    ]
+  },
+  "42101031600": {
+    "median_household_income": null,
+    "poverty_rate": 21.8,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101031600"
+    ]
+  },
+  "42101031700": {
+    "median_household_income": 39465,
+    "poverty_rate": 28.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101031700"
+    ]
+  },
+  "42101031800": {
+    "median_household_income": null,
+    "poverty_rate": 8.0,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101031800"
+    ]
+  },
+  "42101031900": {
+    "median_household_income": 50702,
+    "poverty_rate": 31.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101031900"
+    ]
+  },
+  "42101032000": {
+    "median_household_income": 53783,
+    "poverty_rate": 32.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101032000"
+    ]
+  },
+  "42101032100": {
+    "median_household_income": 51988,
+    "poverty_rate": 24.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101032100"
+    ]
+  },
+  "42101032300": {
+    "median_household_income": 48906,
+    "poverty_rate": 32.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101032300"
+    ]
+  },
+  "42101032500": {
+    "median_household_income": 54138,
+    "poverty_rate": 16.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101032500"
+    ]
+  },
+  "42101032600": {
+    "median_household_income": 83009,
+    "poverty_rate": 11.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101032600"
+    ]
+  },
+  "42101032900": {
+    "median_household_income": 57651,
+    "poverty_rate": 17.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101032900"
+    ]
+  },
+  "42101033000": {
+    "median_household_income": 52452,
+    "poverty_rate": 29.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101033000"
+    ]
+  },
+  "42101033101": {
+    "median_household_income": 60035,
+    "poverty_rate": 33.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101033101"
+    ]
+  },
+  "42101033102": {
+    "median_household_income": 50337,
+    "poverty_rate": 24.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101033102"
+    ]
+  },
+  "42101033200": {
+    "median_household_income": null,
+    "poverty_rate": 37.9,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101033200"
+    ]
+  },
+  "42101033300": {
+    "median_household_income": null,
+    "poverty_rate": 14.7,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101033300"
+    ]
+  },
+  "42101033400": {
+    "median_household_income": null,
+    "poverty_rate": 25.9,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101033200",
+      "42101033300",
+      "42101033400",
+      "42101980200"
+    ]
+  },
+  "42101033500": {
+    "median_household_income": 47575,
+    "poverty_rate": 25.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101033500"
+    ]
+  },
+  "42101033600": {
+    "median_household_income": 60354,
+    "poverty_rate": 22.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101033600"
+    ]
+  },
+  "42101033701": {
+    "median_household_income": null,
+    "poverty_rate": 20.2,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101033300",
+      "42101033701"
+    ]
+  },
+  "42101033702": {
+    "median_household_income": 69628,
+    "poverty_rate": 13.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101033702"
+    ]
+  },
+  "42101033800": {
+    "median_household_income": 65142,
+    "poverty_rate": 13.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101033800"
+    ]
+  },
+  "42101033900": {
+    "median_household_income": 61116,
+    "poverty_rate": 10.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101033900"
+    ]
+  },
+  "42101034000": {
+    "median_household_income": 95536,
+    "poverty_rate": 7.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034000"
+    ]
+  },
+  "42101034100": {
+    "median_household_income": 72690,
+    "poverty_rate": 12.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034100"
+    ]
+  },
+  "42101034200": {
+    "median_household_income": null,
+    "poverty_rate": 13.5,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101034200"
+    ]
+  },
+  "42101034400": {
+    "median_household_income": 130353,
+    "poverty_rate": 7.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034400"
+    ]
+  },
+  "42101034501": {
+    "median_household_income": 46711,
+    "poverty_rate": 20.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034501"
+    ]
+  },
+  "42101034502": {
+    "median_household_income": 61476,
+    "poverty_rate": 8.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034502"
+    ]
+  },
+  "42101034600": {
+    "median_household_income": 66865,
+    "poverty_rate": 5.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034600"
+    ]
+  },
+  "42101034701": {
+    "median_household_income": 84767,
+    "poverty_rate": 10.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034701"
+    ]
+  },
+  "42101034702": {
+    "median_household_income": null,
+    "poverty_rate": 13.6,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101034702"
+    ]
+  },
+  "42101034801": {
+    "median_household_income": 65682,
+    "poverty_rate": 27.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034801"
+    ]
+  },
+  "42101034802": {
+    "median_household_income": 70788,
+    "poverty_rate": 6.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034802"
+    ]
+  },
+  "42101034803": {
+    "median_household_income": 93846,
+    "poverty_rate": 10.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034803"
+    ]
+  },
+  "42101034900": {
+    "median_household_income": 54144,
+    "poverty_rate": 24.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101034900"
+    ]
+  },
+  "42101035100": {
+    "median_household_income": 72515,
+    "poverty_rate": 8.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035100"
+    ]
+  },
+  "42101035200": {
+    "median_household_income": 76287,
+    "poverty_rate": 7.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035200"
+    ]
+  },
+  "42101035301": {
+    "median_household_income": 84553,
+    "poverty_rate": 4.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035301"
+    ]
+  },
+  "42101035302": {
+    "median_household_income": 75438,
+    "poverty_rate": 11.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035302"
+    ]
+  },
+  "42101035500": {
+    "median_household_income": 59803,
+    "poverty_rate": 14.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035500"
+    ]
+  },
+  "42101035601": {
+    "median_household_income": 58165,
+    "poverty_rate": 6.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035601"
+    ]
+  },
+  "42101035602": {
+    "median_household_income": 114107,
+    "poverty_rate": 4.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035602"
+    ]
+  },
+  "42101035701": {
+    "median_household_income": 71069,
+    "poverty_rate": 14.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035701"
+    ]
+  },
+  "42101035702": {
+    "median_household_income": 57292,
+    "poverty_rate": 15.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035702"
+    ]
+  },
+  "42101035800": {
+    "median_household_income": 69298,
+    "poverty_rate": 11.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035800"
+    ]
+  },
+  "42101035900": {
+    "median_household_income": 42269,
+    "poverty_rate": 12.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101035900"
+    ]
+  },
+  "42101036000": {
+    "median_household_income": 49219,
+    "poverty_rate": 18.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101036000"
+    ]
+  },
+  "42101036100": {
+    "median_household_income": null,
+    "poverty_rate": 4.4,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101036100",
+      "42101036302"
+    ]
+  },
+  "42101036201": {
+    "median_household_income": 87817,
+    "poverty_rate": 13.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101036201"
+    ]
+  },
+  "42101036202": {
+    "median_household_income": null,
+    "poverty_rate": 5.2,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101036202",
+      "42101036302"
+    ]
+  },
+  "42101036203": {
+    "median_household_income": 77656,
+    "poverty_rate": 8.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101036203"
+    ]
+  },
+  "42101036301": {
+    "median_household_income": 112514,
+    "poverty_rate": 5.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101036301"
+    ]
+  },
+  "42101036302": {
+    "median_household_income": null,
+    "poverty_rate": 12.4,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101036302"
+    ]
+  },
+  "42101036303": {
+    "median_household_income": 103026,
+    "poverty_rate": 8.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101036303"
+    ]
+  },
+  "42101036400": {
+    "median_household_income": 82000,
+    "poverty_rate": 19.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101036400"
+    ]
+  },
+  "42101036501": {
+    "median_household_income": 60764,
+    "poverty_rate": 18.9,
+    "match": "exact",
+    "tracts_2020": [
+      "42101036501"
+    ]
+  },
+  "42101036502": {
+    "median_household_income": 88529,
+    "poverty_rate": 13.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101036502"
+    ]
+  },
+  "42101036600": {
+    "median_household_income": null,
+    "poverty_rate": 3.8,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101014202",
+      "42101036600"
+    ]
+  },
+  "42101036700": {
+    "median_household_income": null,
+    "poverty_rate": 11.1,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101000102",
+      "42101036700"
+    ]
+  },
+  "42101036900": {
+    "median_household_income": null,
+    "poverty_rate": 43.7,
+    "match": "split",
+    "tracts_2020": [
+      "42101036901",
+      "42101036902"
+    ]
+  },
+  "42101037200": {
+    "median_household_income": 72167,
+    "poverty_rate": 12.3,
+    "match": "exact",
+    "tracts_2020": [
+      "42101037200"
+    ]
+  },
+  "42101037300": {
+    "median_household_income": 120560,
+    "poverty_rate": 8.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101037300"
+    ]
+  },
+  "42101037500": {
+    "median_household_income": 80463,
+    "poverty_rate": 15.1,
+    "match": "exact",
+    "tracts_2020": [
+      "42101037500"
+    ]
+  },
+  "42101037600": {
+    "median_household_income": null,
+    "poverty_rate": 14.2,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101000102",
+      "42101037600"
+    ]
+  },
+  "42101037700": {
+    "median_household_income": 21959,
+    "poverty_rate": 58.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101037700"
+    ]
+  },
+  "42101037800": {
+    "median_household_income": null,
+    "poverty_rate": 11.9,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101037800",
+      "42101037900"
+    ]
+  },
+  "42101037900": {
+    "median_household_income": null,
+    "poverty_rate": 13.1,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101037900"
+    ]
+  },
+  "42101038000": {
+    "median_household_income": 49022,
+    "poverty_rate": 18.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101038000"
+    ]
+  },
+  "42101038100": {
+    "median_household_income": 39059,
+    "poverty_rate": 20.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101038100"
+    ]
+  },
+  "42101038200": {
+    "median_household_income": 44293,
+    "poverty_rate": 11.4,
+    "match": "exact",
+    "tracts_2020": [
+      "42101038200"
+    ]
+  },
+  "42101038300": {
+    "median_household_income": null,
+    "poverty_rate": 34.3,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101019200",
+      "42101028800",
+      "42101028901",
+      "42101038301",
+      "42101989300"
+    ]
+  },
+  "42101038400": {
+    "median_household_income": 114107,
+    "poverty_rate": 2.5,
+    "match": "exact",
+    "tracts_2020": [
+      "42101038400"
+    ]
+  },
+  "42101038500": {
+    "median_household_income": 129155,
+    "poverty_rate": 4.7,
+    "match": "exact",
+    "tracts_2020": [
+      "42101038500"
+    ]
+  },
+  "42101038600": {
+    "median_household_income": 170893,
+    "poverty_rate": 3.6,
+    "match": "exact",
+    "tracts_2020": [
+      "42101038600"
+    ]
+  },
+  "42101038700": {
+    "median_household_income": 132721,
+    "poverty_rate": 9.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101038700"
+    ]
+  },
+  "42101038800": {
+    "median_household_income": 120451,
+    "poverty_rate": 3.2,
+    "match": "exact",
+    "tracts_2020": [
+      "42101038800"
+    ]
+  },
+  "42101038900": {
+    "median_household_income": 75735,
+    "poverty_rate": 9.8,
+    "match": "exact",
+    "tracts_2020": [
+      "42101038900"
+    ]
+  },
+  "42101039000": {
+    "median_household_income": null,
+    "poverty_rate": 29.5,
+    "match": "split",
+    "tracts_2020": [
+      "42101039001",
+      "42101039002"
+    ]
+  },
+  "42101980000": {
+    "median_household_income": null,
+    "poverty_rate": 36.3,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101009000",
+      "42101010900",
+      "42101012201",
+      "42101013601",
+      "42101013602",
+      "42101980001",
+      "42101980002",
+      "42101980003"
+    ]
+  },
+  "42101980100": {
+    "median_household_income": null,
+    "poverty_rate": 3.2,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101021100",
+      "42101021800",
+      "42101023500",
+      "42101980100"
+    ]
+  },
+  "42101980200": {
+    "median_household_income": null,
+    "poverty_rate": 16.0,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101034200",
+      "42101034702",
+      "42101980200"
+    ]
+  },
+  "42101980300": {
+    "median_household_income": null,
+    "poverty_rate": null,
+    "match": "exact",
+    "tracts_2020": [
+      "42101980300"
+    ]
+  },
+  "42101980400": {
+    "median_household_income": null,
+    "poverty_rate": null,
+    "match": "exact",
+    "tracts_2020": [
+      "42101980400"
+    ]
+  },
+  "42101980500": {
+    "median_household_income": null,
+    "poverty_rate": null,
+    "match": "exact",
+    "tracts_2020": [
+      "42101980500"
+    ]
+  },
+  "42101980600": {
+    "median_household_income": null,
+    "poverty_rate": null,
+    "match": "exact",
+    "tracts_2020": [
+      "42101980600"
+    ]
+  },
+  "42101980700": {
+    "median_household_income": null,
+    "poverty_rate": 3.8,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101036600",
+      "42101980701",
+      "42101980702"
+    ]
+  },
+  "42101980800": {
+    "median_household_income": null,
+    "poverty_rate": null,
+    "match": "exact",
+    "tracts_2020": [
+      "42101980800"
+    ]
+  },
+  "42101980900": {
+    "median_household_income": null,
+    "poverty_rate": 51.1,
+    "match": "approximate",
+    "tracts_2020": [
+      "42101039100",
+      "42101980901",
+      "42101980902",
+      "42101980903",
+      "42101980904",
+      "42101980905",
+      "42101980906"
+    ]
+  },
+  "42101989100": {
+    "median_household_income": null,
+    "poverty_rate": 69.0,
+    "match": "exact",
+    "tracts_2020": [
+      "42101989100"
+    ]
+  }
+}

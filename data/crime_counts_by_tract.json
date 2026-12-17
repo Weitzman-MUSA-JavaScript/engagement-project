@@ -1,0 +1,1922 @@
+{
+  "42101009400": {
+    "crime_count": 419,
+    "land_area_km2": 0.3667,
+    "crimes_per_km2": 1142.6
+  },
+  "42101009500": {
+    "crime_count": 345,
+    "land_area_km2": 0.3191,
+    "crimes_per_km2": 1081.3
+  },
+  "42101009600": {
+    "crime_count": 462,
+    "land_area_km2": 0.4053,
+    "crimes_per_km2": 1140.0
+  },
+  "42101013800": {
+    "crime_count": 373,
+    "land_area_km2": 0.3413,
+    "crimes_per_km2": 1093.0
+  },
+  "42101013900": {
+    "crime_count": 374,
+    "land_area_km2": 0.5629,
+    "crimes_per_km2": 664.4
+  },
+  "42101014000": {
+    "crime_count": 729,
+    "land_area_km2": 0.4398,
+    "crimes_per_km2": 1657.6
+  },
+  "42101014100": {
+    "crime_count": 564,
+    "land_area_km2": 0.5621,
+    "crimes_per_km2": 1003.3
+  },
+  "42101014200": {
+    "crime_count": 756,
+    "land_area_km2": 0.7899,
+    "crimes_per_km2": 957.0
+  },
+  "42101014300": {
+    "crime_count": 283,
+    "land_area_km2": 0.57,
+    "crimes_per_km2": 496.5
+  },
+  "42101014400": {
+    "crime_count": 553,
+    "land_area_km2": 0.6094,
+    "crimes_per_km2": 907.4
+  },
+  "42101014500": {
+    "crime_count": 259,
+    "land_area_km2": 0.3215,
+    "crimes_per_km2": 805.7
+  },
+  "42101014600": {
+    "crime_count": 639,
+    "land_area_km2": 0.445,
+    "crimes_per_km2": 1435.8
+  },
+  "42101014700": {
+    "crime_count": 1244,
+    "land_area_km2": 0.3377,
+    "crimes_per_km2": 3684.0
+  },
+  "42101014800": {
+    "crime_count": 257,
+    "land_area_km2": 0.1911,
+    "crimes_per_km2": 1344.7
+  },
+  "42101014900": {
+    "crime_count": 471,
+    "land_area_km2": 0.4532,
+    "crimes_per_km2": 1039.2
+  },
+  "42101015200": {
+    "crime_count": 789,
+    "land_area_km2": 0.6691,
+    "crimes_per_km2": 1179.2
+  },
+  "42101015300": {
+    "crime_count": 960,
+    "land_area_km2": 0.4691,
+    "crimes_per_km2": 2046.3
+  },
+  "42101015600": {
+    "crime_count": 296,
+    "land_area_km2": 0.4296,
+    "crimes_per_km2": 689.1
+  },
+  "42101019000": {
+    "crime_count": 557,
+    "land_area_km2": 0.7786,
+    "crimes_per_km2": 715.4
+  },
+  "42101019100": {
+    "crime_count": 683,
+    "land_area_km2": 1.4391,
+    "crimes_per_km2": 474.6
+  },
+  "42101019200": {
+    "crime_count": 729,
+    "land_area_km2": 0.6569,
+    "crimes_per_km2": 1109.7
+  },
+  "42101019700": {
+    "crime_count": 573,
+    "land_area_km2": 0.4506,
+    "crimes_per_km2": 1271.7
+  },
+  "42101019800": {
+    "crime_count": 593,
+    "land_area_km2": 0.541,
+    "crimes_per_km2": 1096.1
+  },
+  "42101019900": {
+    "crime_count": 670,
+    "land_area_km2": 0.6619,
+    "crimes_per_km2": 1012.3
+  },
+  "42101020000": {
+    "crime_count": 408,
+    "land_area_km2": 0.3167,
+    "crimes_per_km2": 1288.4
+  },
+  "42101020200": {
+    "crime_count": 598,
+    "land_area_km2": 0.7568,
+    "crimes_per_km2": 790.2
+  },
+  "42101020300": {
+    "crime_count": 586,
+    "land_area_km2": 0.5082,
+    "crimes_per_km2": 1153.1
+  },
+  "42101020400": {
+    "crime_count": 372,
+    "land_area_km2": 0.4074,
+    "crimes_per_km2": 913.2
+  },
+  "42101020500": {
+    "crime_count": 403,
+    "land_area_km2": 1.4295,
+    "crimes_per_km2": 281.9
+  },
+  "42101020600": {
+    "crime_count": 227,
+    "land_area_km2": 1.2958,
+    "crimes_per_km2": 175.2
+  },
+  "42101001300": {
+    "crime_count": 593,
+    "land_area_km2": 0.7279,
+    "crimes_per_km2": 814.7
+  },
+  "42101001400": {
+    "crime_count": 308,
+    "land_area_km2": 0.3158,
+    "crimes_per_km2": 975.2
+  },
+  "42101001500": {
+    "crime_count": 237,
+    "land_area_km2": 0.2394,
+    "crimes_per_km2": 990.0
+  },
+  "42101001600": {
+    "crime_count": 157,
+    "land_area_km2": 0.1964,
+    "crimes_per_km2": 799.4
+  },
+  "42101001700": {
+    "crime_count": 72,
+    "land_area_km2": 0.2215,
+    "crimes_per_km2": 325.0
+  },
+  "42101001800": {
+    "crime_count": 136,
+    "land_area_km2": 0.2425,
+    "crimes_per_km2": 560.9
+  },
+  "42101001900": {
+    "crime_count": 418,
+    "land_area_km2": 0.3283,
+    "crimes_per_km2": 1273.1
+  },
+  "42101002000": {
+    "crime_count": 262,
+    "land_area_km2": 0.2894,
+    "crimes_per_km2": 905.4
+  },
+  "42101002100": {
+    "crime_count": 212,
+    "land_area_km2": 0.2375,
+    "crimes_per_km2": 892.6
+  },
+  "42101002200": {
+    "crime_count": 244,
+    "land_area_km2": 0.2287,
+    "crimes_per_km2": 1066.9
+  },
+  "42101002300": {
+    "crime_count": 183,
+    "land_area_km2": 0.2124,
+    "crimes_per_km2": 861.7
+  },
+  "42101002400": {
+    "crime_count": 402,
+    "land_area_km2": 0.5354,
+    "crimes_per_km2": 750.8
+  },
+  "42101002500": {
+    "crime_count": 234,
+    "land_area_km2": 0.3987,
+    "crimes_per_km2": 586.9
+  },
+  "42101002900": {
+    "crime_count": 253,
+    "land_area_km2": 0.3702,
+    "crimes_per_km2": 683.4
+  },
+  "42101003100": {
+    "crime_count": 404,
+    "land_area_km2": 0.3959,
+    "crimes_per_km2": 1020.4
+  },
+  "42101005000": {
+    "crime_count": 32,
+    "land_area_km2": 4.5045,
+    "crimes_per_km2": 7.1
+  },
+  "42101005400": {
+    "crime_count": 69,
+    "land_area_km2": 1.8463,
+    "crimes_per_km2": 37.4
+  },
+  "42101005500": {
+    "crime_count": 280,
+    "land_area_km2": 1.1684,
+    "crimes_per_km2": 239.6
+  },
+  "42101005600": {
+    "crime_count": 199,
+    "land_area_km2": 0.8404,
+    "crimes_per_km2": 236.8
+  },
+  "42101006000": {
+    "crime_count": 363,
+    "land_area_km2": 1.0897,
+    "crimes_per_km2": 333.1
+  },
+  "42101006100": {
+    "crime_count": 246,
+    "land_area_km2": 0.5342,
+    "crimes_per_km2": 460.5
+  },
+  "42101006200": {
+    "crime_count": 408,
+    "land_area_km2": 0.5096,
+    "crimes_per_km2": 800.6
+  },
+  "42101006300": {
+    "crime_count": 475,
+    "land_area_km2": 0.5556,
+    "crimes_per_km2": 854.9
+  },
+  "42101010000": {
+    "crime_count": 319,
+    "land_area_km2": 0.4977,
+    "crimes_per_km2": 641.0
+  },
+  "42101010100": {
+    "crime_count": 474,
+    "land_area_km2": 0.6014,
+    "crimes_per_km2": 788.1
+  },
+  "42101010200": {
+    "crime_count": 377,
+    "land_area_km2": 0.3606,
+    "crimes_per_km2": 1045.4
+  },
+  "42101010300": {
+    "crime_count": 403,
+    "land_area_km2": 0.2814,
+    "crimes_per_km2": 1432.3
+  },
+  "42101010400": {
+    "crime_count": 436,
+    "land_area_km2": 0.4721,
+    "crimes_per_km2": 923.6
+  },
+  "42101010500": {
+    "crime_count": 425,
+    "land_area_km2": 0.6578,
+    "crimes_per_km2": 646.1
+  },
+  "42101010600": {
+    "crime_count": 246,
+    "land_area_km2": 0.2655,
+    "crimes_per_km2": 926.7
+  },
+  "42101010700": {
+    "crime_count": 470,
+    "land_area_km2": 0.4605,
+    "crimes_per_km2": 1020.7
+  },
+  "42101010800": {
+    "crime_count": 540,
+    "land_area_km2": 0.5857,
+    "crimes_per_km2": 921.9
+  },
+  "42101010900": {
+    "crime_count": 252,
+    "land_area_km2": 0.2482,
+    "crimes_per_km2": 1015.4
+  },
+  "42101011000": {
+    "crime_count": 509,
+    "land_area_km2": 0.4729,
+    "crimes_per_km2": 1076.4
+  },
+  "42101011100": {
+    "crime_count": 873,
+    "land_area_km2": 1.3014,
+    "crimes_per_km2": 670.8
+  },
+  "42101011200": {
+    "crime_count": 463,
+    "land_area_km2": 0.5032,
+    "crimes_per_km2": 920.2
+  },
+  "42101011300": {
+    "crime_count": 294,
+    "land_area_km2": 0.3349,
+    "crimes_per_km2": 877.9
+  },
+  "42101011400": {
+    "crime_count": 470,
+    "land_area_km2": 0.9729,
+    "crimes_per_km2": 483.1
+  },
+  "42101015700": {
+    "crime_count": 434,
+    "land_area_km2": 0.4852,
+    "crimes_per_km2": 894.5
+  },
+  "42101015800": {
+    "crime_count": 299,
+    "land_area_km2": 0.5802,
+    "crimes_per_km2": 515.3
+  },
+  "42101016000": {
+    "crime_count": 417,
+    "land_area_km2": 0.7208,
+    "crimes_per_km2": 578.5
+  },
+  "42101016100": {
+    "crime_count": 694,
+    "land_area_km2": 0.7076,
+    "crimes_per_km2": 980.8
+  },
+  "42101016200": {
+    "crime_count": 210,
+    "land_area_km2": 0.365,
+    "crimes_per_km2": 575.4
+  },
+  "42101016300": {
+    "crime_count": 564,
+    "land_area_km2": 0.5722,
+    "crimes_per_km2": 985.6
+  },
+  "42101016400": {
+    "crime_count": 491,
+    "land_area_km2": 0.485,
+    "crimes_per_km2": 1012.3
+  },
+  "42101016500": {
+    "crime_count": 340,
+    "land_area_km2": 0.3947,
+    "crimes_per_km2": 861.4
+  },
+  "42101016600": {
+    "crime_count": 375,
+    "land_area_km2": 0.2611,
+    "crimes_per_km2": 1436.0
+  },
+  "42101016800": {
+    "crime_count": 457,
+    "land_area_km2": 0.5813,
+    "crimes_per_km2": 786.2
+  },
+  "42101003901": {
+    "crime_count": 324,
+    "land_area_km2": 0.4204,
+    "crimes_per_km2": 770.7
+  },
+  "42101016902": {
+    "crime_count": 505,
+    "land_area_km2": 0.5637,
+    "crimes_per_km2": 895.9
+  },
+  "42101016901": {
+    "crime_count": 432,
+    "land_area_km2": 0.5129,
+    "crimes_per_km2": 842.3
+  },
+  "42101020700": {
+    "crime_count": 234,
+    "land_area_km2": 1.4283,
+    "crimes_per_km2": 163.8
+  },
+  "42101020800": {
+    "crime_count": 47,
+    "land_area_km2": 0.8806,
+    "crimes_per_km2": 53.4
+  },
+  "42101020900": {
+    "crime_count": 97,
+    "land_area_km2": 0.51,
+    "crimes_per_km2": 190.2
+  },
+  "42101021000": {
+    "crime_count": 279,
+    "land_area_km2": 0.8582,
+    "crimes_per_km2": 325.1
+  },
+  "42101021100": {
+    "crime_count": 85,
+    "land_area_km2": 0.5403,
+    "crimes_per_km2": 157.3
+  },
+  "42101021200": {
+    "crime_count": 131,
+    "land_area_km2": 0.5157,
+    "crimes_per_km2": 254.0
+  },
+  "42101021300": {
+    "crime_count": 103,
+    "land_area_km2": 0.5389,
+    "crimes_per_km2": 191.1
+  },
+  "42101021400": {
+    "crime_count": 128,
+    "land_area_km2": 0.6071,
+    "crimes_per_km2": 210.8
+  },
+  "42101021500": {
+    "crime_count": 159,
+    "land_area_km2": 1.0033,
+    "crimes_per_km2": 158.5
+  },
+  "42101021600": {
+    "crime_count": 120,
+    "land_area_km2": 1.9918,
+    "crimes_per_km2": 60.2
+  },
+  "42101024100": {
+    "crime_count": 441,
+    "land_area_km2": 0.4079,
+    "crimes_per_km2": 1081.3
+  },
+  "42101024200": {
+    "crime_count": 427,
+    "land_area_km2": 0.5321,
+    "crimes_per_km2": 802.5
+  },
+  "42101024300": {
+    "crime_count": 267,
+    "land_area_km2": 0.679,
+    "crimes_per_km2": 393.2
+  },
+  "42101024400": {
+    "crime_count": 237,
+    "land_area_km2": 0.4212,
+    "crimes_per_km2": 562.7
+  },
+  "42101024500": {
+    "crime_count": 543,
+    "land_area_km2": 0.801,
+    "crimes_per_km2": 677.9
+  },
+  "42101024600": {
+    "crime_count": 403,
+    "land_area_km2": 0.6213,
+    "crimes_per_km2": 648.7
+  },
+  "42101024700": {
+    "crime_count": 519,
+    "land_area_km2": 0.9413,
+    "crimes_per_km2": 551.4
+  },
+  "42101024800": {
+    "crime_count": 145,
+    "land_area_km2": 0.3193,
+    "crimes_per_km2": 454.2
+  },
+  "42101024900": {
+    "crime_count": 304,
+    "land_area_km2": 0.3252,
+    "crimes_per_km2": 934.8
+  },
+  "42101025200": {
+    "crime_count": 549,
+    "land_area_km2": 0.9524,
+    "crimes_per_km2": 576.4
+  },
+  "42101025300": {
+    "crime_count": 221,
+    "land_area_km2": 0.5813,
+    "crimes_per_km2": 380.2
+  },
+  "42101025400": {
+    "crime_count": 151,
+    "land_area_km2": 0.7698,
+    "crimes_per_km2": 196.2
+  },
+  "42101025500": {
+    "crime_count": 89,
+    "land_area_km2": 0.7666,
+    "crimes_per_km2": 116.1
+  },
+  "42101025600": {
+    "crime_count": 75,
+    "land_area_km2": 0.864,
+    "crimes_per_km2": 86.8
+  },
+  "42101028300": {
+    "crime_count": 556,
+    "land_area_km2": 0.6731,
+    "crimes_per_km2": 826.1
+  },
+  "42101028400": {
+    "crime_count": 285,
+    "land_area_km2": 0.4925,
+    "crimes_per_km2": 578.7
+  },
+  "42101028500": {
+    "crime_count": 187,
+    "land_area_km2": 0.267,
+    "crimes_per_km2": 700.4
+  },
+  "42101028600": {
+    "crime_count": 417,
+    "land_area_km2": 0.7178,
+    "crimes_per_km2": 580.9
+  },
+  "42101028700": {
+    "crime_count": 313,
+    "land_area_km2": 0.341,
+    "crimes_per_km2": 918.0
+  },
+  "42101028800": {
+    "crime_count": 440,
+    "land_area_km2": 0.442,
+    "crimes_per_km2": 995.5
+  },
+  "42101029000": {
+    "crime_count": 316,
+    "land_area_km2": 0.8181,
+    "crimes_per_km2": 386.2
+  },
+  "42101029100": {
+    "crime_count": 782,
+    "land_area_km2": 1.3276,
+    "crimes_per_km2": 589.1
+  },
+  "42101029200": {
+    "crime_count": 673,
+    "land_area_km2": 1.7328,
+    "crimes_per_km2": 388.4
+  },
+  "42101029300": {
+    "crime_count": 415,
+    "land_area_km2": 0.6856,
+    "crimes_per_km2": 605.3
+  },
+  "42101029400": {
+    "crime_count": 342,
+    "land_area_km2": 0.6476,
+    "crimes_per_km2": 528.1
+  },
+  "42101029800": {
+    "crime_count": 661,
+    "land_area_km2": 0.6492,
+    "crimes_per_km2": 1018.2
+  },
+  "42101033300": {
+    "crime_count": 206,
+    "land_area_km2": 1.0116,
+    "crimes_per_km2": 203.6
+  },
+  "42101033400": {
+    "crime_count": 759,
+    "land_area_km2": 1.2184,
+    "crimes_per_km2": 622.9
+  },
+  "42101033500": {
+    "crime_count": 501,
+    "land_area_km2": 0.9428,
+    "crimes_per_km2": 531.4
+  },
+  "42101033600": {
+    "crime_count": 361,
+    "land_area_km2": 1.1536,
+    "crimes_per_km2": 312.9
+  },
+  "42101033800": {
+    "crime_count": 250,
+    "land_area_km2": 1.4002,
+    "crimes_per_km2": 178.5
+  },
+  "42101033900": {
+    "crime_count": 92,
+    "land_area_km2": 1.1412,
+    "crimes_per_km2": 80.6
+  },
+  "42101034000": {
+    "crime_count": 81,
+    "land_area_km2": 0.7639,
+    "crimes_per_km2": 106.0
+  },
+  "42101034100": {
+    "crime_count": 459,
+    "land_area_km2": 1.3333,
+    "crimes_per_km2": 344.3
+  },
+  "42101034200": {
+    "crime_count": 60,
+    "land_area_km2": 1.0008,
+    "crimes_per_km2": 60.0
+  },
+  "42101980200": {
+    "crime_count": 25,
+    "land_area_km2": 5.2007,
+    "crimes_per_km2": 4.8
+  },
+  "42101034400": {
+    "crime_count": 236,
+    "land_area_km2": 3.3992,
+    "crimes_per_km2": 69.4
+  },
+  "42101034600": {
+    "crime_count": 415,
+    "land_area_km2": 1.8537,
+    "crimes_per_km2": 223.9
+  },
+  "42101006400": {
+    "crime_count": 290,
+    "land_area_km2": 0.6454,
+    "crimes_per_km2": 449.4
+  },
+  "42101006500": {
+    "crime_count": 411,
+    "land_area_km2": 1.1113,
+    "crimes_per_km2": 369.8
+  },
+  "42101006600": {
+    "crime_count": 722,
+    "land_area_km2": 0.6512,
+    "crimes_per_km2": 1108.6
+  },
+  "42101036301": {
+    "crime_count": 680,
+    "land_area_km2": 2.3227,
+    "crimes_per_km2": 292.8
+  },
+  "42101036400": {
+    "crime_count": 69,
+    "land_area_km2": 4.5011,
+    "crimes_per_km2": 15.3
+  },
+  "42101036600": {
+    "crime_count": 326,
+    "land_area_km2": 1.0043,
+    "crimes_per_km2": 324.6
+  },
+  "42101034803": {
+    "crime_count": 193,
+    "land_area_km2": 1.2715,
+    "crimes_per_km2": 151.8
+  },
+  "42101034702": {
+    "crime_count": 131,
+    "land_area_km2": 1.0162,
+    "crimes_per_km2": 128.9
+  },
+  "42101036202": {
+    "crime_count": 196,
+    "land_area_km2": 1.1161,
+    "crimes_per_km2": 175.6
+  },
+  "42101003800": {
+    "crime_count": 782,
+    "land_area_km2": 1.0892,
+    "crimes_per_km2": 718.0
+  },
+  "42101008302": {
+    "crime_count": 463,
+    "land_area_km2": 0.4252,
+    "crimes_per_km2": 1088.8
+  },
+  "42101017602": {
+    "crime_count": 392,
+    "land_area_km2": 0.4005,
+    "crimes_per_km2": 978.9
+  },
+  "42101001002": {
+    "crime_count": 203,
+    "land_area_km2": 0.4717,
+    "crimes_per_km2": 430.4
+  },
+  "42101001001": {
+    "crime_count": 166,
+    "land_area_km2": 0.2294,
+    "crimes_per_km2": 723.6
+  },
+  "42101000402": {
+    "crime_count": 767,
+    "land_area_km2": 0.3037,
+    "crimes_per_km2": 2525.7
+  },
+  "42101000401": {
+    "crime_count": 206,
+    "land_area_km2": 0.2148,
+    "crimes_per_km2": 959.2
+  },
+  "42101012204": {
+    "crime_count": 201,
+    "land_area_km2": 0.8493,
+    "crimes_per_km2": 236.7
+  },
+  "42101012203": {
+    "crime_count": 157,
+    "land_area_km2": 0.2261,
+    "crimes_per_km2": 694.4
+  },
+  "42101013602": {
+    "crime_count": 92,
+    "land_area_km2": 0.2347,
+    "crimes_per_km2": 391.9
+  },
+  "42101034501": {
+    "crime_count": 123,
+    "land_area_km2": 0.4475,
+    "crimes_per_km2": 274.9
+  },
+  "42101034502": {
+    "crime_count": 196,
+    "land_area_km2": 1.0093,
+    "crimes_per_km2": 194.2
+  },
+  "42101001102": {
+    "crime_count": 168,
+    "land_area_km2": 0.2041,
+    "crimes_per_km2": 823.3
+  },
+  "42101000902": {
+    "crime_count": 248,
+    "land_area_km2": 0.1552,
+    "crimes_per_km2": 1598.3
+  },
+  "42101000901": {
+    "crime_count": 392,
+    "land_area_km2": 0.1055,
+    "crimes_per_km2": 3715.3
+  },
+  "42101017201": {
+    "crime_count": 387,
+    "land_area_km2": 0.263,
+    "crimes_per_km2": 1471.7
+  },
+  "42101017202": {
+    "crime_count": 366,
+    "land_area_km2": 0.2906,
+    "crimes_per_km2": 1259.4
+  },
+  "42101027401": {
+    "crime_count": 179,
+    "land_area_km2": 0.3267,
+    "crimes_per_km2": 548.0
+  },
+  "42101020101": {
+    "crime_count": 606,
+    "land_area_km2": 0.4836,
+    "crimes_per_km2": 1253.2
+  },
+  "42101020102": {
+    "crime_count": 463,
+    "land_area_km2": 0.3731,
+    "crimes_per_km2": 1240.9
+  },
+  "42101031101": {
+    "crime_count": 304,
+    "land_area_km2": 0.3496,
+    "crimes_per_km2": 869.4
+  },
+  "42101031102": {
+    "crime_count": 280,
+    "land_area_km2": 0.398,
+    "crimes_per_km2": 703.6
+  },
+  "42101019502": {
+    "crime_count": 416,
+    "land_area_km2": 0.3703,
+    "crimes_per_km2": 1123.4
+  },
+  "42101019501": {
+    "crime_count": 611,
+    "land_area_km2": 0.3939,
+    "crimes_per_km2": 1551.2
+  },
+  "42101028901": {
+    "crime_count": 280,
+    "land_area_km2": 0.5987,
+    "crimes_per_km2": 467.7
+  },
+  "42101028902": {
+    "crime_count": 471,
+    "land_area_km2": 0.7723,
+    "crimes_per_km2": 609.9
+  },
+  "42101033101": {
+    "crime_count": 284,
+    "land_area_km2": 0.487,
+    "crimes_per_km2": 583.2
+  },
+  "42101033102": {
+    "crime_count": 195,
+    "land_area_km2": 0.7183,
+    "crimes_per_km2": 271.5
+  },
+  "42101031501": {
+    "crime_count": 289,
+    "land_area_km2": 0.5872,
+    "crimes_per_km2": 492.1
+  },
+  "42101030501": {
+    "crime_count": 183,
+    "land_area_km2": 0.3774,
+    "crimes_per_km2": 484.9
+  },
+  "42101030502": {
+    "crime_count": 247,
+    "land_area_km2": 0.6992,
+    "crimes_per_km2": 353.2
+  },
+  "42101009802": {
+    "crime_count": 300,
+    "land_area_km2": 0.611,
+    "crimes_per_km2": 491.0
+  },
+  "42101018001": {
+    "crime_count": 137,
+    "land_area_km2": 0.3874,
+    "crimes_per_km2": 353.7
+  },
+  "42101017702": {
+    "crime_count": 1383,
+    "land_area_km2": 0.4893,
+    "crimes_per_km2": 2826.7
+  },
+  "42101017701": {
+    "crime_count": 2374,
+    "land_area_km2": 0.2411,
+    "crimes_per_km2": 9848.5
+  },
+  "42101035602": {
+    "crime_count": 71,
+    "land_area_km2": 1.3949,
+    "crimes_per_km2": 50.9
+  },
+  "42101035701": {
+    "crime_count": 117,
+    "land_area_km2": 0.5986,
+    "crimes_per_km2": 195.4
+  },
+  "42101035702": {
+    "crime_count": 90,
+    "land_area_km2": 1.5591,
+    "crimes_per_km2": 57.7
+  },
+  "42101035601": {
+    "crime_count": 198,
+    "land_area_km2": 2.0297,
+    "crimes_per_km2": 97.6
+  },
+  "42101015101": {
+    "crime_count": 208,
+    "land_area_km2": 0.1931,
+    "crimes_per_km2": 1077.3
+  },
+  "42101015102": {
+    "crime_count": 537,
+    "land_area_km2": 0.5566,
+    "crimes_per_km2": 964.8
+  },
+  "42101036501": {
+    "crime_count": 114,
+    "land_area_km2": 1.8161,
+    "crimes_per_km2": 62.8
+  },
+  "42101980400": {
+    "crime_count": 467,
+    "land_area_km2": 2.924,
+    "crimes_per_km2": 159.7
+  },
+  "42101013402": {
+    "crime_count": 147,
+    "land_area_km2": 0.2386,
+    "crimes_per_km2": 616.1
+  },
+  "42101013401": {
+    "crime_count": 123,
+    "land_area_km2": 0.1641,
+    "crimes_per_km2": 749.7
+  },
+  "42101013601": {
+    "crime_count": 54,
+    "land_area_km2": 0.1676,
+    "crimes_per_km2": 322.1
+  },
+  "42101037900": {
+    "crime_count": 869,
+    "land_area_km2": 1.3745,
+    "crimes_per_km2": 632.2
+  },
+  "42101038200": {
+    "crime_count": 1046,
+    "land_area_km2": 1.8287,
+    "crimes_per_km2": 572.0
+  },
+  "42101038000": {
+    "crime_count": 288,
+    "land_area_km2": 0.8746,
+    "crimes_per_km2": 329.3
+  },
+  "42101038100": {
+    "crime_count": 265,
+    "land_area_km2": 3.335,
+    "crimes_per_km2": 79.5
+  },
+  "42101038400": {
+    "crime_count": 128,
+    "land_area_km2": 2.5468,
+    "crimes_per_km2": 50.3
+  },
+  "42101000100": {
+    "crime_count": 475,
+    "land_area_km2": 0.7049,
+    "crimes_per_km2": 673.8
+  },
+  "42101000200": {
+    "crime_count": 280,
+    "land_area_km2": 0.3825,
+    "crimes_per_km2": 732.1
+  },
+  "42101000300": {
+    "crime_count": 403,
+    "land_area_km2": 0.5483,
+    "crimes_per_km2": 734.9
+  },
+  "42101000500": {
+    "crime_count": 1598,
+    "land_area_km2": 0.4288,
+    "crimes_per_km2": 3726.8
+  },
+  "42101000600": {
+    "crime_count": 898,
+    "land_area_km2": 0.1727,
+    "crimes_per_km2": 5201.1
+  },
+  "42101000700": {
+    "crime_count": 951,
+    "land_area_km2": 0.2467,
+    "crimes_per_km2": 3855.2
+  },
+  "42101003200": {
+    "crime_count": 537,
+    "land_area_km2": 0.4918,
+    "crimes_per_km2": 1091.9
+  },
+  "42101003300": {
+    "crime_count": 704,
+    "land_area_km2": 1.0624,
+    "crimes_per_km2": 662.7
+  },
+  "42101003600": {
+    "crime_count": 475,
+    "land_area_km2": 0.9645,
+    "crimes_per_km2": 492.5
+  },
+  "42101003701": {
+    "crime_count": 259,
+    "land_area_km2": 0.3556,
+    "crimes_per_km2": 728.3
+  },
+  "42101003702": {
+    "crime_count": 221,
+    "land_area_km2": 0.2474,
+    "crimes_per_km2": 893.2
+  },
+  "42101004101": {
+    "crime_count": 380,
+    "land_area_km2": 0.374,
+    "crimes_per_km2": 1016.0
+  },
+  "42101004002": {
+    "crime_count": 242,
+    "land_area_km2": 0.3448,
+    "crimes_per_km2": 701.8
+  },
+  "42101003902": {
+    "crime_count": 211,
+    "land_area_km2": 0.4526,
+    "crimes_per_km2": 466.2
+  },
+  "42101004001": {
+    "crime_count": 237,
+    "land_area_km2": 0.315,
+    "crimes_per_km2": 752.5
+  },
+  "42101004102": {
+    "crime_count": 364,
+    "land_area_km2": 0.3919,
+    "crimes_per_km2": 928.9
+  },
+  "42101004202": {
+    "crime_count": 229,
+    "land_area_km2": 0.4533,
+    "crimes_per_km2": 505.1
+  },
+  "42101004201": {
+    "crime_count": 253,
+    "land_area_km2": 0.3617,
+    "crimes_per_km2": 699.5
+  },
+  "42101007900": {
+    "crime_count": 139,
+    "land_area_km2": 0.378,
+    "crimes_per_km2": 367.8
+  },
+  "42101008000": {
+    "crime_count": 247,
+    "land_area_km2": 0.4305,
+    "crimes_per_km2": 573.8
+  },
+  "42101008200": {
+    "crime_count": 359,
+    "land_area_km2": 0.8323,
+    "crimes_per_km2": 431.3
+  },
+  "42101017601": {
+    "crime_count": 730,
+    "land_area_km2": 0.5791,
+    "crimes_per_km2": 1260.5
+  },
+  "42101008301": {
+    "crime_count": 331,
+    "land_area_km2": 0.5106,
+    "crimes_per_km2": 648.3
+  },
+  "42101008400": {
+    "crime_count": 475,
+    "land_area_km2": 0.5018,
+    "crimes_per_km2": 946.7
+  },
+  "42101008500": {
+    "crime_count": 620,
+    "land_area_km2": 0.6214,
+    "crimes_per_km2": 997.7
+  },
+  "42101009000": {
+    "crime_count": 257,
+    "land_area_km2": 0.4363,
+    "crimes_per_km2": 589.0
+  },
+  "42101009100": {
+    "crime_count": 334,
+    "land_area_km2": 0.4256,
+    "crimes_per_km2": 784.8
+  },
+  "42101009200": {
+    "crime_count": 263,
+    "land_area_km2": 0.512,
+    "crimes_per_km2": 513.7
+  },
+  "42101009300": {
+    "crime_count": 457,
+    "land_area_km2": 0.4025,
+    "crimes_per_km2": 1135.5
+  },
+  "42101006700": {
+    "crime_count": 668,
+    "land_area_km2": 1.0015,
+    "crimes_per_km2": 667.0
+  },
+  "42101006900": {
+    "crime_count": 121,
+    "land_area_km2": 0.7044,
+    "crimes_per_km2": 171.8
+  },
+  "42101007000": {
+    "crime_count": 378,
+    "land_area_km2": 0.469,
+    "crimes_per_km2": 805.9
+  },
+  "42101007200": {
+    "crime_count": 400,
+    "land_area_km2": 0.5026,
+    "crimes_per_km2": 795.8
+  },
+  "42101007300": {
+    "crime_count": 239,
+    "land_area_km2": 0.3872,
+    "crimes_per_km2": 617.3
+  },
+  "42101007400": {
+    "crime_count": 275,
+    "land_area_km2": 0.6759,
+    "crimes_per_km2": 406.8
+  },
+  "42101007700": {
+    "crime_count": 87,
+    "land_area_km2": 0.3223,
+    "crimes_per_km2": 270.0
+  },
+  "42101007800": {
+    "crime_count": 267,
+    "land_area_km2": 0.4274,
+    "crimes_per_km2": 624.7
+  },
+  "42101011500": {
+    "crime_count": 235,
+    "land_area_km2": 0.3705,
+    "crimes_per_km2": 634.4
+  },
+  "42101011700": {
+    "crime_count": 62,
+    "land_area_km2": 0.654,
+    "crimes_per_km2": 94.8
+  },
+  "42101011800": {
+    "crime_count": 325,
+    "land_area_km2": 0.9151,
+    "crimes_per_km2": 355.1
+  },
+  "42101011900": {
+    "crime_count": 436,
+    "land_area_km2": 0.6911,
+    "crimes_per_km2": 630.9
+  },
+  "42101012000": {
+    "crime_count": 108,
+    "land_area_km2": 0.6007,
+    "crimes_per_km2": 179.8
+  },
+  "42101012100": {
+    "crime_count": 157,
+    "land_area_km2": 0.8768,
+    "crimes_per_km2": 179.1
+  },
+  "42101012500": {
+    "crime_count": 536,
+    "land_area_km2": 0.8648,
+    "crimes_per_km2": 619.8
+  },
+  "42101013100": {
+    "crime_count": 141,
+    "land_area_km2": 0.3222,
+    "crimes_per_km2": 437.7
+  },
+  "42101013200": {
+    "crime_count": 350,
+    "land_area_km2": 0.4267,
+    "crimes_per_km2": 820.3
+  },
+  "42101013300": {
+    "crime_count": 385,
+    "land_area_km2": 0.3579,
+    "crimes_per_km2": 1075.6
+  },
+  "42101013500": {
+    "crime_count": 216,
+    "land_area_km2": 0.4049,
+    "crimes_per_km2": 533.5
+  },
+  "42101013700": {
+    "crime_count": 609,
+    "land_area_km2": 0.5897,
+    "crimes_per_km2": 1032.7
+  },
+  "42101017000": {
+    "crime_count": 503,
+    "land_area_km2": 1.5704,
+    "crimes_per_km2": 320.3
+  },
+  "42101017100": {
+    "crime_count": 405,
+    "land_area_km2": 1.1409,
+    "crimes_per_km2": 355.0
+  },
+  "42101017300": {
+    "crime_count": 610,
+    "land_area_km2": 0.8746,
+    "crimes_per_km2": 697.5
+  },
+  "42101017400": {
+    "crime_count": 347,
+    "land_area_km2": 0.354,
+    "crimes_per_km2": 980.3
+  },
+  "42101017500": {
+    "crime_count": 722,
+    "land_area_km2": 0.7199,
+    "crimes_per_km2": 1002.9
+  },
+  "42101017800": {
+    "crime_count": 3032,
+    "land_area_km2": 0.6629,
+    "crimes_per_km2": 4573.8
+  },
+  "42101017900": {
+    "crime_count": 647,
+    "land_area_km2": 0.714,
+    "crimes_per_km2": 906.2
+  },
+  "42101018300": {
+    "crime_count": 397,
+    "land_area_km2": 1.8347,
+    "crimes_per_km2": 216.4
+  },
+  "42101018400": {
+    "crime_count": 127,
+    "land_area_km2": 1.2857,
+    "crimes_per_km2": 98.8
+  },
+  "42101018800": {
+    "crime_count": 886,
+    "land_area_km2": 0.6633,
+    "crimes_per_km2": 1335.8
+  },
+  "42101021700": {
+    "crime_count": 274,
+    "land_area_km2": 1.5596,
+    "crimes_per_km2": 175.7
+  },
+  "42101021800": {
+    "crime_count": 161,
+    "land_area_km2": 0.9961,
+    "crimes_per_km2": 161.6
+  },
+  "42101021900": {
+    "crime_count": 36,
+    "land_area_km2": 1.4101,
+    "crimes_per_km2": 25.5
+  },
+  "42101022000": {
+    "crime_count": 43,
+    "land_area_km2": 2.944,
+    "crimes_per_km2": 14.6
+  },
+  "42101980100": {
+    "crime_count": 135,
+    "land_area_km2": 5.4766,
+    "crimes_per_km2": 24.7
+  },
+  "42101023100": {
+    "crime_count": 56,
+    "land_area_km2": 0.7328,
+    "crimes_per_km2": 76.4
+  },
+  "42101023500": {
+    "crime_count": 64,
+    "land_area_km2": 0.7754,
+    "crimes_per_km2": 82.5
+  },
+  "42101023600": {
+    "crime_count": 83,
+    "land_area_km2": 0.9781,
+    "crimes_per_km2": 84.9
+  },
+  "42101023700": {
+    "crime_count": 297,
+    "land_area_km2": 1.073,
+    "crimes_per_km2": 276.8
+  },
+  "42101023800": {
+    "crime_count": 302,
+    "land_area_km2": 0.7816,
+    "crimes_per_km2": 386.4
+  },
+  "42101023900": {
+    "crime_count": 86,
+    "land_area_km2": 0.486,
+    "crimes_per_km2": 176.9
+  },
+  "42101024000": {
+    "crime_count": 393,
+    "land_area_km2": 0.6171,
+    "crimes_per_km2": 636.9
+  },
+  "42101025700": {
+    "crime_count": 213,
+    "land_area_km2": 0.7482,
+    "crimes_per_km2": 284.7
+  },
+  "42101025800": {
+    "crime_count": 62,
+    "land_area_km2": 0.5867,
+    "crimes_per_km2": 105.7
+  },
+  "42101025900": {
+    "crime_count": 281,
+    "land_area_km2": 0.5494,
+    "crimes_per_km2": 511.5
+  },
+  "42101026000": {
+    "crime_count": 130,
+    "land_area_km2": 0.5434,
+    "crimes_per_km2": 239.2
+  },
+  "42101026100": {
+    "crime_count": 136,
+    "land_area_km2": 0.6494,
+    "crimes_per_km2": 209.4
+  },
+  "42101026200": {
+    "crime_count": 185,
+    "land_area_km2": 0.556,
+    "crimes_per_km2": 332.8
+  },
+  "42101034801": {
+    "crime_count": 224,
+    "land_area_km2": 1.386,
+    "crimes_per_km2": 161.6
+  },
+  "42101026302": {
+    "crime_count": 378,
+    "land_area_km2": 0.7041,
+    "crimes_per_km2": 536.8
+  },
+  "42101026400": {
+    "crime_count": 267,
+    "land_area_km2": 0.7968,
+    "crimes_per_km2": 335.1
+  },
+  "42101026500": {
+    "crime_count": 254,
+    "land_area_km2": 0.546,
+    "crimes_per_km2": 465.2
+  },
+  "42101026600": {
+    "crime_count": 422,
+    "land_area_km2": 0.914,
+    "crimes_per_km2": 461.7
+  },
+  "42101026700": {
+    "crime_count": 406,
+    "land_area_km2": 0.6439,
+    "crimes_per_km2": 630.6
+  },
+  "42101026800": {
+    "crime_count": 358,
+    "land_area_km2": 0.7742,
+    "crimes_per_km2": 462.4
+  },
+  "42101029900": {
+    "crime_count": 357,
+    "land_area_km2": 0.5915,
+    "crimes_per_km2": 603.6
+  },
+  "42101030000": {
+    "crime_count": 902,
+    "land_area_km2": 0.9109,
+    "crimes_per_km2": 990.3
+  },
+  "42101030100": {
+    "crime_count": 469,
+    "land_area_km2": 0.7251,
+    "crimes_per_km2": 646.8
+  },
+  "42101030200": {
+    "crime_count": 834,
+    "land_area_km2": 0.9017,
+    "crimes_per_km2": 924.9
+  },
+  "42101030600": {
+    "crime_count": 436,
+    "land_area_km2": 1.0078,
+    "crimes_per_km2": 432.6
+  },
+  "42101030700": {
+    "crime_count": 671,
+    "land_area_km2": 0.6533,
+    "crimes_per_km2": 1027.1
+  },
+  "42101030800": {
+    "crime_count": 151,
+    "land_area_km2": 0.7957,
+    "crimes_per_km2": 189.8
+  },
+  "42101030900": {
+    "crime_count": 183,
+    "land_area_km2": 0.645,
+    "crimes_per_km2": 283.7
+  },
+  "42101031000": {
+    "crime_count": 281,
+    "land_area_km2": 1.0634,
+    "crimes_per_km2": 264.2
+  },
+  "42101031200": {
+    "crime_count": 204,
+    "land_area_km2": 0.4297,
+    "crimes_per_km2": 474.7
+  },
+  "42101031300": {
+    "crime_count": 548,
+    "land_area_km2": 0.7111,
+    "crimes_per_km2": 770.6
+  },
+  "42101031600": {
+    "crime_count": 518,
+    "land_area_km2": 0.714,
+    "crimes_per_km2": 725.5
+  },
+  "42101031700": {
+    "crime_count": 448,
+    "land_area_km2": 0.8817,
+    "crimes_per_km2": 508.1
+  },
+  "42101036303": {
+    "crime_count": 176,
+    "land_area_km2": 2.5559,
+    "crimes_per_km2": 68.9
+  },
+  "42101034701": {
+    "crime_count": 209,
+    "land_area_km2": 1.1482,
+    "crimes_per_km2": 182.0
+  },
+  "42101034802": {
+    "crime_count": 164,
+    "land_area_km2": 1.2322,
+    "crimes_per_km2": 133.1
+  },
+  "42101034900": {
+    "crime_count": 685,
+    "land_area_km2": 1.944,
+    "crimes_per_km2": 352.4
+  },
+  "42101035100": {
+    "crime_count": 99,
+    "land_area_km2": 0.9974,
+    "crimes_per_km2": 99.3
+  },
+  "42101035200": {
+    "crime_count": 123,
+    "land_area_km2": 1.8383,
+    "crimes_per_km2": 66.9
+  },
+  "42101035301": {
+    "crime_count": 203,
+    "land_area_km2": 1.3752,
+    "crimes_per_km2": 147.6
+  },
+  "42101026301": {
+    "crime_count": 151,
+    "land_area_km2": 0.4063,
+    "crimes_per_km2": 371.6
+  },
+  "42101000804": {
+    "crime_count": 377,
+    "land_area_km2": 0.1455,
+    "crimes_per_km2": 2591.9
+  },
+  "42101001202": {
+    "crime_count": 320,
+    "land_area_km2": 0.3086,
+    "crimes_per_km2": 1037.1
+  },
+  "42101001201": {
+    "crime_count": 515,
+    "land_area_km2": 0.3276,
+    "crimes_per_km2": 1572.3
+  },
+  "42101000803": {
+    "crime_count": 123,
+    "land_area_km2": 0.1528,
+    "crimes_per_km2": 804.9
+  },
+  "42101980900": {
+    "crime_count": 1207,
+    "land_area_km2": 17.2287,
+    "crimes_per_km2": 70.1
+  },
+  "42101002702": {
+    "crime_count": 152,
+    "land_area_km2": 0.3677,
+    "crimes_per_km2": 413.4
+  },
+  "42101003002": {
+    "crime_count": 183,
+    "land_area_km2": 0.227,
+    "crimes_per_km2": 806.3
+  },
+  "42101003001": {
+    "crime_count": 157,
+    "land_area_km2": 0.2265,
+    "crimes_per_km2": 693.0
+  },
+  "42101002802": {
+    "crime_count": 183,
+    "land_area_km2": 0.3627,
+    "crimes_per_km2": 504.6
+  },
+  "42101980700": {
+    "crime_count": 1021,
+    "land_area_km2": 5.9571,
+    "crimes_per_km2": 171.4
+  },
+  "42101002701": {
+    "crime_count": 135,
+    "land_area_km2": 0.2248,
+    "crimes_per_km2": 600.4
+  },
+  "42101980600": {
+    "crime_count": 216,
+    "land_area_km2": 1.2866,
+    "crimes_per_km2": 167.9
+  },
+  "42101033701": {
+    "crime_count": 249,
+    "land_area_km2": 0.9737,
+    "crimes_per_km2": 255.7
+  },
+  "42101033702": {
+    "crime_count": 178,
+    "land_area_km2": 1.0578,
+    "crimes_per_km2": 168.3
+  },
+  "42101031502": {
+    "crime_count": 375,
+    "land_area_km2": 0.5781,
+    "crimes_per_km2": 648.7
+  },
+  "42101031401": {
+    "crime_count": 344,
+    "land_area_km2": 0.5948,
+    "crimes_per_km2": 578.3
+  },
+  "42101031402": {
+    "crime_count": 220,
+    "land_area_km2": 0.5641,
+    "crimes_per_km2": 390.0
+  },
+  "42101016701": {
+    "crime_count": 395,
+    "land_area_km2": 0.254,
+    "crimes_per_km2": 1554.8
+  },
+  "42101016702": {
+    "crime_count": 564,
+    "land_area_km2": 0.3551,
+    "crimes_per_km2": 1588.3
+  },
+  "42101027901": {
+    "crime_count": 250,
+    "land_area_km2": 0.4158,
+    "crimes_per_km2": 601.3
+  },
+  "42101027902": {
+    "crime_count": 212,
+    "land_area_km2": 0.8898,
+    "crimes_per_km2": 238.3
+  },
+  "42101008101": {
+    "crime_count": 186,
+    "land_area_km2": 0.2437,
+    "crimes_per_km2": 763.2
+  },
+  "42101007102": {
+    "crime_count": 323,
+    "land_area_km2": 0.4158,
+    "crimes_per_km2": 776.9
+  },
+  "42101008802": {
+    "crime_count": 310,
+    "land_area_km2": 0.391,
+    "crimes_per_km2": 792.9
+  },
+  "42101008702": {
+    "crime_count": 255,
+    "land_area_km2": 0.2836,
+    "crimes_per_km2": 899.3
+  },
+  "42101008701": {
+    "crime_count": 144,
+    "land_area_km2": 0.2595,
+    "crimes_per_km2": 554.9
+  },
+  "42101008102": {
+    "crime_count": 290,
+    "land_area_km2": 0.3625,
+    "crimes_per_km2": 799.9
+  },
+  "42101008602": {
+    "crime_count": 341,
+    "land_area_km2": 0.3691,
+    "crimes_per_km2": 923.8
+  },
+  "42101037500": {
+    "crime_count": 124,
+    "land_area_km2": 1.0327,
+    "crimes_per_km2": 120.1
+  },
+  "42101980800": {
+    "crime_count": 17,
+    "land_area_km2": 2.1067,
+    "crimes_per_km2": 8.1
+  },
+  "42101018002": {
+    "crime_count": 238,
+    "land_area_km2": 0.4398,
+    "crimes_per_km2": 541.2
+  },
+  "42101008801": {
+    "crime_count": 102,
+    "land_area_km2": 0.1847,
+    "crimes_per_km2": 552.3
+  },
+  "42101012201": {
+    "crime_count": 173,
+    "land_area_km2": 0.3807,
+    "crimes_per_km2": 454.4
+  },
+  "42101009801": {
+    "crime_count": 118,
+    "land_area_km2": 0.298,
+    "crimes_per_km2": 396.0
+  },
+  "42101007101": {
+    "crime_count": 277,
+    "land_area_km2": 0.2533,
+    "crimes_per_km2": 1093.8
+  },
+  "42101002801": {
+    "crime_count": 104,
+    "land_area_km2": 0.223,
+    "crimes_per_km2": 466.5
+  },
+  "42101980500": {
+    "crime_count": 31,
+    "land_area_km2": 0.402,
+    "crimes_per_km2": 77.1
+  },
+  "42101000801": {
+    "crime_count": 52,
+    "land_area_km2": 0.1,
+    "crimes_per_km2": 520.2
+  },
+  "42101001101": {
+    "crime_count": 161,
+    "land_area_km2": 0.174,
+    "crimes_per_km2": 925.2
+  },
+  "42101027402": {
+    "crime_count": 281,
+    "land_area_km2": 0.5114,
+    "crimes_per_km2": 549.5
+  },
+  "42101008601": {
+    "crime_count": 123,
+    "land_area_km2": 0.2525,
+    "crimes_per_km2": 487.2
+  },
+  "42101036502": {
+    "crime_count": 73,
+    "land_area_km2": 1.7332,
+    "crimes_per_km2": 42.1
+  },
+  "42101036700": {
+    "crime_count": 515,
+    "land_area_km2": 0.802,
+    "crimes_per_km2": 642.2
+  },
+  "42101037600": {
+    "crime_count": 523,
+    "land_area_km2": 0.7173,
+    "crimes_per_km2": 729.1
+  },
+  "42101038600": {
+    "crime_count": 108,
+    "land_area_km2": 3.3044,
+    "crimes_per_km2": 32.7
+  },
+  "42101038500": {
+    "crime_count": 51,
+    "land_area_km2": 1.3389,
+    "crimes_per_km2": 38.1
+  },
+  "42101038700": {
+    "crime_count": 92,
+    "land_area_km2": 2.0532,
+    "crimes_per_km2": 44.8
+  },
+  "42101038800": {
+    "crime_count": 292,
+    "land_area_km2": 1.3835,
+    "crimes_per_km2": 211.1
+  },
+  "42101038900": {
+    "crime_count": 317,
+    "land_area_km2": 1.2806,
+    "crimes_per_km2": 247.5
+  },
+  "42101980000": {
+    "crime_count": 505,
+    "land_area_km2": 8.9225,
+    "crimes_per_km2": 56.6
+  },
+  "42101026900": {
+    "crime_count": 96,
+    "land_area_km2": 0.6147,
+    "crimes_per_km2": 156.2
+  },
+  "42101027000": {
+    "crime_count": 99,
+    "land_area_km2": 0.6422,
+    "crimes_per_km2": 154.2
+  },
+  "42101027100": {
+    "crime_count": 95,
+    "land_area_km2": 0.3723,
+    "crimes_per_km2": 255.2
+  },
+  "42101027200": {
+    "crime_count": 204,
+    "land_area_km2": 0.679,
+    "crimes_per_km2": 300.4
+  },
+  "42101027300": {
+    "crime_count": 399,
+    "land_area_km2": 0.938,
+    "crimes_per_km2": 425.4
+  },
+  "42101027500": {
+    "crime_count": 301,
+    "land_area_km2": 0.6068,
+    "crimes_per_km2": 496.0
+  },
+  "42101027600": {
+    "crime_count": 351,
+    "land_area_km2": 0.6637,
+    "crimes_per_km2": 528.8
+  },
+  "42101027700": {
+    "crime_count": 297,
+    "land_area_km2": 0.5424,
+    "crimes_per_km2": 547.6
+  },
+  "42101027800": {
+    "crime_count": 486,
+    "land_area_km2": 0.7247,
+    "crimes_per_km2": 670.6
+  },
+  "42101028000": {
+    "crime_count": 364,
+    "land_area_km2": 0.7183,
+    "crimes_per_km2": 506.7
+  },
+  "42101028100": {
+    "crime_count": 237,
+    "land_area_km2": 0.5035,
+    "crimes_per_km2": 470.7
+  },
+  "42101028200": {
+    "crime_count": 525,
+    "land_area_km2": 0.8558,
+    "crimes_per_km2": 613.5
+  },
+  "42101031800": {
+    "crime_count": 227,
+    "land_area_km2": 0.4643,
+    "crimes_per_km2": 488.9
+  },
+  "42101031900": {
+    "crime_count": 319,
+    "land_area_km2": 0.7733,
+    "crimes_per_km2": 412.5
+  },
+  "42101032000": {
+    "crime_count": 350,
+    "land_area_km2": 0.6815,
+    "crimes_per_km2": 513.5
+  },
+  "42101032100": {
+    "crime_count": 396,
+    "land_area_km2": 0.5529,
+    "crimes_per_km2": 716.2
+  },
+  "42101032300": {
+    "crime_count": 278,
+    "land_area_km2": 0.6,
+    "crimes_per_km2": 463.3
+  },
+  "42101032500": {
+    "crime_count": 442,
+    "land_area_km2": 0.8393,
+    "crimes_per_km2": 526.6
+  },
+  "42101032600": {
+    "crime_count": 455,
+    "land_area_km2": 0.8099,
+    "crimes_per_km2": 561.8
+  },
+  "42101989100": {
+    "crime_count": 220,
+    "land_area_km2": 2.665,
+    "crimes_per_km2": 82.6
+  },
+  "42101032900": {
+    "crime_count": 472,
+    "land_area_km2": 0.9229,
+    "crimes_per_km2": 511.4
+  },
+  "42101033000": {
+    "crime_count": 446,
+    "land_area_km2": 0.7329,
+    "crimes_per_km2": 608.6
+  },
+  "42101033200": {
+    "crime_count": 204,
+    "land_area_km2": 0.8284,
+    "crimes_per_km2": 246.3
+  },
+  "42101980300": {
+    "crime_count": 203,
+    "land_area_km2": 7.5943,
+    "crimes_per_km2": 26.7
+  },
+  "42101035500": {
+    "crime_count": 306,
+    "land_area_km2": 2.2901,
+    "crimes_per_km2": 133.6
+  },
+  "42101035800": {
+    "crime_count": 145,
+    "land_area_km2": 1.7578,
+    "crimes_per_km2": 82.5
+  },
+  "42101035900": {
+    "crime_count": 188,
+    "land_area_km2": 2.2447,
+    "crimes_per_km2": 83.8
+  },
+  "42101036000": {
+    "crime_count": 330,
+    "land_area_km2": 2.0431,
+    "crimes_per_km2": 161.5
+  },
+  "42101036100": {
+    "crime_count": 126,
+    "land_area_km2": 1.2304,
+    "crimes_per_km2": 102.4
+  },
+  "42101036203": {
+    "crime_count": 231,
+    "land_area_km2": 1.4755,
+    "crimes_per_km2": 156.6
+  },
+  "42101035302": {
+    "crime_count": 264,
+    "land_area_km2": 1.4986,
+    "crimes_per_km2": 176.2
+  },
+  "42101036201": {
+    "crime_count": 150,
+    "land_area_km2": 1.0319,
+    "crimes_per_km2": 145.4
+  },
+  "42101036302": {
+    "crime_count": 117,
+    "land_area_km2": 0.5027,
+    "crimes_per_km2": 232.7
+  },
+  "42101036900": {
+    "crime_count": 737,
+    "land_area_km2": 1.8592,
+    "crimes_per_km2": 396.4
+  },
+  "42101037300": {
+    "crime_count": 326,
+    "land_area_km2": 2.573,
+    "crimes_per_km2": 126.7
+  },
+  "42101037200": {
+    "crime_count": 463,
+    "land_area_km2": 1.029,
+    "crimes_per_km2": 450.0
+  },
+  "42101038300": {
+    "crime_count": 1284,
+    "land_area_km2": 3.0645,
+    "crimes_per_km2": 419.0
+  },
+  "42101039000": {
+    "crime_count": 735,
+    "land_area_km2": 2.0327,
+    "crimes_per_km2": 361.6
+  },
+  "42101037800": {
+    "crime_count": 582,
+    "land_area_km2": 3.7601,
+    "crimes_per_km2": 154.8
+  },
+  "42101037700": {
+    "crime_count": 722,
+    "land_area_km2": 0.7369,
+    "crimes_per_km2": 979.8
+  }
+}
