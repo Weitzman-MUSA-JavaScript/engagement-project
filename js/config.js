@@ -49,7 +49,7 @@ export const instanceSettings = {
 };
 
 export const dataSources = {
-  buildings: 'data/formatted_buildings.geojson',
+  buildings: 'data/vacant_buildings.geojson',
   zoning: 'data/portland_zoning.geojson',
   parks: 'data/portland_parks.geojson',
   neighborhoods: 'data/portland_neighborhoods.geojson',
@@ -66,46 +66,49 @@ export const propertyTypes = [
   'Institutional',
 ];
 
+export const reuseTypes = [
+  'Affordable Housing',
+  'Mixed-Use',
+  'Open Space & Parks',
+  'Small Business / Market',
+  'Commercial Space',
+  'Community / Cultural Space',
+];
+
 export const reuseCategories = {
-  'High-density Housing': {
-    id: 'high_density_housing',
-    label: 'High-Density Housing',
-    icon: '🏢',
-    color: '#1976d2',
-    description: 'Dense residential developments with high population density',
-  },
   'Affordable Housing': {
     id: 'affordable_housing',
     label: 'Affordable Housing',
-    icon: '🏘️',
-    color: '#388e3c',
+    color: '#fbf600',
     description: 'Housing that is affordable to low- and moderate-income households',
   },
   'Mixed-Use Development': {
     id: 'mixed_use_development',
     label: 'Mixed-Use Development',
-    icon: '🏬',
     color: '#ff9800',
     description: 'Developments that combine residential, commercial, and/or cultural uses in one space',
   },
   'Open Space & Parks': {
     id: 'open_space_parks',
     label: 'Open Space & Parks',
-    icon: '🌳',
     color: '#4caf50',
     description: 'Public parks, green spaces, and recreational areas for community use',
   },
   'Small Business / Market': {
     id: 'small_business_market',
     label: 'Small Business / Market',
-    icon: '🏪',
     color: '#fbc02d',
     description: 'Spaces for small businesses, local markets, and retail shops',
+  },
+  'Commercial Space': {
+    id: 'commercial_space',
+    label: 'Commercial Space',
+    color: '#e20000',
+    description: 'Housing that is affordable to low- and moderate-income households',
   },
   'Community / Cultural Space': {
     id: 'community_cultural_space',
     label: 'Community / Cultural Space',
-    icon: '🎭',
     color: '#9c27b0',
     description: 'Spaces for community gatherings, cultural events, and arts activities',
   },
@@ -125,7 +128,7 @@ export const fetchJsonSafe = async (url) => {
  * Shared Cloud Firestore configuration
  * project: 'engagement-project-87f9d'
  */
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: 'AIzaSyAWB8qbzd6yPZoBXORb0Xx--S3nf6z7_Hk',
   authDomain: 'engagement-project-87f9d.firebaseapp.com',
   projectId: 'engagement-project-87f9d',
