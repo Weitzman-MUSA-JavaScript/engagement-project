@@ -3,6 +3,7 @@
 // AI use has been an iterative process and has been used as a guide in this process
 // Import Turf to find which neighborhood a property is in (Week 11)
 import * as turf from '@turf/turf';
+import { Backend } from './backend.js';
 
 // bedroom types unit types etc
 // adapted from week 9 vibe_categories
@@ -168,7 +169,8 @@ function showRentForm(events, project, hoods) {
   });
   // From Week 9 vibe-panel.js. Stop the page from reloading when you submit the form.
   const form = panelBodyElement.querySelector('#rent-form');
-  form?.addEventListener('submit', (e) => {
+  // async lets use await
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     // Get the rent date and client name. Remove extra spaces around the name.
@@ -226,13 +228,44 @@ function showRentForm(events, project, hoods) {
     };
 
     // Send the rent info with the save-rent:submit
-    // From Week 9 vibe-panel.js
-    events.dispatchEvent(new CustomEvent('save-rent:submit', {
-      detail: { rentData },
-    }));
+    // From week 11 handleformsubmit
+    // Find the submit button and save what it says
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
 
-    // Show the thank-you message. In Milestone 3, wait for the save to go through first.
-    showThankYou(rentData);
+    // show the loading
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+
+    // Let the app know we're saving
+    events.dispatchEvent(new CustomEvent('save-rent:submit'));
+
+    try {
+      // save the rent record
+      const result = await Backend.saveRent(rentData);
+
+      // tell the app it saved
+      events.dispatchEvent(new CustomEvent('save-rent:success', {
+        detail: { rent: result },
+      }));
+    } catch (error) {
+      console.error('Error submitting rent:', error);
+
+      // error message
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'message error';
+      errorDiv.textContent = 'Error submitting rent record. Please try again.';
+      form.insertBefore(errorDiv, form.firstChild);
+
+      // Reset button
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+
+      // Tell the app the save failed and pass along the error
+      events.dispatchEvent(new CustomEvent('save-rent:error', {
+        detail: { error },
+      }));
+    }
   });
 }
 
@@ -247,6 +280,10 @@ function initRentForm(el, hoods, events) {
   // Show the form when a housing dot is clicked
   events.addEventListener('project-selected', (e) => {
     showRentForm(events, e.detail.project, hoods);
+  });
+  // Show the thank-you when the save succeeds
+  events.addEventListener('save-rent:success', (e) => {
+    showThankYou(e.detail?.rent);
   });
 }
 
