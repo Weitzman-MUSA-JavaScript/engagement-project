@@ -41,11 +41,12 @@ function deriveStatus(props) {
  * @param {string} [url=PROPERTY_URL]
  * @returns {Promise<Array<{id: string, name: string, label: string, center: number[]|null, feature: object}>>}
  */
-async function getProperties(url = PROPERTY_URL) {
+async function getBuildings(url = PROPERTY_URL) {
   const geojson = await fetchJsonSafe(url);
   const seen = new Set();
   const property = [];
 
+  // for every object in the property_url, grab its features, create a list of building entries
   for (const feature of geojson.features || []) {
     if (!feature?.geometry) continue;
     const props = feature.properties || {};
@@ -53,6 +54,8 @@ async function getProperties(url = PROPERTY_URL) {
     const name = props['abandoned:name'] || props.name || props.old_name || props['disused:name'] || null;
     const label = address || name;
     const id = String(props['@id'] ?? feature.id ?? label ?? '');
+
+    // add if new label
     if (!label || !id || seen.has(id)) continue;
     seen.add(id);
 
@@ -92,7 +95,7 @@ async function getProperties(url = PROPERTY_URL) {
  *
  * @param {maplibregl.Map} map
  */
-async function propertySelect(map) {
+async function buildingSelect(map) {
   const input = document.querySelector('#search-address');
   const resetButton = document.querySelector('#address-clear');
   const suggestionsList = document.querySelector('#address-suggestions');
@@ -100,7 +103,7 @@ async function propertySelect(map) {
   if (!input || !suggestionsList) return;
 
   let property = [];
-  property = await getProperties();
+  property = await getBuildings();
 
   const flyToView = (view) => {
     if (!map || !view) return;
@@ -126,10 +129,8 @@ async function propertySelect(map) {
   const getFiltered = (query) => {
     const q = query.trim().toLowerCase();
     if (!q) return property;
-    return property.filter(
-      (n) =>
-        n.label.toLowerCase().includes(q) ||
-        (n.name && n.name.toLowerCase().includes(q)),
+    return property.filter((n) =>
+      n.label.toLowerCase().includes(q) || (n.name && n.name.toLowerCase().includes(q)),
     );
   };
 
@@ -192,9 +193,7 @@ async function propertySelect(map) {
   if (form) {
     form.addEventListener('submit', (evt) => evt.preventDefault());
     form.addEventListener('reset', () => selectProperty(null));
-  } else if (resetButton) {
-    resetButton.addEventListener('click', () => selectProperty(null));
-  }
+  };
 
   document.addEventListener('click', (evt) => {
     if (!evt.target.closest('#address-search-container')) {
@@ -208,7 +207,7 @@ async function propertySelect(map) {
  * calculating neighborhood, zoning, park distance, opportunity zone,
  * neighborhood score, and storefront improvement area metrics.
  */
-const PropertyAnalysis = {
+const BuildingAnalysis = {
   zoning: null,
   parks: null,
   opportunityZones: null,
@@ -220,17 +219,17 @@ const PropertyAnalysis = {
 
   /**
    * Fetch and cache a GeoJSON reference layer once.
-   * @param {string} key - Cache key on PropertyAnalysis
+   * @param {string} key - Cache key on BuildingAnalysis
    * @param {string} url - GeoJSON URL
    * @returns {Promise<Object|null>}
    */
   _getLayer: async (key, url) => {
-    if (PropertyAnalysis[key]) return PropertyAnalysis[key];
-    PropertyAnalysis._promises[key] ||= fetchJsonSafe(url).then((data) => {
-      PropertyAnalysis[key] = data;
+    if (BuildingAnalysis[key]) return BuildingAnalysis[key];
+    BuildingAnalysis._promises[key] ||= fetchJsonSafe(url).then((data) => {
+      BuildingAnalysis[key] = data;
       return data;
     });
-    return PropertyAnalysis._promises[key];
+    return BuildingAnalysis._promises[key];
   },
 
   /**
@@ -245,19 +244,19 @@ const PropertyAnalysis = {
   },
 
   getNeighborhoods: async () => {
-    if (PropertyAnalysis.neighborhoods) return PropertyAnalysis.neighborhoods;
-    PropertyAnalysis._promises.neighborhoods ||= getNeighborhoods().then((data) => {
-      PropertyAnalysis.neighborhoods = data;
+    if (BuildingAnalysis.neighborhoods) return BuildingAnalysis.neighborhoods;
+    BuildingAnalysis._promises.neighborhoods ||= getNeighborhoods().then((data) => {
+      BuildingAnalysis.neighborhoods = data;
       return data;
     });
-    return PropertyAnalysis._promises.neighborhoods;
+    return BuildingAnalysis._promises.neighborhoods;
   },
 
-  getZoning: () => PropertyAnalysis._getLayer('zoning', ZONING_URL),
-  getParks: () => PropertyAnalysis._getLayer('parks', PARKS_URL),
-  getOpportunityZones: () => PropertyAnalysis._getLayer('opportunityZones', OPPORTUNITY_URL),
-  getNeighborhoodScores: () => PropertyAnalysis._getLayer('neighborhoodScores', SCORE_URL),
-  getStoreImproveAreas: () => PropertyAnalysis._getLayer('storeImproveAreas', SIA_URL),
+  getZoning: () => BuildingAnalysis._getLayer('zoning', ZONING_URL),
+  getParks: () => BuildingAnalysis._getLayer('parks', PARKS_URL),
+  getOpportunityZones: () => BuildingAnalysis._getLayer('opportunityZones', OPPORTUNITY_URL),
+  getNeighborhoodScores: () => BuildingAnalysis._getLayer('neighborhoodScores', SCORE_URL),
+  getStoreImproveAreas: () => BuildingAnalysis._getLayer('storeImproveAreas', SIA_URL),
 
   /**
    * Extract status from feature.properties and formats it nicely
@@ -284,10 +283,10 @@ const PropertyAnalysis = {
    * @returns {Promise<object|null>} Matching neighborhood entry, or null if not found
    */
   getNeighborhoodForProperty: async (property) => {
-    const propertyPoint = PropertyAnalysis._getPoint(property);
+    const propertyPoint = BuildingAnalysis._getPoint(property);
     if (!propertyPoint) return null;
 
-    const neighborhoods = await PropertyAnalysis.getNeighborhoods();
+    const neighborhoods = await BuildingAnalysis.getNeighborhoods();
     for (const neighborhood of neighborhoods || []) {
       if (neighborhood.feature && turf.booleanPointInPolygon(propertyPoint, neighborhood.feature)) {
         return neighborhood;
@@ -302,10 +301,10 @@ const PropertyAnalysis = {
    * @returns {Promise<object|null>} Matching zoning description entry, or null if not found
    */
   zoningForProperty: async (property) => {
-    const propertyPoint = PropertyAnalysis._getPoint(property);
+    const propertyPoint = BuildingAnalysis._getPoint(property);
     if (!propertyPoint) return null;
 
-    const zoningGeojson = await PropertyAnalysis.getZoning();
+    const zoningGeojson = await BuildingAnalysis.getZoning();
     if (!zoningGeojson) return null;
 
     for (const feature of zoningGeojson.features || []) {
@@ -325,10 +324,10 @@ const PropertyAnalysis = {
    * @returns {Promise<number|null>} The distance to the nearest park in miles, or null if not found.
    */
   parkDistance: async (property) => {
-    const propertyPoint = PropertyAnalysis._getPoint(property);
+    const propertyPoint = BuildingAnalysis._getPoint(property);
     if (!propertyPoint) return null;
 
-    const parksGeojson = await PropertyAnalysis.getParks();
+    const parksGeojson = await BuildingAnalysis.getParks();
     if (!parksGeojson) return null;
 
     let minDistance = Infinity;
@@ -348,10 +347,10 @@ const PropertyAnalysis = {
    * @returns {Promise<boolean>} True if the property is in an opportunity zone, false otherwise.
    */
   getOpportunityZoneStatus: async (property) => {
-    const propertyPoint = PropertyAnalysis._getPoint(property);
+    const propertyPoint = BuildingAnalysis._getPoint(property);
     if (!propertyPoint) return false;
 
-    const opportunityGeojson = await PropertyAnalysis.getOpportunityZones();
+    const opportunityGeojson = await BuildingAnalysis.getOpportunityZones();
     if (!opportunityGeojson) return false;
 
     for (const feature of opportunityGeojson.features || []) {
@@ -368,10 +367,10 @@ const PropertyAnalysis = {
    * @returns {Promise<number|null>} The neighborhood score, or null if not found.
    */
   getNeighborhoodScore: async (property) => {
-    const propertyPoint = PropertyAnalysis._getPoint(property);
+    const propertyPoint = BuildingAnalysis._getPoint(property);
     if (!propertyPoint) return null;
 
-    const scoreGeojson = await PropertyAnalysis.getNeighborhoodScores();
+    const scoreGeojson = await BuildingAnalysis.getNeighborhoodScores();
     if (!scoreGeojson) return null;
 
     for (const feature of scoreGeojson.features || []) {
@@ -388,10 +387,10 @@ const PropertyAnalysis = {
    * @returns {Promise<number|string|null>} The SIA funding value, or null if not in an SIA.
    */
   getStoreImproveAreaPercent: async (property) => {
-    const propertyPoint = PropertyAnalysis._getPoint(property);
+    const propertyPoint = BuildingAnalysis._getPoint(property);
     if (!propertyPoint) return null;
 
-    const siaGeojson = await PropertyAnalysis.getStoreImproveAreas();
+    const siaGeojson = await BuildingAnalysis.getStoreImproveAreas();
     if (!siaGeojson) return null;
 
     for (const feature of siaGeojson.features || []) {
@@ -404,8 +403,8 @@ const PropertyAnalysis = {
 };
 
 export {
-  propertySelect,
-  getProperties,
+  buildingSelect,
+  getBuildings,
   deriveStatus,
-  PropertyAnalysis,
+  BuildingAnalysis,
 };

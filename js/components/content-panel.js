@@ -1,4 +1,4 @@
-import { initPropertyInfo } from './reuse-property-panel.js';
+import { initPropertyInfo } from './reuse-idea-panel.js';
 import { initAlertForm } from './new-property-panel.js';
 
 let currentView = null;
@@ -23,38 +23,16 @@ function initContentPanel(events, element) {
  */
 function setupEventListeners(events) {
   // Listen for property selection (reuse-property-panel)
-  events.addEventListener('set-location', (e) => {
+  events.addEventListener('new-idea', (e) => {
     const detail = e.detail || {};
-    const location = detail.location || (
-      typeof detail.lng === 'number' && typeof detail.lat === 'number'
-        ? {
-            type: 'Feature',
-            geometry: { type: 'Point', coordinates: [detail.lng, detail.lat] },
-            properties: { name: detail.placeName || null },
-          }
-        : null
-    );
-    if (!location) return;
-
-    if (detail.source === 'map-click') {
-      showAlertForm(events, location);
-    } else {
-      showPropertyInfo(events, location);
-    }
+    const location = detail.location;
+    showPropertyInfo(events, location);
   });
 
   // Listen for new property form request (new-property-panel)
-  events.addEventListener('show-suggestion-form', (e) => {
+  events.addEventListener('new-property', (e) => {
     const detail = e.detail || {};
-    const location = detail.location || (
-      typeof detail.lng === 'number' && typeof detail.lat === 'number'
-        ? {
-            type: 'Feature',
-            geometry: { type: 'Point', coordinates: [detail.lng, detail.lat] },
-            properties: { name: detail.placeName || null },
-          }
-        : null
-    );
+    const location = detail.location;
     showAlertForm(events, location, detail);
   });
 
@@ -68,19 +46,26 @@ function setupEventListeners(events) {
   events.addEventListener('cancel-reuse', () => {
     hidePanel(events);
   });
-  events.addEventListener('submit-reuse-suggestion', () => {
+  events.addEventListener('submit-reuse-idea', () => {
     hidePanel(events);
   });
   events.addEventListener('submit-new-property', () => {
     hidePanel(events);
   });
 
-  // // Listen for suggestion save completion
-  // events.addEventListener('save-suggestion:complete', (e) => {
-  //   if (e.detail.success) {
-  //     showThankYouMessage(events, e.detail.suggestion);
-  //   }
-  // });
+  // Listen for new property save completion
+  events.addEventListener('save-property:complete', (e) => {
+    if (e.detail.success) {
+      showThankYouMessage(events, e.detail.suggestion, 'property');
+    }
+  });
+
+  // Listen for new idea save completion
+  events.addEventListener('save-idea:complete', (e) => {
+    if (e.detail.success) {
+      showThankYouMessage(events, e.detail.suggestion, 'idea');
+    }
+  });
 
   // Add escape key to close
   document.addEventListener('keydown', (e) => {
@@ -91,7 +76,7 @@ function setupEventListeners(events) {
 }
 
 /**
- * Show the content panel with slide-in animation
+ * Show the content panel
  */
 function showPanel() {
   contentPanelElement.classList.remove('hidden');
@@ -99,7 +84,7 @@ function showPanel() {
 }
 
 /**
- * Hide the content panel with slide-out animation and clear selected location
+ * Hide the content panel and clear selected location
  * @param {EventTarget} events - Event bus for dispatching unset-location event
  */
 function hidePanel(events) {
@@ -159,45 +144,53 @@ function showAlertForm(events, location) {
   showPanel();
 }
 
-// /**
-//  * Show thank you message after successful suggestion submission
-//  * @param {EventTarget} events - Event bus for component communication
-//  * @param {Object} suggestion - The submitted suggestion object
-//  */
-// function showThankYouMessage(events, suggestion) {
-//   currentView = null;
+/**
+ * Show thank you message after successful submission
+ * @param {EventTarget} events - Event bus for component communication
+ * @param {Object} suggestion - The submitted idea or property object
+ * @param {'idea'|'property'} [type='idea'] - Submission type
+ */
+function showThankYouMessage(events, suggestion, type = 'idea') {
+  currentView = null;
 
-//   contentPanelElement.innerHTML = `
-//     <div class="panel-header">
-//       <div class="panel-handle"></div>
-//       <h2 class="panel-title">Thank You!</h2>
-//     </div>
-//     <div class="panel-content">
-//       <div class="message success">
-//         <p>Your suggestion has been submitted successfully!</p>
-//       </div>
-//       <div class="info-section">
-//         <h3>What happens next?</h3>
-//         <p>Your suggestion will be considered along with others in the area. The city reviews suggestions regularly and uses them to help plan future bikeshare expansion.</p>
-//         <p>For direct feedback on bikeshare planning, contact your city's transportation department.</p>
-//       </div>
-//       <button class="btn btn-primary" id="close-thank-you">Close</button>
-//     </div>
-//   `;
+  const isNewProperty = type === 'property' || suggestion?.id?.startsWith('newProperty_');
+  const summaryText = isNewProperty
+    ? 'Your abandoned/vacant property alert has been submitted successfully!'
+    : 'Your adaptive reuse idea has been submitted successfully!';
+  const nextStepsText = isNewProperty
+    ? 'Thank you for reporting an abandoned/vacant property. It has been recorded by our servers for further verification.'
+    : 'Your idea has been added to the sidebar where community members can review and vote on proposals for this building.';
 
-//   const closeBtn = contentPanelElement.querySelector('#close-thank-you');
-//   closeBtn.addEventListener('click', () => {
-//     hidePanel(events);
-//   });
+  contentPanelElement.innerHTML = `
+    <div class="panel-header">
+      <div class="panel-handle"></div>
+      <h2 class="panel-title">Thank You!</h2>
+    </div>
+    <div class="panel-content">
+      <div class="message success">
+        <p>${summaryText}</p>
+      </div>
+      <div class="info-section">
+        <h3>What happens next?</h3>
+        <p>${nextStepsText}</p>
+      </div>
+      <button class="btn btn-primary" id="close-thank-you">Close</button>
+    </div>
+  `;
 
-//   showPanel();
+  const closeBtn = contentPanelElement.querySelector('#close-thank-you');
+  closeBtn.addEventListener('click', () => {
+    hidePanel(events);
+  });
 
-//   // Auto-close after 5 seconds
-//   setTimeout(() => {
-//     if (currentView === null) {
-//       hidePanel(events);
-//     }
-//   }, 5000);
-// }
+  showPanel();
+
+  // Auto-close after 5 seconds
+  setTimeout(() => {
+    if (currentView === null) {
+      hidePanel(events);
+    }
+  }, 5000);
+}
 
 export { initContentPanel };
