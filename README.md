@@ -33,7 +33,9 @@ I also load the top 50 bars in the world, rated by the50.com, for a general reco
 <!-- List all data sources used by your application and include citations. -->
 
 * **Reference Data:** 
-The top 50 bars are downloaded from the50.com. The data is manually paired with addresses and geocoded into geojson file. Citation:
+The top 50 bars are downloaded from the50.com. The data is manually paired with addresses and geocoded into geojson file. 
+
+Citation: The 50. (2026). The best bars, stories and guides. The 50. https://www.the50.com/bars/
 
 * **Participant Contributed Data:** <
 The data was point data with attribute such as bar name, price range, bar type, rating, signature drink, etc. Everyone has the access to check the contributed data, while people have to finish a small easy quiz in order to upload the data. 
@@ -54,4 +56,5 @@ signature drink, and review.
 
 Firestore's onSnapshot() function enables real-time synchronization, allowing newly submitted recommendations to appear on other users' maps without requiring a manual refresh.
 
-
+## Limitations
+The web should be designed for all kinds of sprirts/beer/wine/cocktail lovers to engage. However, so far the quiz part is mixed up with all kinds of questions. A wine lover may not know cocktail that well and did not pass through the test. If I have more time I may prepare more questions with a section for different enthusiasts to select. 
