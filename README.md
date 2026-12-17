@@ -22,3 +22,4 @@ Because Portland's mandatory urban growth boundaries (UGB) limit suburban sprawl
 
 ## Future Work
 * Link reuse idea popups directly to corresponding zones on [Portland's Zoning Map](https://www.portlandmaps.com/bps/zoning/#/map/).
+* Add code workflow document to explain how everything works
