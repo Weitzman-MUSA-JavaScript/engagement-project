@@ -106,6 +106,11 @@ function showRentForm(events, project, hoods) {
           <span class="rent-client">${rent.client}</span>
           <span class="rent-date">${rent.rentDate}</span>
         </div>
+        ${rent.units.map((unit) => `
+          <p>${unit.bedrooms}, ${unit.bathrooms} bath:
+            HUD $${unit.hudRent.toLocaleString()},
+            market $${unit.marketRent.toLocaleString()}</p>
+        `).join('')}
       `;
     });
 
@@ -166,6 +171,9 @@ function showRentForm(events, project, hoods) {
         <p><strong>Neighborhood:</strong> ${neighborhood || 'Not Listed'}</p>
         <p><strong>Project ID: </strong> ${p.objectid}</p>
     </div>
+
+    <!-- Show this project's saved rents here -->
+    ${savedRentsHtml}
 
     <!--from week 6 dom_manipulation.. Draws a border around the bedroom rows with the title "Unit types"-->
     <fieldset>
