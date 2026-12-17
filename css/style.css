@@ -24,7 +24,7 @@ body {
 /* adding space inside the header and footer so the text doesn't touch the edges */
 header,
 footer {
-    padding: 0.5rem 1rem;
+    padding: 0.5rem;
     text-align:center
 }
 
@@ -42,8 +42,8 @@ header .info {
 
 /* making the footer text smaller and adding a line above it */
 footer {
-    font-size: 0.8rem;
-    border-top: 1px solid white;
+    font-size: 0.7rem;
+    border-top: 0.5px solid white;
 }
 
 /* filling the leftover space and hiding overflow */

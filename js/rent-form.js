@@ -88,7 +88,7 @@ function showRentForm(events, project, hoods) {
   const neighborhood = findNeighborhood(project, hoods);
 
   // From Week 11 bikeshare. Get the saved rents for the project I clicked.
-  const projectRents = savedRents.filter(rent => {
+  const projectRents = savedRents.filter((rent) => {
     return rent.projectId === p.objectid;
   });
 
