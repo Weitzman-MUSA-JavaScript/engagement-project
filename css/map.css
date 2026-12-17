@@ -28,7 +28,7 @@
 .search-container {
   position: relative;
   flex: 1 1 13rem;
-  max-width: 18rem;
+  max-width: 19rem;
   pointer-events: auto;
 }
 
@@ -321,7 +321,7 @@
   bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 500;
+  z-index: 15;
   align-items: center;
   justify-content: center;
   padding: 12px 20px;
