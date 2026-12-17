@@ -1,128 +1,24 @@
 # Portland, OR Community Ideas for Infill Development
 
-Access the site at this [link](https://canura8818.github.io/engagement-project/)
+Access the site at here: [Portland, OR Adaptive Reuse Community Engagement Project](https://canura8818.github.io/engagement-project/)
 
-Portland, OR is one of the more unique cities in the planning perspective. Through regional planning, the regional government that oversees the metropolitan area designated mandatory urban growth boundaries (UBG) for every community, which limit suburban sprawl. Initially, the boundaries were established, leaving adequate land for future growth in mind, but the metropolitan area has outgrown those projections, resulting in higher development costs due to high demand and low supply. Therefore, infill development and adaptive reuse will be key for the city and its surrounding area's future.
+Because Portland's mandatory urban growth boundaries (UGB) limit suburban sprawl, high demand and constrained land supply make infill development and adaptive reuse essential. This interactive web map gathers community input on how to redevelop abandoned and vacant properties across the city.
 
-## Project Proposal
+## Purpose & Audience
+* **Target Participants:** Younger adults in Portland (ages 18–36) who are most directly affected by long-term housing, transit, and neighborhood changes.
+* **Community Input:** Residents explore vacant buildings and parcels—layered with current land use and zoning data—to submit reuse ideas, comment on proposals, and upvote projects they support (e.g., affordable housing, parks, mixed-use, small businesses, adaptive reuse).
+* **End Users:** Planners, developers, community organizations, and local decision-makers can use these preference signals to align zoning decisions and investments with neighborhood priorities.
 
-Complete the following guiding statements to define the purpose and audience for your participation tool:
+## Features
+* **Search & Filtering:** Search by address, building, or neighborhood, paired with a sidebar displaying summary statistics, charts, filters, and trending sites.
+* **Area View:** Neighborhood-level overview of vacant properties, surrounding land use, zoning context, and basic statistics.
+* **Building View:** Site-specific details including building area, nearby parks, parking, and services, plus community comments and upvotes.
+* **Export Tools:** Review and share collected feedback and site summaries.
 
-1. **The specific participants/community I want to engage are...**
-   <!-- Describe the specific participants or community members you want to invite to participate. Be more specific than "the general public". -->
-   I am interested in engaging younger adults in Portland, especially those between the ages of 18 and 36. This group will experience the long-term impacts of today’s planning and development decisions most directly, especially in relation to housing affordability, transportation access, public space, and neighborhood change.
-   
-   Their participation can help planners and developers better understand what kinds of infill development are desirable, where those preferences are concentrated, and how strongly people support different redevelopment ideas.
+## Data & Tech Stack
+* **Reference Data:** Abandoned/vacant buildings from [Overpass Turbo / OpenStreetMap](https://overpass-turbo.eu/); zoning, land use, boundaries, transit, and parks from the [Portland OpenData Portal](https://gis-pdx.opendata.arcgis.com/).
+* **Contributed Data:** Stored as GeoJSON features containing submitted ideas, tags, comments, upvote counts, and top-ranked responses.
+* **Stack:** MapLibre GL JS, Vanilla JS, Cloud Firestore.
 
-2. **The contributions/input I am inviting them to make are...**
-   <!-- Describe what data, annotations, suggestions, or reports participants will contribute. -->
-   Participants are invited to interact with a map of **abandoned or vacant buildings and parcels in Portland**. Using the map interface, they can:
-
-   - view redevelopment opportunity sites
-   - annotate locations with ideas for future use
-   - comment on proposals from other users
-   - upvote ideas they support
-   - provide feedback on what kinds of development they would like to see in different neighborhoods
-
-   The basemap and reference layers will include **abandoned buildings data, current land use, and zoning information** so participants can better understand the planning context of each site.
-
-3. **The participants will benefit from contributing their input by...**
-   <!-- Explain how the participants themselves benefit from taking part. -->
-   Participants benefit by having a direct voice in shaping how underused land and buildings in Portland could be redeveloped. Their input can help influence projects toward uses that better reflect community priorities, such as:
-
-   - affordable housing
-   - open space and parks
-   - recreation areas
-   - neighborhood services
-   - markets and small business space
-   - mixed-use development
-   - adaptive reuse of existing buildings
-
-   By expressing both preferences and support levels, residents can help create a clearer signal to planners and developers about what kinds of projects are most wanted and most likely to succeed.
-
-4. **The users that will use the collected data are...**
-   <!-- Identify who will use the resulting data (these could be the same as the contributors, or a different group such as planners, organizers, or dispatchers). -->
-   The primary users of the collected data are:
-
-   - **planners**
-   - **developers**
-   - **community organizations**
-   - **local decision-makers**
-
-   These groups can use the data to better understand neighborhood priorities, identify patterns in redevelopment preferences, and support more responsive planning and investment decisions.
-
-5. **The collected data will benefit those users by...**
-   <!-- (Optional, if the users of the data are different from the participants contributing the input) Explain how the data will help those users make decisions or take action. -->
-   The collected data will help these users pursue projects that are more aligned with community needs and therefore more likely to be socially beneficial, economically viable, and publicly supported.
-
-   For planners, the data can support stronger community engagement and better-informed land use or zoning decisions. For developers, it can provide insight into local demand, preferred amenities, and redevelopment concepts that may attract long-term community support.
-
-## Overview
-
-<!-- Provide a high-level overview of the application, how it works, and how users interact with the map and interface. -->
-
-The application is designed as a **map-based dashboard** with an interactive interface for exploring redevelopment opportunities across Portland.
-
-### Core interface elements
-- **Top search bar** for addresses, buildings, and areas
-- **Main map view** displaying abandoned or vacant buildings and parcels
-- **Left-side panel** with summary statistics, charts, filters, and trending properties
-- **Building detail view** showing site-specific information when a user clicks on a property
-- **Commenting and voting tools** for collecting community ideas and feedback
-- **Export/report tools** for reviewing and sharing results
-
-### How it works
-Users can search for a specific address, building, or neighborhood and then explore available redevelopment sites. The tool supports two main ways of viewing information:
-
-#### Area view
-The area view gives users a neighborhood- or district-level overview, including:
-- abandoned or vacant buildings
-- surrounding land use patterns
-- zoning context
-- development opportunities
-- basic neighborhood statistics
-
-#### Building view
-The building view allows users to click on individual sites and see more detailed information, such as:
-- building area
-- nearby parks
-- nearby parking
-- surrounding services
-- comments and ideas submitted by other users
-- support levels through upvotes or reactions
-
-This structure allows users to move between broad neighborhood patterns and site-specific redevelopment ideas.
-
-## Data & Citations
-
-<!-- List all data sources used by your application and include citations. -->
-
-* **Reference Data:** <!-- Describe any reference layers (e.g. basemaps, boundaries, transit lines) and cite their sources. -->
-- **Abandoned/Vacant Buildings:** [Overpass Turbo / OpenStreetMap](https://overpass-turbo.eu/)
-- **City of Portland Open Data:** [Portland OpenData Portal](https://gis-pdx.opendata.arcgis.com/)
-
-Additional reference layers may include:
-- zoning
-- land use
-- administrative boundaries
-- transportation infrastructure
-- parks and public facilities
-
-* **Participant Contributed Data:** 
-<!-- Describe the schema/structure of the data that participants generate or contribute. -->
-Participants generate data through map interactions and feedback submissions.
-
-Proposed output structure:
-- **GeoJSON features** for each abandoned building or redevelopment site
-- attributes containing:
-  - submitted ideas
-  - number of upvotes
-  - comments
-  - top-ranked responses
-  - possible tags for preferred land use or redevelopment type
-
-## Technical Details
-<!-- Document key technical choices (e.g. Vanilla JS or Vue + Vite, Firebase/Firestore configuration, mapping libraries, external APIs, and instructions for running or deploying the project). -->
-- MapLibre
-- Vanilla JS
-- Firestore
+## Future Work
+* Link reuse idea popups directly to corresponding zones on [Portland's Zoning Map](https://www.portlandmaps.com/bps/zoning/#/map/).
