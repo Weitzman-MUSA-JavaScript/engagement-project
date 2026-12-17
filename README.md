@@ -20,16 +20,38 @@ Complete the following guiding statements to define the purpose and audience for
    The users that will use the collected data are the same as the contributers.
 
 ## Overview
+For cocktail or wine enthusiasts, it is always hard to find a "good" bar when they first travel to a new city. This platform gives them a opportunity to share with their best bar in different cities for reference. 
 
-<!-- Provide a high-level overview of the application, how it works, and how users interact with the map and interface. -->
+As a result, the aim of this project is to design a web for people to find a good bar within a city. People could engage through add a location of their recommaned bar, with details such as price range, overall rating, type of bar, signature drink, etc.
+
+The web is open to everyone, while the participants are limited to people with certain wine/cocktail/spirit knowledge. To achieve, I design a small quiz, partocopants have to pass the quiz in order to actually make contributions to the map. 
+
+I also load the top 50 bars in the world, rated by the50.com, for a general recommendation on my side to everyone. My goal is to make sure cocktail enthusiasts are engaged in the web, and everyone is also included when they want to seek info about bar. 
 
 ## Data & Citations
 
 <!-- List all data sources used by your application and include citations. -->
 
-* **Reference Data:** <!-- Describe any reference layers (e.g. basemaps, boundaries, transit lines) and cite their sources. -->
-* **Participant Contributed Data:** <!-- Describe the schema/structure of the data that participants generate or contribute. -->
+* **Reference Data:** 
+The top 50 bars are downloaded from the50.com. The data is manually paired with addresses and geocoded into geojson file. Citation:
+
+* **Participant Contributed Data:** <
+The data was point data with attribute such as bar name, price range, bar type, rating, signature drink, etc. Everyone has the access to check the contributed data, while people have to finish a small easy quiz in order to upload the data. 
 
 ## Technical Details
+This project was developed using HTML, CSS, and Vanilla JavaScript. JavaScript ES modules were used to separate different functionalities, including map visualization, location search, user contributions, the knowledge quiz, and database communication.
 
-<!-- Document key technical choices (e.g. Vanilla JS or Vue + Vite, Firebase/Firestore configuration, mapping libraries, external APIs, and instructions for running or deploying the project). -->
+The application was adapted from the MUSA 6110 example project and further developed to support bar discovery and community recommendations.
+
+Firebase Cloud Firestore was used to store user-generated bar
+recommendations. Firebase Anonymous Authentication allows users
+to submit recommendations without creating a personal account.
+
+Each submission is stored as a document in the `vibe_pins`
+collection, containing geographic coordinates and descriptive
+attributes such as bar name, category, rating, price range,
+signature drink, and review.
+
+Firestore's onSnapshot() function enables real-time synchronization, allowing newly submitted recommendations to appear on other users' maps without requiring a manual refresh.
+
+
