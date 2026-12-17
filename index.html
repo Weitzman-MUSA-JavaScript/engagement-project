@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find the Best Bars</title>
+
+  <!-- MapLibre GL JS v5 (supports 3D globe projection) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^5.0.0/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@^5.0.0/dist/maplibre-gl.js"></script>
+
+  <!-- Application Styles (MUSA Design Language) -->
+  <link rel="stylesheet" href="css/musa-base.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Main ES Module -->
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand">
+        <h1 class="app-title">Find the Best Bars</h1>
+      </div>
+      <div class="user-meta">
+        <button
+          type="button"
+          id="help-btn"
+          class="help-btn"
+          title="How to use this map"
+          aria-label="Open instructions">
+          Help
+        </button>
+        <button type="button" class="user-handle-badge" id="user-handle-badge" title="Change contributor name">
+          <span id="current-user-handle">Guest</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Viewport Area -->
+  <main class="viewport-main">
+
+    <div class="map-floating-controls">
+      <!-- Debounced Global Place Search (Week 7/8 pattern) -->
+      <div class="search-container" id="search-container">
+        <div class="search-input-wrapper">
+          <input
+            type="text"
+            id="place-search-input"
+            class="search-input"
+            placeholder="Search city or address" aria-label="Search city or address"
+            autocomplete="off"
+          >
+          <button id="geolocate-btn" class="geolocate-btn" title="Jump to my location">Locate me</button>
+        </div>
+        <ul id="place-suggestions" class="suggestions-list hidden"></ul>
+      </div>
+    </div>
+
+    <!-- MapLibre 3D Globe Container -->
+    <div id="map" class="globe-map-container"></div>
+
+    <!-- Center Crosshair for Pin Placement -->
+    <div class="map-center-target" id="map-center-target" title="Center point for new vibe pin">
+      <div class="target-ring"></div>
+      <div class="target-dot"></div>
+    </div>
+
+    <!-- Floating Action Button to Open New Pin Form -->
+    <button id="drop-pin-btn" class="btn-drop-pin">
+      <span class="btn-text">Recommend a Bar</span>
+    </button>
+
+    <!-- Sliding Content Panel (Bottom Sheet on Mobile, Side Panel on Desktop) -->
+    <aside id="content-panel" class="content-panel hidden">
+      <div class="panel-header">
+        <h2 id="panel-title" class="panel-title">Location Information</h2>
+        <button id="close-panel-btn" class="close-panel-btn" title="Close panel">✕</button>
+      </div>
+      <div id="panel-body" class="panel-body">
+        <!-- Injected dynamically by vibe-panel.js -->
+      </div>
+    </aside>
+  </main>
+  <dialog id="welcome-dialog" aria-labelledby="welcome-title">
+    <header>
+      <h2 id="welcome-title">About this map</h2>
+      <button id="welcome-close" aria-label="Close">&times;</button>
+    </header>
+    <p>Explore the World’s 50 Best Bars and recommendations from visitors. Select a marker to see details.</p>
+    <ul class="legend">
+      <li><span class="rank-key top10-marker">1</span> Top 10 bars</li>
+      <li><span class="rank-key">11</span> Ranked 11–50</li>
+      <li><span class="community-key"></span> Community recommendations</li>
+    </ul>
+    <p>To recommend a bar, select its location on the map. First-time contributors need two correct answers in a three-question quiz.</p>
+    <footer>
+      <label><input type="checkbox" id="welcome-remember"> Don’t show again</label>
+      <button id="welcome-start" class="btn-primary" autofocus>Got it</button>
+    </footer>
+  </dialog>
+</body>
+</html>
