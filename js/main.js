@@ -4,6 +4,7 @@ import { initPanel } from './panel.js';
 import { initMap } from './map.js';
 import { initRentForm } from './rent-form.js';
 import { initHousingSearch } from './housing-search.js';
+import { Backend } from './backend.js';
 
 // message shown
 const events = new EventTarget();
@@ -29,3 +30,5 @@ Object.assign(window, { map, data, events });
 // Set up the housing search
 const searchEl = document.querySelector('#housing-search');
 initHousingSearch(searchEl, data.housing, events);
+
+Backend.init(events);
