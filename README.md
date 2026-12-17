@@ -1,37 +1,26 @@
-# Project Name
+# Portland, OR Community Ideas for Infill Development
 
-A brief title and one-line description of your project.
+Access the site at here: [Portland, OR Adaptive Reuse Community Engagement Project](https://canura8818.github.io/engagement-project/)
 
-## Project Proposal
+Because Portland's mandatory urban growth boundaries (UGB) limit suburban sprawl, high demand and constrained land supply make infill development and adaptive reuse essential. This interactive web map gathers community input on how to redevelop abandoned and vacant properties across the city.
 
-Complete the following guiding statements to define the purpose and audience for your participation tool:
+## Purpose & Audience
+* **Target Participants:** Younger adults in Portland (ages 18–36) who are most directly affected by long-term housing, transit, and neighborhood changes.
+* **Community Input:** Residents explore vacant buildings and parcels—layered with current land use and zoning data—to submit reuse ideas, comment on proposals, and upvote projects they support (e.g., affordable housing, parks, mixed-use, small businesses, adaptive reuse).
+* **End Users:** Planners, developers, community organizations, and local decision-makers can use these preference signals to align zoning decisions and investments with neighborhood priorities.
 
-1. **The specific participants/community I want to engage are...**
-   <!-- Describe the specific participants or community members you want to invite to participate. Be more specific than "the general public". -->
+## Features
+* **Search & Filtering:** Search by address, building, or neighborhood, paired with a sidebar displaying summary statistics, charts, filters, and trending sites.
+* **Area View:** Neighborhood-level overview of vacant properties, surrounding land use, zoning context, and basic statistics.
+* **Building View:** Site-specific details including building area, nearby parks, parking, and services, plus community comments and upvotes.
+* **Export Tools:** Review and share collected feedback and site summaries.
 
-2. **The contributions/input I am inviting them to make are...**
-   <!-- Describe what data, annotations, suggestions, or reports participants will contribute. -->
+## Data & Tech Stack
+* **Reference Data:** Abandoned/vacant buildings from [Overpass Turbo / OpenStreetMap](https://overpass-turbo.eu/); zoning, land use, boundaries, transit, and parks from the [Portland OpenData Portal](https://gis-pdx.opendata.arcgis.com/).
+* **Contributed Data:** Stored as GeoJSON features containing submitted ideas, tags, comments, upvote counts, and top-ranked responses.
+* **Stack:** MapLibre GL JS, Vanilla JS, Cloud Firestore.
+* **AI:** This project was done with the assistance of Google Antigravity
 
-3. **The participants will benefit from contributing their input by...**
-   <!-- Explain how the participants themselves benefit from taking part. -->
-
-4. **The users that will use the collected data are...**
-   <!-- Identify who will use the resulting data (these could be the same as the contributors, or a different group such as planners, organizers, or dispatchers). -->
-
-5. **The collected data will benefit those users by...**
-   <!-- (Optional, if the users of the data are different from the participants contributing the input) Explain how the data will help those users make decisions or take action. -->
-
-## Overview
-
-<!-- Provide a high-level overview of the application, how it works, and how users interact with the map and interface. -->
-
-## Data & Citations
-
-<!-- List all data sources used by your application and include citations. -->
-
-* **Reference Data:** <!-- Describe any reference layers (e.g. basemaps, boundaries, transit lines) and cite their sources. -->
-* **Participant Contributed Data:** <!-- Describe the schema/structure of the data that participants generate or contribute. -->
-
-## Technical Details
-
-<!-- Document key technical choices (e.g. Vanilla JS or Vue + Vite, Firebase/Firestore configuration, mapping libraries, external APIs, and instructions for running or deploying the project). -->
+## Future Work
+* Link reuse idea popups directly to corresponding zones on [Portland's Zoning Map](https://www.portlandmaps.com/bps/zoning/#/map/).
+* Add code workflow document to explain how everything works

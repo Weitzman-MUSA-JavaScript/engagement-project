@@ -1,0 +1,2051 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-15T23:33:20Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/39376252",
+      "properties": {
+        "@id": "way/39376252",
+        "abandoned": "yes",
+        "abandoned:name": "Gordon's Fireplace Shop",
+        "address": "3300 Northeast Broadway, Portland, OR 97232",
+        "building": "yes",
+        "building:levels": "3",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6302275,
+          45.5349492
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/109719212",
+      "properties": {
+        "@id": "way/109719212",
+        "address": "9880 Southeast Washington Street, Portland, OR 97216",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5606704,
+          45.51806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/134067149",
+      "properties": {
+        "@id": "way/134067149",
+        "address": "Lloyd Center, Portland, OR 97232",
+        "brand": "Dollar Tree",
+        "building": "retail",
+        "check_date": "2026-08-01",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6531826,
+          45.5340307
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/152299871",
+      "properties": {
+        "@id": "way/152299871",
+        "address": "900 Southwest 4th Avenue, Portland, OR 97204",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6770418,
+          45.5169663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/207100280",
+      "properties": {
+        "@id": "way/207100280",
+        "address": null,
+        "building": "yes",
+        "building:levels": "3",
+        "building:year_built": "1883",
+        "name": "Sinnott House",
+        "vacant": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6737505,
+          45.5239845
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/216654935",
+      "properties": {
+        "@id": "way/216654935",
+        "address": "6112 Southeast Foster Road, Portland, OR 97206",
+        "building": "commercial",
+        "ele": "71.1",
+        "height": "5.9",
+        "opening_hours": "11:00-01:00",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6003986,
+          45.4909094
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/255695805",
+      "properties": {
+        "@id": "way/255695805",
+        "abandoned": "yes",
+        "address": "2440 Southeast César E. Chávez Boulevard, Portland, OR 97214",
+        "building": "retail",
+        "height": "8.0",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6221264,
+          45.5051187
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/291654641",
+      "properties": {
+        "@id": "way/291654641",
+        "address": "7129 Southeast Foster Road, Portland, OR 97206",
+        "building": "commercial",
+        "name": "The Maple Leaf",
+        "note": "Was a restaurant; closed indefinitely due to fire",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5895455,
+          45.4869047
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/295044695",
+      "properties": {
+        "@id": "way/295044695",
+        "address": "8205 Southwest Barbur Boulevard, Portland, OR 97219",
+        "demolished:building": "yes",
+        "disused:shop": "party",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6975381,
+          45.4664348
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/297838843",
+      "properties": {
+        "@id": "way/297838843",
+        "address": "7872-7878 Southwest Capitol Highway, Portland, OR 97219",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.714385,
+          45.4675539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/298681198",
+      "properties": {
+        "@id": "way/298681198",
+        "address": "7641 Southwest Barbur Boulevard, Portland, OR 97219",
+        "building": "retail",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6919229,
+          45.4693617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/298681203",
+      "properties": {
+        "@id": "way/298681203",
+        "address": "7660 Southwest Barbur Boulevard, Portland, OR 97219",
+        "building": "retail",
+        "dog": "yes",
+        "opening_hours": "Mo-Fr 07:00-19:00; Sa 09:00-16:00",
+        "phone": "+1-503-246-3647",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6916911,
+          45.4688059
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/300547757",
+      "properties": {
+        "@id": "way/300547757",
+        "address": "9049 Southwest Barbur Boulevard, Portland, OR 97219",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7091045,
+          45.4598458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/337137188",
+      "properties": {
+        "@id": "way/337137188",
+        "address": "9045 Southwest Barbur Boulevard, Unit 102, Portland, OR 97219",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7088548,
+          45.4600372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/337137294",
+      "properties": {
+        "@id": "way/337137294",
+        "address": "9045 Southwest Barbur Boulevard, Unit 108, Portland, OR 97219",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7092527,
+          45.4600559
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/337137300",
+      "properties": {
+        "@id": "way/337137300",
+        "address": "9045 Southwest Barbur Boulevard, Unit 110, Portland, OR 97219",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7092492,
+          45.4602073
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/343372450",
+      "properties": {
+        "@id": "way/343372450",
+        "address": "10065 Southwest Barbur Boulevard, Portland, OR 97219",
+        "building": "yes",
+        "drive_through": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7232705,
+          45.4530446
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/343372455",
+      "properties": {
+        "@id": "way/343372455",
+        "address": "10075 Southwest Barbur Boulevard, Unit 7, Portland, OR 97219",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7240518,
+          45.4529771
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/343372456",
+      "properties": {
+        "@id": "way/343372456",
+        "address": "10075 Southwest Barbur Boulevard, Unit 6B, Portland, OR 97219",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7240514,
+          45.4530812
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/343372487",
+      "properties": {
+        "@id": "way/343372487",
+        "address": "10075 Southwest Barbur Boulevard, Unit 2, Portland, OR 97219",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7240641,
+          45.4528119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/360645298",
+      "properties": {
+        "@id": "way/360645298",
+        "address": "3535 North Vancouver Avenue, Portland, OR 97227",
+        "building": "retail",
+        "building:levels": "1",
+        "ele": "53.8",
+        "height": "5.5",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6681825,
+          45.5488838
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/367896913",
+      "properties": {
+        "@id": "way/367896913",
+        "abandoned": "yes",
+        "address": "5538 Southeast 22nd Avenue, Portland, OR 97202",
+        "building": "yes",
+        "building:levels": "1",
+        "ele": "17.8",
+        "height": "6.5",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6432817,
+          45.4825078
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/367929816",
+      "properties": {
+        "@id": "way/367929816",
+        "address": "3226 Southeast Division Street, Portland, OR 97202",
+        "amenity": "restaurant",
+        "building": "yes",
+        "building:levels": "1",
+        "check_date": "2026-02-17",
+        "cuisine": "thai",
+        "disused": "yes",
+        "disused:amenity": "restaurant",
+        "ele": "42.2",
+        "height": "7.7",
+        "name": "OK Chicken and Khao Soi",
+        "opening_hours": "Th-Su 17:00-22:00",
+        "outdoor_seating": "yes",
+        "phone": "+15032314040",
+        "website": "https://okchickenandkhaosoi.com/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6321704,
+          45.5046041
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/368065735",
+      "properties": {
+        "@id": "way/368065735",
+        "address": null,
+        "building": "yes",
+        "building:levels": "2",
+        "ele": "50.1",
+        "height": "4.8",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6304657,
+          45.5321202
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/368073451",
+      "properties": {
+        "@id": "way/368073451",
+        "address": "9501 North Ivanhoe Street, Portland, OR 97203, US",
+        "building": "yes",
+        "building:levels": "1",
+        "ele": "38.7",
+        "shop": "vacant",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7601287,
+          45.5947579
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/368251815",
+      "properties": {
+        "@id": "way/368251815",
+        "abandoned": "yes",
+        "address": "2306 Southeast César E. Chávez Boulevard, Portland, OR 97214",
+        "building": "yes",
+        "building:levels": "1",
+        "ele": "47.1",
+        "height": "3.5",
+        "old_name": "Hawthorne Family Medicine",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6224169,
+          45.5059746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/368270929",
+      "properties": {
+        "@id": "way/368270929",
+        "abandoned": "yes",
+        "address": null,
+        "building": "yes",
+        "building:levels": "1",
+        "ele": "77.2",
+        "height": "5.0",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5785294,
+          45.5428741
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/368399572",
+      "properties": {
+        "@id": "way/368399572",
+        "abandoned": "yes",
+        "address": "6520 Northeast Sandy Boulevard, Portland, OR 97213",
+        "building": "detached",
+        "building:levels": "1",
+        "ele": "80.5",
+        "height": "5.6",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5956161,
+          45.5455187
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/368427786",
+      "properties": {
+        "@id": "way/368427786",
+        "abandoned": "yes",
+        "address": "2706 Northeast 58th Avenue, Portland, OR 97213",
+        "building": "detached",
+        "building:levels": "2",
+        "ele": "82.1",
+        "height": "8.4",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6033379,
+          45.5424446
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/368433856",
+      "properties": {
+        "@id": "way/368433856",
+        "address": "4845 Northeast Sandy Boulevard, Portland, OR 97213",
+        "building": "yes",
+        "building:levels": "2",
+        "check_date": "2026-11-12",
+        "ele": "58.9",
+        "height": "9.3",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6131853,
+          45.5392731
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/369769906",
+      "properties": {
+        "@id": "way/369769906",
+        "address": "7238 Southeast Foster Road, Portland, OR 97206",
+        "building": "retail",
+        "building:levels": "1",
+        "ele": "71.0",
+        "height": "6.8",
+        "name": "Portland Mercado",
+        "note": "Closed indefinitely due to fire",
+        "opening_hours": "Mo-Fr 10:00-20:00, Sa-Su 10:00-21:00",
+        "shop": "vacant",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5883642,
+          45.4859444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/370103942",
+      "properties": {
+        "@id": "way/370103942",
+        "abandoned": "yes",
+        "address": "7353 Southeast 92nd Avenue, Portland, OR 97266",
+        "building": "yes",
+        "building:levels": "1",
+        "ele": "61.7",
+        "height": "5.7",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5690417,
+          45.4694108
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/386579852",
+      "properties": {
+        "@id": "way/386579852",
+        "address": "8238 North Denver Avenue, Portland, OR 97217",
+        "building": "yes",
+        "disused": "yes",
+        "disused:name": "Cason's",
+        "disused:shop": "butcher",
+        "opening_hours": "Mo-Fr 10:00-19:00; Sa 09:00-17:30; Su 10:00-15:00",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6865441,
+          45.5829996
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/387214168",
+      "properties": {
+        "@id": "way/387214168",
+        "address": "729 Southeast Powell Boulevard, Portland, OR 97202",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6584999,
+          45.5018672
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/420657430",
+      "properties": {
+        "@id": "way/420657430",
+        "address": "2122 Southeast Division Street, Portland, OR 97202",
+        "building": "yes",
+        "disused": "yes",
+        "disused:shop": "beauty",
+        "name": "Tranquille",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6440767,
+          45.5046753
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/421930132",
+      "properties": {
+        "@id": "way/421930132",
+        "address": "2121 West Burnside Street, Portland, OR 97210",
+        "indoor": "room",
+        "layer": "1",
+        "level": "1",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6950102,
+          45.5239134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/446224589",
+      "properties": {
+        "@id": "way/446224589",
+        "address": null,
+        "building": "ruins",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7324857,
+          45.5543549
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/455038463",
+      "properties": {
+        "@id": "way/455038463",
+        "abandoned": "yes",
+        "address": "120 Northwest 3rd Avenue, Portland, OR 97209",
+        "building": "yes",
+        "building:levels": "3",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6731191,
+          45.5242605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/457628484",
+      "properties": {
+        "@id": "way/457628484",
+        "address": "8524 Southeast 17th Avenue, Portland, OR 97202",
+        "building": "yes",
+        "building:levels": "1",
+        "check_date": "2026-12-03",
+        "ele": "28.3",
+        "height": "7.9",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6468474,
+          45.4609238
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/491828810",
+      "properties": {
+        "@id": "way/491828810",
+        "address": "9220 Southwest Barbur Boulevard, Unit 120, Portland, OR 97219",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7092022,
+          45.458516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/495995615",
+      "properties": {
+        "@id": "node/495995615",
+        "address": "9732G Southeast Washington Street",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5633677,
+          45.5171478
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/502174661",
+      "properties": {
+        "@id": "way/502174661",
+        "address": "1925 Northeast 42nd Avenue, Unit B, Portland, OR 97213",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6202731,
+          45.5369452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/540846315",
+      "properties": {
+        "@id": "way/540846315",
+        "address": "2039 Southeast Clinton Street, Portland, OR 97202",
+        "building": "apartments",
+        "building:levels": "2",
+        "ele": "19.3",
+        "height": "12.7",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6448116,
+          45.5035336
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/680236211",
+      "properties": {
+        "@id": "way/680236211",
+        "abandoned": "yes",
+        "address": "222 Northwest 11th Avenue, Portland, OR 97209",
+        "building": "yes",
+        "building:levels": "1",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6819344,
+          45.5247802
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1420049378",
+      "properties": {
+        "@id": "way/1420049378",
+        "address": "2929 Southeast Powell Boulevard, Unit 2B, Portland, OR 97202",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6351814,
+          45.4975561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1444376113",
+      "properties": {
+        "@id": "way/1444376113",
+        "address": "411 Southeast 81st Avenue, Portland, OR 97215",
+        "building": "yes",
+        "disused:amenity": "ice_cream",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5806561,
+          45.5195873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1444376116",
+      "properties": {
+        "@id": "way/1444376116",
+        "address": "8028 Southeast Stark Street, Portland, OR 97215",
+        "building": "yes",
+        "shop": "vacant",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5808986,
+          45.5189239
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1615448276",
+      "properties": {
+        "@id": "node/1615448276",
+        "address": "1001 Northwest 23rd Avenue, Portland, OR 97210",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6987688,
+          45.5299003
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1962223118",
+      "properties": {
+        "@id": "node/1962223118",
+        "address": null,
+        "shop": "vacant",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6802935,
+          45.5186139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2375124882",
+      "properties": {
+        "@id": "node/2375124882",
+        "address": "300 Southwest Yamhill Street, Portland, OR 97204",
+        "check_date": "2026-09-10",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.676267,
+          45.5174806
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3850594763",
+      "properties": {
+        "@id": "node/3850594763",
+        "address": "1606 Northeast 6th Avenue, Portland, OR 97232",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6592409,
+          45.5344951
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3949352012",
+      "properties": {
+        "@id": "node/3949352012",
+        "address": "615 Southwest Broadway, Unit 103B, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.679635,
+          45.519763
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4166678821",
+      "properties": {
+        "@id": "node/4166678821",
+        "address": "808 Northeast Multnomah Street, Portland, OR 97232",
+        "check_date": "2025-06-10",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6573479,
+          45.5312458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5059524281",
+      "properties": {
+        "@id": "node/5059524281",
+        "address": "310 Southwest Harvey Milk Street, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6747421,
+          45.5201995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5125898279",
+      "properties": {
+        "@id": "node/5125898279",
+        "address": "3950 North Mississippi Avenue, Portland, OR 97227",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6753914,
+          45.5516354
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5314050878",
+      "properties": {
+        "@id": "node/5314050878",
+        "address": "1211 Northeast Martin Luther King Junior Boulevard, Portland, OR 97232",
+        "check_date": "2021-03-04",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6618844,
+          45.5318267
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5377125650",
+      "properties": {
+        "@id": "node/5377125650",
+        "address": "1017 Northeast Martin Luther King Junior Boulevard, Portland, OR 97232",
+        "check_date": "2025-05-23",
+        "ele": "38.1",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.661897,
+          45.530664
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5899989385",
+      "properties": {
+        "@id": "node/5899989385",
+        "address": "832 Southwest 4th Avenue, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6769836,
+          45.517305
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5899999498",
+      "properties": {
+        "@id": "node/5899999498",
+        "address": "838 Southwest 4th Avenue, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6770118,
+          45.5172565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6106482669",
+      "properties": {
+        "@id": "node/6106482669",
+        "address": "1485 Southeast Hawthorne Boulevard, Portland, OR 97214",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6508524,
+          45.5123588
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6106584962",
+      "properties": {
+        "@id": "node/6106584962",
+        "address": null,
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6814234,
+          45.5262873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6240334760",
+      "properties": {
+        "@id": "node/6240334760",
+        "address": "1409 Northeast Weidler Street, Portland, OR 97232",
+        "amenity": "restaurant",
+        "name": "Haku Sushi & Teriyaki",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6510697,
+          45.5344882
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6260872932",
+      "properties": {
+        "@id": "node/6260872932",
+        "address": "1420 Southeast Powell Boulevard Frontage Road, Portland, OR 97202",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.650905,
+          45.4998922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6332002076",
+      "properties": {
+        "@id": "node/6332002076",
+        "address": "1001 Northwest 14th Avenue, Portland, OR 97209",
+        "check_date": "2024-08-18",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.68568,
+          45.5301919
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6332438995",
+      "properties": {
+        "@id": "node/6332438995",
+        "address": "612 Northwest 12th Avenue, Portland, OR 97209",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6831198,
+          45.5275049
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6334484407",
+      "properties": {
+        "@id": "node/6334484407",
+        "address": "1124 Northwest 13th Avenue, Portland, OR 97209",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.684304,
+          45.5310788
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6334883055",
+      "properties": {
+        "@id": "node/6334883055",
+        "address": "909 Northwest 13th Avenue, Portland, OR 97209",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6845754,
+          45.5295432
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6345372136",
+      "properties": {
+        "@id": "node/6345372136",
+        "address": "Portland",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5792577,
+          45.4796266
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6346344606",
+      "properties": {
+        "@id": "node/6346344606",
+        "address": "1239 Northwest Couch Street, Portland, OR 97209",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6839708,
+          45.5237941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6348632862",
+      "properties": {
+        "@id": "node/6348632862",
+        "address": "1011 Northwest Everett Street, Portland, OR 97209",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6815341,
+          45.5252415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6357495060",
+      "properties": {
+        "@id": "node/6357495060",
+        "address": "110 Northwest 10th Avenue, Portland, OR 97209",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6809546,
+          45.5238775
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6366244620",
+      "properties": {
+        "@id": "node/6366244620",
+        "address": "1 North Killingsworth Street, Portland, OR 97217",
+        "check_date": "2026-12-14",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6671051,
+          45.5628453
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6380225416",
+      "properties": {
+        "@id": "node/6380225416",
+        "address": "1101 Southwest Washington Street, Portland, OR 97205",
+        "shop": "vacant",
+        "wheelchair": "no"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6825659,
+          45.5218145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6380264144",
+      "properties": {
+        "@id": "node/6380264144",
+        "address": "901 Southwest Washington Street, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6804852,
+          45.5212365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6382682694",
+      "properties": {
+        "@id": "node/6382682694",
+        "address": "1013 Southwest Morrison Street, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6824361,
+          45.520228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6382682701",
+      "properties": {
+        "@id": "node/6382682701",
+        "address": "1021 Southwest Morrison Street, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6826424,
+          45.5202705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6385017590",
+      "properties": {
+        "@id": "node/6385017590",
+        "address": "1126 Southwest Morrison Street, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6838293,
+          45.5203401
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6385062850",
+      "properties": {
+        "@id": "node/6385062850",
+        "address": "1023 Southwest Yamhill Street, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6830503,
+          45.5196203
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6385062853",
+      "properties": {
+        "@id": "node/6385062853",
+        "address": "733 Southwest 10th Avenue, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6825689,
+          45.5196007
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6388676558",
+      "properties": {
+        "@id": "node/6388676558",
+        "address": "803 Southwest Morrison Street, Portland, OR 97205",
+        "check_date": "2026-09-24",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.680731,
+          45.5197555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6390094752",
+      "properties": {
+        "@id": "node/6390094752",
+        "address": "611 Southwest Broadway, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.679593,
+          45.5198432
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6399658161",
+      "properties": {
+        "@id": "node/6399658161",
+        "address": "617 Southwest Washington Street, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6782227,
+          45.5206305
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6399658164",
+      "properties": {
+        "@id": "node/6399658164",
+        "address": "601 Southwest Washington Street, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6780131,
+          45.520574
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6399874670",
+      "properties": {
+        "@id": "node/6399874670",
+        "address": "200 Southwest Broadway, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6776499,
+          45.5225095
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6405521853",
+      "properties": {
+        "@id": "node/6405521853",
+        "address": "822 Southwest 10th Avenue, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6824808,
+          45.518877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6426886720",
+      "properties": {
+        "@id": "node/6426886720",
+        "address": "6112 Southeast Foster Road, Portland, OR 97206",
+        "check_date": "2026-11-08",
+        "opening_hours": "Mo-Su 11:00-02:00",
+        "phone": "+1 971 888 5973",
+        "product": "beer",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6004031,
+          45.4910926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6447027356",
+      "properties": {
+        "@id": "node/6447027356",
+        "address": "516 Northwest Glisan Street, Portland, OR 97209",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6800517,
+          45.5270682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6474198297",
+      "properties": {
+        "@id": "node/6474198297",
+        "address": "501 Southwest Washington Street, Portland, OR 97204",
+        "check_date": "2025-06-04",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6770212,
+          45.5203262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6474219622",
+      "properties": {
+        "@id": "node/6474219622",
+        "address": "550 Southwest Washington Street, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6775369,
+          45.5201918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6474219627",
+      "properties": {
+        "@id": "node/6474219627",
+        "address": "538 Southwest 6th Avenue, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6779768,
+          45.5198145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6474219628",
+      "properties": {
+        "@id": "node/6474219628",
+        "address": "520 Southwest 6th Avenue, Unit 105, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6779263,
+          45.5199054
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6487420434",
+      "properties": {
+        "@id": "node/6487420434",
+        "address": "217 Southwest 1st Avenue, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6721409,
+          45.5208122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6487420435",
+      "properties": {
+        "@id": "node/6487420435",
+        "address": "215 Southwest 1st Avenue, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.672114,
+          45.5208677
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6508507023",
+      "properties": {
+        "@id": "node/6508507023",
+        "address": "308 Southwest Washington Street, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6752246,
+          45.5195628
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6508507030",
+      "properties": {
+        "@id": "node/6508507030",
+        "address": "529 Southwest 3rd Avenue, Unit 110, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6752764,
+          45.5192106
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6508507033",
+      "properties": {
+        "@id": "node/6508507033",
+        "address": "504 Southwest 4th Avenue, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6757031,
+          45.519699
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6508515246",
+      "properties": {
+        "@id": "node/6508515246",
+        "address": "301 Southwest Morrison Street, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6756964,
+          45.5184864
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6510952255",
+      "properties": {
+        "@id": "node/6510952255",
+        "address": "512 Southwest Taylor Street, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6787271,
+          45.5174318
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6510952258",
+      "properties": {
+        "@id": "node/6510952258",
+        "address": "937 Southwest 5th Avenue, Portland, OR 97204",
+        "shop": "vacant",
+        "toilets:wheelchair": "yes",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6788129,
+          45.5170155
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6512887333",
+      "properties": {
+        "@id": "node/6512887333",
+        "address": "933 Southwest 3rd Avenue, Portland, OR 97204",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.676824,
+          45.5164648
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6546232554",
+      "properties": {
+        "@id": "node/6546232554",
+        "address": "1224 Southwest 12th Avenue, Portland, OR 97205",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.685851,
+          45.5169873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6594177059",
+      "properties": {
+        "@id": "node/6594177059",
+        "address": "1533 Southwest Broadway, Portland, OR 97201",
+        "check_date": "2026-07-07",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6830803,
+          45.5135713
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6595784914",
+      "properties": {
+        "@id": "node/6595784914",
+        "address": "1344 Southwest 3rd Avenue, Portland, OR 97201",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6777412,
+          45.5137586
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6595784917",
+      "properties": {
+        "@id": "node/6595784917",
+        "address": "1300 Southwest 3rd Avenue, Portland, OR 97201",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6775706,
+          45.5140783
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6903316601",
+      "properties": {
+        "@id": "node/6903316601",
+        "address": null,
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5781592,
+          45.49783
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8810559354",
+      "properties": {
+        "@id": "node/8810559354",
+        "address": null,
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6727555,
+          45.5217683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9906779088",
+      "properties": {
+        "@id": "node/9906779088",
+        "address": null,
+        "level": "1",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.7002323,
+          45.5243037
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10846863970",
+      "properties": {
+        "@id": "node/10846863970",
+        "address": "Unit 103",
+        "disused:name": "Chimcking",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5800333,
+          45.4970247
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10846863973",
+      "properties": {
+        "@id": "node/10846863973",
+        "address": "Unit 106",
+        "check_date": "2025-12-22",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5802689,
+          45.4970242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12521793137",
+      "properties": {
+        "@id": "node/12521793137",
+        "address": null,
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6889034,
+          45.5839376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12527029212",
+      "properties": {
+        "@id": "node/12527029212",
+        "address": "8029 Southeast Stark Street, Portland, OR 97215",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5808103,
+          45.5192501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14098037330",
+      "properties": {
+        "@id": "node/14098037330",
+        "address": "2850 Northeast Sandy Boulevard, Portland, OR 97232",
+        "check_date": "2026-08-14",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.636141,
+          45.5293194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14121622072",
+      "properties": {
+        "@id": "node/14121622072",
+        "address": "3611 Southeast 20th Avenue, Unit 201, Portland, OR 97202",
+        "level": "1",
+        "office": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.6459563,
+          45.4968586
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14361095599",
+      "properties": {
+        "@id": "node/14361095599",
+        "address": "6336 Southeast Foster Road",
+        "check_date": "2026-11-08",
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.5973852,
+          45.4897065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14410631421",
+      "properties": {
+        "@id": "node/14410631421",
+        "address": null,
+        "shop": "vacant"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.699027,
+          45.5353562
+        ]
+      }
+    }
+  ]
+}

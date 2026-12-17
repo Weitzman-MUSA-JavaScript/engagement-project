@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portland, OR Adaptive Reuse</title>
+
+  <!-- Google Fonts: Gilda Display (serif), Courier Prime (mono), Roboto (sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Merriweather:wght@400;700&family=Raleway:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- MapLibre GL JS CSS -->
+  <link rel='stylesheet' href='https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css' />
+
+  <!-- MapLibre GL Opacity Control -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl-opacity@1.8.0/build/maplibre-gl-opacity.css" />
+  <script src="https://unpkg.com/maplibre-gl-opacity@1.8.0/build/maplibre-gl-opacity.umd.js"></script>
+
+  <!-- Application Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/map.css">
+
+  <!-- Main ES Module -->
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand">
+        <h1 class="app-title">Portland, OR Adaptive Reuse</h1>
+        <p class="app-tagline">Exploring the potential for adaptive reuse of vacant and abandoned buildings in Portland, OR</p>
+      </div>
+
+			<nav class="site-nav" aria-label="Site">
+				<button class="nav-link" type="button" id="login-open">User Login</button>
+			</nav>
+    </div>
+  </header>
+
+  <main class="viewport-main">
+		<!-- Left Sidebar -->
+		<div class="left-sidebar" id="left-sidebar">
+			<div class="left-sidebar-content">
+				<div class="sidebar-header">
+					<h2 class="sidebar-title">Abandoned Buildings</h2>
+					<ul class="sidebar-instructions">
+						<li class="sidebar-subtitle">Click on a building to view details and submit your adaptive reuse ideas.</li>
+						<li class="sidebar-or">or</li>
+						<li class="sidebar-subtitle">Click on the map to add new abandoned/vacant properties.</li>
+					</ul>
+				</div>
+
+				<div class="property-filter" id="property-filter">
+					<label for="property-type">Filter by property type:</label>
+					<select id="property-type" name="property-type">
+						<option value="">All</option>
+						<option value="Affordable Housing">Affordable Housing</option>
+						<option value="Mixed-Use">Mixed-Use</option>
+						<option value="Open Space & Parks">Open Space & Parks</option>
+						<option value="Small Business / Market">Small Business / Market</option>
+						<option value="Commercial Space">Commercial Space</option>
+						<option value="Community / Cultural Space">Community / Cultural Space</option>
+					</select>
+				</div>
+
+				<div class="property-list" id="property-list">
+					<p class="app-tagline">Trending Ideas:</p>
+					<ul id="property-list-items" class="property-list-items"></ul>
+				</div>
+
+				<div class="sidebar-footnote">
+					<p class="footnote-heading">Data Sources:</p>
+					<ul id="footnote">
+						<li>Portland Layers: <a href="https://gis-pdx.opendata.arcgis.com" target="_blank" rel="noopener noreferrer">Portland GIS Open Data Portal</a></li>
+						<li>Abandoned/Vacant Houses: <a href="https://overpass-turbo.eu/" target="_blank" rel="noopener noreferrer">Overpass turbo OSM API</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<!-- Map -->
+		<div class="map-container">
+			<div id="map"></div>
+			<div id="content-panel"></div>
+
+			<div class="map-center-target" id="map-center-target" title="Center point for new vibe pin">
+				<div class="target-ring"></div>
+				<div class="target-dot"></div>
+			</div>
+
+			<div class="map-search-bar">
+				<div class="search-container" id="address-search-container">
+					<form class="search-input-wrapper">
+						<input type="text" id="search-address" class="search-address" placeholder="Search by address..." autocomplete="on">
+						<button type="reset" id="address-clear" aria-label="Clear address">&times;</button>
+					</form>
+					<ul id="address-suggestions" class="suggestions-list hidden"></ul>
+				</div>
+
+				<div class="search-container" id="neighborhood-search-container">
+					<form class="search-input-wrapper">
+						<input type="text" id="search-neighborhood" class="search-neighborhood" placeholder="Search by neighborhood..." autocomplete="on">
+						<button type="reset" id="neighborhood-clear" aria-label="Clear neighborhood">&times;</button>
+					</form>
+					<ul id="neighborhood-suggestions" class="suggestions-list hidden"></ul>
+				</div>
+			</div>
+
+			<div class="alert-new-property">
+				<form class="alert-button-wrapper">
+					<button type="button" id="alert-property" aria-label="New Abandoned/Vacant Property">Suggest Vacant Buildings</button>
+				</form>
+			</div>
+		</div>
+  </main>
+</body>
+</html>
