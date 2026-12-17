@@ -1,0 +1,5 @@
+Official data request used to fetch example-inspections.json:
+
+https://data.cityofnewyork.us/resource/43nn-pn8j.json?%24select=camis%2Cdba%2Cboro%2Cbuilding%2Cstreet%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude%2Cgrade%2Cgrade_date%2Cinspection_date%2Caction&%24where=latitude+between+40.725743+and+40.740937+and+longitude+between+-74.004432+and+-73.983979+and+camis+is+not+null&%24group=camis%2Cdba%2Cboro%2Cbuilding%2Cstreet%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude%2Cgrade%2Cgrade_date%2Cinspection_date%2Caction&%24order=camis%2Cdba%2Cboro%2Cbuilding%2Cstreet%2Czipcode%2Ccuisine_description%2Clatitude%2Clongitude%2Cgrade%2Cgrade_date%2Cinspection_date%2Caction&%24limit=10000&%24offset=0
+
+Retrieved December 18, 2026 (Asia/Bangkok).
