@@ -1,4 +1,6 @@
-# Project Name
+# Find a good Bar
+
+Link to the page: https://wenshaoting6-ui.github.io/engagement-project/
 
 Platform to find the best bar in cities
 This platform is designed for people who are picky in drinks to find a high-quality bar. 
@@ -6,7 +8,7 @@ This platform is designed for people who are picky in drinks to find a high-qual
 ## Project Proposal
 
 Complete the following guiding statements to define the purpose and audience for your participation tool:
-
+Goo
 1. **The specific participants/community I want to engage are...**
    The specific participants I want to engage are cocktail or wine enthusiasts.
 
