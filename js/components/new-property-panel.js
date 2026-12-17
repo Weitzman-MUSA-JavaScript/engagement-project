@@ -25,17 +25,18 @@ async function initAlertForm(events, container, location = null, options = {}) {
     });
 
     // Listen for location selection
-    const locationHandler = (e) => {
+    const cleanup = () => {
       events.removeEventListener('new-property', locationHandler);
-      events.removeEventListener('close-panel', closeHandler);
-      initAlertForm(events, container, e.detail.location || null, options);
+      events.removeEventListener('new-idea', cleanup);
+      events.removeEventListener('close-panel', cleanup);
     };
-    const closeHandler = () => {
-      events.removeEventListener('new-property', locationHandler);
-      events.removeEventListener('close-panel', closeHandler);
+    const locationHandler = (e) => {
+      cleanup();
+      initAlertForm(events, container, e.detail?.location || null, options);
     };
     events.addEventListener('new-property', locationHandler);
-    events.addEventListener('close-panel', closeHandler);
+    events.addEventListener('new-idea', cleanup);
+    events.addEventListener('close-panel', cleanup);
 
     return;
   }

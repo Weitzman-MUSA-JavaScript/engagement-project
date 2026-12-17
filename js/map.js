@@ -5,6 +5,7 @@ import { NEIGHBORHOOD_VIEWS } from './components/neighborhoods.js';
 
 let map;
 const BUILDINGS_URL = dataSources.buildings;
+const newPropertiesFeatures = [];
 
 /**
  * Initializes the MapLibre map. Also handles the selection of different islands.
@@ -23,6 +24,7 @@ function initMap(el, events) {
     style: defaultStyle,
     center: center,
     zoom: NEIGHBORHOOD_VIEWS.all.zoom,
+    attributionControl: { compact: true },
   });
 
   map.on('load', () => {
@@ -40,6 +42,7 @@ function initMap(el, events) {
       );
     }
     addSelectedLocationLayer(map);
+    addNewPropertiesLayer(map);
     displayVacantBuildings(map);
     setupEventListeners(events);
     setupMapEvents(events, map);
@@ -148,11 +151,23 @@ function setupEventListeners(events) {
   events.addEventListener('cancel-reuse-suggestion', () => clearSelectedLocation(map));
 
   events.addEventListener('new-idea', (e) => {
-    setSelectedLocation(map, e.detail.location);
+    if (e.detail?.location) setSelectedLocation(map, e.detail.location);
   });
 
   events.addEventListener('new-property', (e) => {
-    setSelectedLocation(map, e.detail.location);
+    if (e.detail?.location) setSelectedLocation(map, e.detail.location);
+  });
+
+  events.addEventListener('submit-new-property', (e) => {
+    clearSelectedLocation(map);
+    addNewPropertyToMap(map, e.detail);
+  });
+
+  events.addEventListener('load-new-properties:success', (e) => {
+    const saved = e.detail?.newProperties || [];
+    for (const item of saved) {
+      addNewPropertyToMap(map, item);
+    }
   });
 }
 
@@ -191,6 +206,58 @@ function addSelectedLocationLayer(map) {
         'circle-stroke-width': 2,
         'circle-stroke-color': '#ff6b35',
       },
+    });
+  }
+}
+
+function addNewPropertiesLayer(map) {
+  if (!map.getSource('new-properties')) {
+    map.addSource('new-properties', {
+      type: 'geojson',
+      data: { type: 'FeatureCollection', features: newPropertiesFeatures },
+    });
+  }
+
+  if (!map.getLayer('new-properties-circle')) {
+    map.addLayer({
+      id: 'new-properties-circle',
+      type: 'circle',
+      source: 'new-properties',
+      paint: {
+        'circle-radius': 8,
+        'circle-opacity': 0.7,
+        'circle-color': '#28a745',
+        'circle-stroke-width': 1.5,
+        'circle-stroke-color': '#ffffff',
+      },
+    });
+  }
+}
+
+function addNewPropertyToMap(map, detail) {
+  const { location, category, name, comments } = detail || {};
+  const coords = location?.geometry?.coordinates;
+  if (!map || !Array.isArray(coords) || coords.length < 2) return;
+
+  newPropertiesFeatures.push({
+    type: 'Feature',
+    geometry: {
+      type: 'Point',
+      coordinates: [coords[0], coords[1]],
+    },
+    properties: {
+      name: name || location.properties?.name || 'New Property',
+      category: category || null,
+      comments: comments || null,
+      status: 'Submitted Property',
+    },
+  });
+
+  const source = map.getSource('new-properties');
+  if (source) {
+    source.setData({
+      type: 'FeatureCollection',
+      features: newPropertiesFeatures,
     });
   }
 }

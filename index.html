@@ -46,7 +46,11 @@
 			<div class="left-sidebar-content">
 				<div class="sidebar-header">
 					<h2 class="sidebar-title">Abandoned Buildings</h2>
-					<p class="sidebar-subtitle">Click on a building to view details and submit your adaptive reuse ideas. Click on the map to add new abandoned/vacant properties.</p>
+					<ul class="sidebar-instructions">
+						<li class="sidebar-subtitle">Click on a building to view details and submit your adaptive reuse ideas.</li>
+						<li class="sidebar-or">or</li>
+						<li class="sidebar-subtitle">Click on the map to add new abandoned/vacant properties.</li>
+					</ul>
 				</div>
 
 				<div class="property-filter" id="property-filter">
@@ -65,6 +69,14 @@
 				<div class="property-list" id="property-list">
 					<p class="app-tagline">Trending Ideas:</p>
 					<ul id="property-list-items" class="property-list-items"></ul>
+				</div>
+
+				<div class="sidebar-footnote">
+					<p class="footnote-heading">Data Sources:</p>
+					<ul id="footnote">
+						<li>Portland Layers: <a href="https://gis-pdx.opendata.arcgis.com" target="_blank" rel="noopener noreferrer">Portland GIS Open Data Portal</a></li>
+						<li>Abandoned/Vacant Houses: <a href="https://overpass-turbo.eu/" target="_blank" rel="noopener noreferrer">Overpass turbo OSM API</a></li>
+					</ul>
 				</div>
 			</div>
 		</div>

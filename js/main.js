@@ -52,4 +52,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initIdeasSidebar(events, map);
 
   Backend.init(events);
+
+  const alertPropertyBtn = document.querySelector('#alert-property');
+  alertPropertyBtn?.addEventListener('click', (evt) => {
+    evt.preventDefault();
+    events.dispatchEvent(new CustomEvent('new-property'));
+  });
 });

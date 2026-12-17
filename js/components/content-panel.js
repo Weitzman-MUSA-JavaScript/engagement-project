@@ -25,14 +25,14 @@ function setupEventListeners(events) {
   // Listen for property selection (reuse-property-panel)
   events.addEventListener('new-idea', (e) => {
     const detail = e.detail || {};
-    const location = detail.location;
+    const location = detail.location || null;
     showPropertyInfo(events, location);
   });
 
   // Listen for new property form request (new-property-panel)
   events.addEventListener('new-property', (e) => {
     const detail = e.detail || {};
-    const location = detail.location;
+    const location = detail.location || null;
     showAlertForm(events, location, detail);
   });
 

@@ -14,13 +14,16 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.5.0/firebas
 import {
   getFirestore,
   collection,
+  collectionGroup,
   addDoc,
+  setDoc,
   getDocs,
   doc,
   updateDoc,
   increment,
 } from 'https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js';
 import { firebaseConfig } from './config.js';
+import { UserStorage } from './storage.js';
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
@@ -142,14 +145,14 @@ const Backend = {
   },
 
   /**
-   * Save an adaptive reuse idea to a Firestore collection named after the property
-   * (and index it in `reuseIdeas` so the sidebar can load all ideas across buildings).
+   * Save an adaptive reuse idea inside `reuseIdeas/{buildingId}/ideas/{ideaId}`
+   * so all building addresses/names live under the `reuseIdeas` collection.
    * @param {Object} reuseData
    * @param {EventTarget} [events=Backend.events]
    * @returns {Promise<Object>}
    */
   async saveReuseIdea(reuseData, events = Backend.events) {
-    const props = reuseData.location.properties || {};
+    const props = reuseData.location?.properties || {};
     const propertyName =
       reuseData.propertyName ||
       props['abandoned:name'] ||
@@ -159,28 +162,32 @@ const Backend = {
       props.address ||
       'Selected Property';
 
-    const collectionName = Backend._toCollectionName(propertyName);
+    const buildingId = Backend._toCollectionName(propertyName);
+    const address = reuseData.address || props.address || null;
 
     const reuseIdea = JSON.parse(JSON.stringify({
       id: `reuseIdea_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
       ...reuseData,
       propertyName,
-      collectionName,
+      address,
+      buildingId,
       location: Backend._toPlainGeoJSON(reuseData.location),
       votes: 0,
       status: 'submitted',
       submittedAt: new Date().toISOString(),
     }));
 
-    // Save to the property-named Firestore collection and the `reuseIdeas` index
     try {
-      const buildingColl = collection(db, collectionName);
-      const buildingDocRef = await addDoc(buildingColl, reuseIdea);
-      reuseIdea.buildingDocId = buildingDocRef.id;
+      const buildingDocRef = doc(db, REUSE_IDEAS_COLLECTION, buildingId);
+      await setDoc(buildingDocRef, {
+        propertyName,
+        address,
+        updatedAt: new Date().toISOString(),
+      }, { merge: true });
 
-      const indexColl = collection(db, REUSE_IDEAS_COLLECTION);
-      const indexDocRef = await addDoc(indexColl, reuseIdea);
-      reuseIdea.docId = indexDocRef.id;
+      const ideasColl = collection(db, REUSE_IDEAS_COLLECTION, buildingId, 'ideas');
+      const ideaDocRef = await addDoc(ideasColl, reuseIdea);
+      reuseIdea.docId = ideaDocRef.id;
       console.log('Reuse idea added!');
     } catch (e) {
       console.error('Error adding reuse idea:', e);
@@ -188,7 +195,7 @@ const Backend = {
     }
 
     Backend.reuseIdeas.unshift(reuseIdea);
-    events.dispatchEvent(new CustomEvent('reuse-ideas:updated', {
+    events?.dispatchEvent(new CustomEvent('reuse-ideas:updated', {
       detail: { reuseIdeas: Backend.reuseIdeas, reuseIdea },
     }));
     return reuseIdea;
@@ -198,6 +205,15 @@ const Backend = {
     const coll = collection(db, collectionName);
     const snapshot = await getDocs(coll);
     return snapshot.docs.map((d) => ({ docId: d.id, ...d.data() }));
+  },
+
+  async _loadReuseIdeasHelper() {
+    const snapshot = await getDocs(collectionGroup(db, 'ideas'));
+    return snapshot.docs.map((d) => ({
+      docId: d.id,
+      buildingId: d.ref.parent.parent?.id || null,
+      ...d.data(),
+    }));
   },
 
   async loadNewProperties(events = Backend.events) {
@@ -222,8 +238,8 @@ const Backend = {
   async loadReuseIdeas(events = Backend.events) {
     if (Backend.reuseIdeas.length > 0) return Backend.reuseIdeas;
 
-    events.dispatchEvent(new CustomEvent('load-reuse-ideas'));
-    Backend._loadReuseIdeasPromise ||= Backend._loadCollectionHelper(REUSE_IDEAS_COLLECTION);
+    events?.dispatchEvent(new CustomEvent('load-reuse-ideas'));
+    Backend._loadReuseIdeasPromise ||= Backend._loadReuseIdeasHelper();
     try {
       const reuseIdeas = await Backend._loadReuseIdeasPromise;
       reuseIdeas.sort((a, b) => {
@@ -266,27 +282,30 @@ const Backend = {
     const idea = Backend.reuseIdeas.find((item) => item.docId === identifier || item.id === identifier);
     if (!idea) return null;
 
-    const delta = type === 'downvote' ? -1 : 1;
+    const voteKey = idea.docId || idea.id;
+    const existingVote = UserStorage.getIdeaVote(voteKey);
+    let delta = type === 'downvote' ? -1 : 1;
+
+    if (existingVote === type) {
+      delta = -delta;
+      UserStorage.clearIdeaVote(voteKey);
+    } else {
+      if (existingVote) {
+        delta *= 2;
+      }
+      UserStorage.setIdeaVote(voteKey, type);
+    }
+
     const currentVotes = idea.votes ?? ((idea.upvotes || 0) - (idea.downvotes || 0));
     idea.votes = currentVotes + delta;
 
-    if (idea.docId) {
+    if (idea.docId && idea.buildingId) {
       try {
-        await updateDoc(doc(db, REUSE_IDEAS_COLLECTION, idea.docId), {
+        await updateDoc(doc(db, REUSE_IDEAS_COLLECTION, idea.buildingId, 'ideas', idea.docId), {
           votes: increment(delta),
         });
       } catch (e) {
-        console.error('Error updating votes:', e);
-      }
-    }
-
-    if (idea.collectionName && idea.buildingDocId) {
-      try {
-        await updateDoc(doc(db, idea.collectionName, idea.buildingDocId), {
-          votes: increment(delta),
-        });
-      } catch (e) {
-        console.error(`Error updating votes in ${idea.collectionName}:`, e);
+        console.error(`Error updating votes in ${idea.buildingId}:`, e);
       }
     }
 

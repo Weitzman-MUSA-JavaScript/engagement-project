@@ -1,9 +1,10 @@
 import { reuseCategories } from './config.js';
 import { Backend } from './backend.js';
+import { UserStorage } from './storage.js';
 
 function getCategoryLabel(categoryId) {
   const match = Object.values(reuseCategories).find((cat) => cat.id === categoryId);
-  return match ? `${match.icon} ${match.label}` : categoryId || 'Adaptive Reuse';
+  return match ? [match.icon, match.label].filter(Boolean).join(' ') : categoryId || 'Adaptive Reuse';
 }
 
 export function renderIdeasSidebar(events, map) {
@@ -32,6 +33,9 @@ export function renderIdeasSidebar(events, map) {
     const li = document.createElement('li');
     li.className = 'idea-item';
 
+    const voteKey = idea.docId || idea.id;
+    const existingVote = UserStorage.getIdeaVote(voteKey);
+
     const voteRail = document.createElement('div');
     voteRail.className = 'idea-vote-rail';
 
@@ -39,6 +43,7 @@ export function renderIdeasSidebar(events, map) {
     upBtn.type = 'button';
     upBtn.className = 'vote-btn vote-up';
     upBtn.textContent = '⇧';
+    upBtn.classList.toggle('is-voted', existingVote === 'upvote');
     upBtn.setAttribute('aria-label', 'Upvote idea');
     upBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -55,6 +60,7 @@ export function renderIdeasSidebar(events, map) {
     downBtn.type = 'button';
     downBtn.className = 'vote-btn vote-down';
     downBtn.textContent = '⇩';
+    downBtn.classList.toggle('is-voted', existingVote === 'downvote');
     downBtn.setAttribute('aria-label', 'Downvote idea');
     downBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -97,7 +103,7 @@ export function renderIdeasSidebar(events, map) {
         });
       }
       if (idea.location) {
-        events.dispatchEvent(new CustomEvent('set-location', {
+        events.dispatchEvent(new CustomEvent('new-idea', {
           detail: { location: idea.location, source: 'sidebar-click' },
         }));
       }
