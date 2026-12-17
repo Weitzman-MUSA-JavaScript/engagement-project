@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find NYC dining destinations that fit two people's travel preferences.">
+  <title>Meet in the Middle — NYC</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="vendor/turf.min.js"></script>
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><div><h1>Meet in the Middle<span>.</span></h1><p>Find a dining destination that works for everyone.</p></div></div>
+    <div class="head-actions"><button id="example" class="secondary">Try an example</button><button id="share" class="primary">Copy session link</button></div>
+  </header>
+  <main class="workspace">
+    <aside class="panel" aria-label="Meeting preferences">
+      <div class="panel-intro"><p class="eyebrow">NYC · DINING ACCESSIBILITY</p><h2>Where are we meeting?</h2><p>Choose each person's starting point, travel mode and maximum travel time.</p></div>
+      <div class="participant-count">
+  <label for="people-count">Number of participants</label>
+
+  <select id="people-count">
+    <option value="1">1 person — Individual</option>
+    <option value="2" selected>2 people — Meet in the middle</option>
+  </select>
+</div>
+<section class="participant a" aria-labelledby="title-a">
+        <div class="participant-top"><span class="person-badge">A</span><h3 id="title-a">Participant A</h3><button id="pick-a" class="pick" aria-pressed="true">Pick on map</button></div>
+        <p id="location-a" class="location">No location selected</p>
+        <input id="lat-a" type="hidden">
+<input id="lng-a" type="hidden">
+
+<button id="locate-a" class="secondary locate-button">
+  Use my current location
+</button>
+<div class="address-search">
+  <label for="address-b">Enter an address</label>
+
+  <div class="search-row">
+    <input id="address-b" type="text"
+           placeholder="e.g. Washington Square Park">
+
+    <button id="search-b" class="primary">
+      Search
+    </button>
+  </div>
+
+  <select id="matches-b" hidden></select>
+</div>
+        <div class="field-grid">
+          <label>Travel mode<select id="mode-a"><option value="foot-walking">Walking</option><option value="cycling-regular">Cycling</option><option value="driving-car">Driving</option></select></label>
+          <label>Time limit<select id="time-a"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">60 minutes</option></select></label>
+        </div>
+      </section>
+     
+<section class="participant b" aria-labelledby="title-b">
+
+  <div class="participant-top">
+    <span class="person-badge">B</span>
+    <h3 id="title-b">Participant B</h3>
+    <button id="pick-b" class="pick" aria-pressed="false">
+      Pick on map
+    </button>
+  </div>
+
+  <p id="location-b" class="location">
+    No location selected
+  </p>
+
+  <input id="lat-b" type="hidden">
+  <input id="lng-b" type="hidden">
+
+  <button id="locate-b" class="secondary locate-button">
+    Use my current location
+  </button>
+<div class="address-search">
+  <label for="address-a">Enter an address</label>
+
+  <div class="search-row">
+    <input id="address-a" type="text"
+           placeholder="e.g. 350 Fifth Avenue">
+
+    <button id="search-a" class="primary">
+      Search
+    </button>
+  </div>
+
+  <select id="matches-a" hidden></select>
+</div>
+  <div class="field-grid">
+
+    <label>
+      Travel mode
+      <select id="mode-b">
+        <option value="foot-walking">Walking</option>
+        <option value="cycling-regular">Cycling</option>
+        <option value="driving-car">Driving</option>
+      </select>
+    </label>
+
+    <label>
+      Time limit
+      <select id="time-b">
+        <option value="15">15 minutes</option>
+        <option value="30" selected>30 minutes</option>
+        <option value="60">60 minutes</option>
+      </select>
+    </label>
+
+  </div>
+
+</section>
+
+      <section class="settings" aria-labelledby="method-heading">
+        <h3 id="method-heading">Travel analysis</h3>
+        <label>Calculation method<select id="method"><option value="preview">Preview — approximate distance</option><option value="network">Network — real isochrones</option></select></label>
+        <div id="key-panel" hidden>
+          <label>OpenRouteService API key<input type="password" id="api-key" placeholder="Paste your own API key" autocomplete="off"></label>
+          <p class="small">Get a key at <a href="https://openrouteservice.org/dev/#/signup" target="_blank" rel="noopener noreferrer">OpenRouteService</a>. Used in this browser only; not saved or shared. Your key and origins are sent to the service.</p>
+        </div>
+        <p id="method-note" class="small">Preview circles do not account for streets, water, traffic or other barriers.</p>
+        <button id="calculate" class="primary full">Find common meeting area</button>
+        <p id="status" class="status" role="status" aria-live="polite">Choose starting locations for A and B.</p>
+        <button id="reset" class="text-button">Reset session</button>
+      </section>
+      <section class="results" aria-labelledby="results-heading">
+        <div class="result-heading"><h3 id="results-heading">Dining destinations</h3><span id="count" class="count">—</span></div>
+        <div class="field-grid">
+          <label>Cuisine<select id="cuisine"><option value="">All cuisines</option></select></label>
+          <label>Recorded grade<select id="grade"><option value="">All grades</option><option>A</option><option>B</option><option>C</option><option value="unknown">Other / ungraded</option></select></label>
+        </div>
+        <p id="result-info" class="small" aria-live="polite">Restaurants will appear after an overlapping area is calculated.</p>
+        <ul id="result-list" class="result-list"></ul>
+        <button id="more" class="secondary full" hidden>Show more restaurants</button>
+        <details class="data-details">
+          <summary>Data source &amp; CSV fallback</summary>
+          <p>Restaurants come from <a href="https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j/about_data" target="_blank" rel="noopener noreferrer">NYC DOHMH Restaurant Inspection Results</a>. If the live API fails, export the dataset as CSV and load it here.</p>
+          <label>Import official CSV<input id="csv" type="file" accept=".csv,text/csv"></label>
+          <button id="clear-csv" class="text-button" hidden>Return to live data</button>
+          <p id="data-status" class="small" role="status">Using NYC Open Data API.</p>
+          <p class="small">Inspection grades are historical records, not real-time quality or open-status guarantees. Verify opening hours before meeting.</p>
+        </details>
+      </section>
+    </aside>
+    <section class="map-panel" aria-label="Interactive meeting map">
+      <div class="map-top"><div><h2>Common ground</h2><p id="map-tip">Click the map to choose Participant A's location.</p></div><span id="analysis-chip" class="chip">PREVIEW</span></div>
+      <div id="map" aria-label="Map of New York City"></div>
+      
+<div class="legend" aria-label="Map legend">
+
+  <span><i class="swatch a"></i>A reach</span>
+
+  <span><i class="swatch b"></i>B reach</span>
+
+  <span><i class="swatch shared"></i>Shared area</span>
+
+  <span><i class="dot"></i>Restaurants</span>
+
+  <span><i class="dot park-dot"></i>Parks and plazas</span>
+
+  <span><i class="dot bench-dot"></i>Public benches</span>
+
+</div>
+      <div id="selection" class="selection" hidden></div>
+    </section>
+  </main>
+  <dialog id="share-dialog"><form method="dialog"><div class="dialog-top"><h2>Share your session</h2><button aria-label="Close" class="secondary" value="close">✕</button></div><p>Send this link to your friend. They can add or edit a starting location, then copy an updated link and send it back.</p><p class="small">The link contains the selected coordinates and preferences, not your API key. Share only with intended participants; use nearby public landmarks instead of home addresses. Changes do not sync automatically.</p><label>Session URL<input id="share-url" readonly></label><button type="button" id="copy-url" class="primary full">Copy link</button><p id="copy-status" role="status"></p></form></dialog>
+</body>
+</html>
