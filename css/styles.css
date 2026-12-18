@@ -98,8 +98,15 @@ body {
 
 .welcome-actions {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 24px;
+}
+
+.welcome-action-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
 }
 
 .welcome-image {
@@ -324,6 +331,13 @@ textarea:focus-visible {
   font-weight: 700;
 }
 
+#start-report,
+#submit-from-listings {
+  background: #900;
+  color: #fff;
+  font-weight: 700;
+}
+
 .submit-button:disabled {
   cursor: wait;
   opacity: 0.7;
@@ -331,7 +345,44 @@ textarea:focus-visible {
 
 .welcome-actions .secondary-button,
 .welcome-actions .submit-button {
+  display: flex;
+  min-height: 100px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
   margin-top: 0;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.welcome-intro,
+.welcome-note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #d5dce3;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.welcome-intro {
+  padding: 8px 12px;
+}
+
+#welcome-screen .welcome-note h2 {
+  margin: 0 0 4px;
+  color: #900;
+  font-size: 1rem;
+}
+
+#welcome-screen .welcome-intro p,
+#welcome-screen .welcome-note p {
+  margin: 0;
+  line-height: 1.35;
+}
+
+#welcome-screen .welcome-intro p + p {
+  margin-top: 8px;
 }
 
 @media (width <= 760px) {

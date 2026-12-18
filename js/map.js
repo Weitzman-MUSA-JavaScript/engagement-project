@@ -419,6 +419,7 @@ sightingForm.addEventListener('submit', async (event) => {
   formStatus.textContent = 'Submitting Sighting...';
   try {
     await addDoc(collection(db, 'sightings'), sighting);
+    formStatus.textContent = '';
     sightingForm.reset();
     setCustomAvailability(false);
     updateAmountLeftValue();
