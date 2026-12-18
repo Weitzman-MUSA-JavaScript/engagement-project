@@ -4,6 +4,9 @@ import stylistic from '@stylistic/eslint-plugin';
 import { defineConfig } from 'eslint/config';
 
 export default defineConfig([
+  {
+    ignores: ['dist/**'],
+  },
   stylistic.configs.customize({
     indent: 2,
     quotes: 'single',
@@ -14,7 +17,7 @@ export default defineConfig([
     files: ['**/*.{js,mjs,cjs}'],
     plugins: { js, '@stylistic': stylistic },
     extends: ['js/recommended'],
-    ignores: ['examples/**/*.js', 'dist/**'],
+    ignores: ['examples/**/*.js'],
     languageOptions: {
       globals: {
         L: 'readonly',

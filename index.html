@@ -14,13 +14,119 @@
     <header class="site-header">
       <a class="site-brand" href="#map">Penn Free Food</a>
       <nav aria-label="Main navigation">
-        <a class="nav-link" href="#submit">Submit a Sighting</a>
+        <button class="nav-link" id="open-submit-form" type="button">Submit a Sighting</button>
+        <button class="nav-link" id="nav-view-listings" type="button">View Listings</button>
         <a class="nav-link" href="#about">About</a>
       </nav>
     </header>
-    <main id="map" aria-label="Map of free food locations"></main>
+    <div class="map-workspace">
+      <div class="map-area">
+        <main id="map" aria-label="Map of free food locations"></main>
+      </div>
+      <aside class="side-panel" aria-label="Sighting panel">
+        <section id="welcome-screen" aria-labelledby="welcome-title">
+          <div class="panel-heading">
+            <h1 id="welcome-title">Penn Free Food</h1>
+          </div>
+          <p>Find free food around campus or share a sighting to help the Penn community find it.</p>
+          <div class="welcome-actions">
+            <button class="secondary-button" id="start-report" type="button">Submit a Sighting</button>
+            <button class="submit-button" id="view-listings" type="button">View Listings</button>
+            
+          </div>
+        </section>
+        <section id="listings-panel" aria-labelledby="listings-title" hidden>
+          <div class="panel-heading">
+            <h1 id="listings-title" tabindex="-1">Current Listings</h1>
+          </div>
+          <p id="listings-status" role="status" aria-live="polite">Loading current listings...</p>
+          <p id="empty-listings" hidden>No current listings. Check back soon or share a sighting.</p>
+          <ul class="listing-list" id="sighting-list"></ul>
+          <button class="secondary-button" id="back-to-welcome" type="button">Back</button>
+          <button class="submit-button" id="submit-from-listings" type="button">Submit a Sighting</button>
+        </section>
+        <section id="submit" aria-labelledby="submit-title" hidden>
+          <div class="panel-heading">
+            <h1 id="submit-title">See Free Food?</h1>
+          </div>
+          <p>Click the map to choose a location.</p>
+          <form id="sighting-form">
+            <label for="sighting-title">Food or Event</label>
+            <small class="field-help" id="sighting-title-help">Name the food or event being shared.</small>
+            <input aria-describedby="sighting-title-help" id="sighting-title" maxlength="100" name="title" required>
+            
+            <label for="location-name">Location Name</label>
+            <small class="field-help" id="location-name-help">Name the building, room, or nearby landmark.</small>
+            <input aria-describedby="location-name-help" id="location-name" maxlength="120" name="locationName" required>
+
+            <label for="food-type">Food Type</label>
+            <small class="field-help" id="food-type-help">Describe the food. Example: cheese pizza, some salad, lots of sodas</small>
+            <input aria-describedby="food-type-help" id="food-type" maxlength="40" name="foodType" required>
+
+            
+            <label for="amount-left">How much food is left?</label>
+            <small class="field-help" id="amount-left-help">Estimate how much food remains right now.</small>
+            <input
+              aria-describedby="amount-left-help amount-left-value"
+              id="amount-left"
+              max="3"
+              min="1"
+              name="amountLeft"
+              step="1"
+              type="range"
+              value="2"
+            >
+            <output id="amount-left-value" for="amount-left" role="status" aria-live="polite">2 - A decent amount</output>
+
+            
+            
+            <p class="field-group-title">Available Until</p>
+            <small class="field-help" id="available-until-help">By default, this listing expires at 8:00 AM tomorrow.</small>
+            <button
+              aria-controls="custom-availability"
+              aria-pressed="false"
+              class="secondary-button"
+              id="toggle-availability"
+              type="button"
+            >Set a specific expiration time</button>
+            <div id="custom-availability" hidden>
+              <label for="available-until">Specific expiration time</label>
+              <small class="field-help" id="available-until-specific-help">Choose a time within the next 7 days.</small>
+              <input aria-describedby="available-until-specific-help" id="available-until" name="availableUntil" type="datetime-local">
+            </div>
+            <p id="availability-status" role="status" aria-live="polite">Expires at 8:00 AM tomorrow.</p>
+
+            <label for="sighting-description">Details</label>
+            <small class="field-help" id="sighting-description-help"> Optional: Anything else people should know? </small>
+            <textarea aria-describedby="sighting-description-help" id="sighting-description" maxlength="500" name="description" rows="3"></textarea>
+
+            <p id="location-status" role="status" aria-live="polite">No location selected.</p>
+            <button class="submit-button" id="submit-sighting" type="submit">Post sighting</button>
+            <p id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="sighting-details-panel" id="sighting-details" aria-labelledby="sighting-detail-title" hidden>
+          <div class="panel-heading">
+            <h1 id="sighting-detail-title">Sighting details</h1>
+          </div>
+          <dl class="sighting-detail-list">
+            <dt>Food Type</dt>
+            <dd id="sighting-detail-food-type"></dd>
+            <dt>Location</dt>
+            <dd id="sighting-detail-location"></dd>
+            <dt>Details</dt>
+            <dd id="sighting-detail-description"></dd>
+            <dt>Amount Left</dt>
+            <dd id="sighting-detail-amount-left"></dd>
+            <dt>Available Until</dt>
+            <dd id="sighting-detail-availability"></dd>
+          </dl>
+          <button class="secondary-button" id="return-to-listings" type="button">Back to Listings</button>
+        </section>
+      </aside>
+    </div>
 
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js"></script>
-    <script src="map.js"></script>
+    <script type="module" src="/map.js"></script>
   </body>
 </html>
