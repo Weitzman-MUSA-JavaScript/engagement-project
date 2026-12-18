@@ -1,0 +1,488 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+}
+
+.site-header {
+  z-index: 1;
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background-color: #123d69;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+}
+
+.site-brand,
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.site-brand-name {
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.site-brand-logo {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+}
+
+.nav-link {
+  border: 0;
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-family: "IM Fell English", Georgia, serif;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background-color: rgb(255 255 255 / 16%);
+}
+
+.nav-link[aria-current="page"] {
+  background-color: rgb(255 255 255 / 16%);
+  font-weight: 700;
+}
+
+.map-workspace {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+
+.map-area {
+  position: relative;
+  min-width: 0;
+  flex: 0 0 66.6667%;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+.side-panel {
+  min-width: 0;
+  flex: 0 0 33.3333%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: clamp(16px, 2vw, 28px);
+  border-left: 1px solid #d5dce3;
+  background: #fff;
+}
+
+.welcome-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.welcome-action-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.welcome-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 6px;
+}
+
+.listing-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listing-card {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid #d5dce3;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2937;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.listing-card:hover {
+  border-color: #123d69;
+  background: #f3f6f9;
+}
+
+.location-picker-marker {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: #900;
+  font-family: Arial, sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.location-picker-marker::before {
+  content: "★";
+  text-shadow: 0 1px 3px #fff, 0 2px 4px rgb(0 0 0 / 45%);
+}
+
+.sighting-map-marker {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-image: url('../images/bread.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 45%));
+}
+
+.sighting-detail-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12px 16px;
+  margin: 20px 0 0;
+}
+
+.sighting-detail-list dt {
+  font-weight: 700;
+}
+
+.sighting-detail-list dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-heading h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+#welcome-title,
+#listings-title,
+#submit-title,
+#sighting-detail-title {
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 700;
+  color: #900;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #900;
+  outline-offset: 2px;
+}
+
+.close-panel {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+#submission-success-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(90vw, 420px);
+  box-sizing: border-box;
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 25%);
+  color: #1f2937;
+  text-align: center;
+}
+
+#submission-success-dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.submission-success-logo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+}
+
+#submission-success-dialog h2 {
+  margin: 0;
+  color: #900;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 700;
+}
+
+#submission-success-dialog p {
+  line-height: 1.5;
+}
+
+#sighting-form label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.field-group-title {
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+
+.field-help {
+  display: block;
+  margin-top: 3px;
+  color: #4b5563;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+#sighting-form input,
+#sighting-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid #6b7280;
+  border-radius: 4px;
+  font: inherit;
+}
+
+#sighting-form input[type='range'] {
+  padding: 8px 0;
+  accent-color: #123d69;
+}
+
+#amount-left-value {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.secondary-button,
+.submit-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.secondary-button {
+  background: #e8eef4;
+  color: #123d69;
+}
+
+.submit-button {
+  background: #123d69;
+  color: #fff;
+  font-weight: 700;
+}
+
+#start-report,
+#submit-from-listings {
+  background: #900;
+  color: #fff;
+  font-weight: 700;
+}
+
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.welcome-actions .secondary-button,
+.welcome-actions .submit-button {
+  display: flex;
+  min-height: 100px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 0;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.welcome-intro,
+.welcome-note {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #d5dce3;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.welcome-intro {
+  padding: 8px 12px;
+}
+
+#welcome-screen .welcome-note h2 {
+  margin: 0 0 4px;
+  color: #900;
+  font-size: 1rem;
+}
+
+#welcome-screen .welcome-intro p,
+#welcome-screen .welcome-note p {
+  margin: 0;
+  line-height: 1.35;
+}
+
+#welcome-screen .welcome-intro p + p {
+  margin-top: 8px;
+}
+
+@media (width <= 760px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .site-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 12px;
+  }
+
+  .site-brand {
+    align-self: center;
+  }
+
+  .site-header nav {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-link {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-size: clamp(0.75rem, 3.4vw, 0.9rem);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  #open-submit-form,
+  #nav-view-listings {
+    flex-grow: 1.2;
+  }
+
+  #nav-about {
+    flex-grow: 0.8;
+  }
+
+  .map-workspace {
+    min-height: 0;
+    flex: none;
+    flex-direction: column;
+  }
+
+  .map-area {
+    height: min(42vh, 360px);
+    min-height: 260px;
+    flex: none;
+  }
+
+  .side-panel {
+    min-height: 0;
+    flex: none;
+    overflow: visible;
+    border-top: 1px solid #d5dce3;
+    border-left: 0;
+    padding: 20px;
+  }
+
+  .secondary-button,
+  .submit-button {
+    min-height: 44px;
+  }
+
+  #sighting-form input:not([type='range']) {
+    min-height: 44px;
+  }
+}
+
+@media (width <= 380px) {
+  .site-header {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .site-brand-name {
+    font-size: 1.4rem;
+  }
+
+  .site-brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-link {
+    padding-right: 2px;
+    padding-left: 2px;
+    font-size: 0.8rem;
+  }
+
+  .side-panel {
+    padding: 16px;
+  }
+}

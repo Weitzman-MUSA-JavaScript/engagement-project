@@ -1,0 +1,64 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /sightings/{sightingId} {
+      allow read: if true;
+      allow create: if validSighting(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    function validSighting(data) {
+      return data.keys().hasAll([
+          'title',
+          'description',
+          'amountLeft',
+          'foodType',
+          'locationName',
+          'latitude',
+          'longitude',
+          'reportedAt',
+          'availableUntil',
+          'status'
+        ])
+        && data.keys().hasOnly([
+          'title',
+          'description',
+          'amountLeft',
+          'foodType',
+          'locationName',
+          'latitude',
+          'longitude',
+          'reportedAt',
+          'availableUntil',
+          'status'
+        ])
+        && data.title is string
+        && data.title.size() > 0
+        && data.title.size() <= 100
+        && data.description is string
+        && data.description.size() <= 500
+        && data.amountLeft is int
+        && data.amountLeft >= 1
+        && data.amountLeft <= 3
+        && data.foodType is string
+        && data.foodType.size() > 0
+        && data.foodType.size() <= 40
+        && data.locationName is string
+        && data.locationName.size() > 0
+        && data.locationName.size() <= 120
+        && data.latitude is number
+        && data.latitude >= -90
+        && data.latitude <= 90
+        && data.longitude is number
+        && data.longitude >= -180
+        && data.longitude <= 180
+        && data.reportedAt is timestamp
+        && data.reportedAt == request.time
+        && data.availableUntil is timestamp
+        && data.availableUntil > request.time
+        && data.availableUntil <= request.time + duration.value(7, 'd')
+        && data.status == 'active';
+    }
+  }
+}
