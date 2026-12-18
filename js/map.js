@@ -58,6 +58,7 @@ const amountLeftInput = document.querySelector('#amount-left');
 const amountLeftValue = document.querySelector('#amount-left-value');
 const locationStatus = document.querySelector('#location-status');
 const formStatus = document.querySelector('#form-status');
+const submissionSuccessDialog = document.querySelector('#submission-success-dialog');
 const listingsStatus = document.querySelector('#listings-status');
 const emptyListings = document.querySelector('#empty-listings');
 const sightingList = document.querySelector('#sighting-list');
@@ -94,7 +95,17 @@ function updateAvailabilityLimits() {
   availableUntilInput.max = toLocalDateTimeValue(new Date(now + maxAvailabilityMs - 60_000));
 }
 
+function clearSelectedLocation() {
+  selectedLocation = null;
+  selectionMarker?.remove();
+  selectionMarker = null;
+  locationStatus.textContent = 'No location selected.';
+}
+
 function showPanel(panel) {
+  if (panel !== submitPanel && !submitPanel.hidden) {
+    clearSelectedLocation();
+  }
   [welcomeScreen, listingsPanel, submitPanel, sightingDetailsPanel].forEach((view) => {
     view.hidden = view !== panel;
   });
@@ -165,9 +176,6 @@ function selectLocation(location) {
     markerElement.setAttribute('role', 'img');
     markerElement.setAttribute('aria-label', 'Selected report location');
 
-    const plus = document.createElement('span');
-    plus.textContent = '+';
-    markerElement.append(plus);
     selectionMarker = new mapboxgl.Marker({
       anchor: 'center',
       element: markerElement,
@@ -175,7 +183,7 @@ function selectLocation(location) {
   } else {
     selectionMarker.setLngLat([location.lng, location.lat]);
   }
-  locationStatus.textContent = `Selected coordinates: ${location.lat.toFixed(5)}, ${location.lng.toFixed(5)}`;
+  locationStatus.textContent = 'Location selected.';
 }
 
 function renderListings() {
@@ -408,21 +416,18 @@ sightingForm.addEventListener('submit', async (event) => {
   };
 
   submitButton.disabled = true;
-  formStatus.textContent = 'Submitting sighting...';
+  formStatus.textContent = 'Submitting Sighting...';
   try {
     await addDoc(collection(db, 'sightings'), sighting);
     sightingForm.reset();
     setCustomAvailability(false);
     updateAmountLeftValue();
-    selectedLocation = null;
-    selectionMarker?.remove();
-    selectionMarker = null;
-    locationStatus.textContent = 'No location selected.';
-    formStatus.textContent = 'Sighting submitted.';
+    clearSelectedLocation();
+    submissionSuccessDialog.showModal();
     updateAvailabilityLimits();
   } catch (error) {
     console.error('Could not submit sighting to Firestore.', error);
-    formStatus.textContent = 'Could not submit. Check your connection and Firestore rules, then try again.';
+    formStatus.textContent = 'Sorry! Your sighting could not be submitted. Check your connection and try again!';
   } finally {
     submitButton.disabled = false;
   }
