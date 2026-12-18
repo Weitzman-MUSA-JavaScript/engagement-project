@@ -61,6 +61,7 @@ The public can optionally provide a home address with explicit consent. The addr
 - **Basemap:** Mapbox Light, with Mapbox and OpenStreetMap attribution on the map. OpenStreetMap is the fallback if Mapbox is not configured.
 - **Introduction images:** Seattle Department of Transportation, Google Earth, OTIS, and Davis Cuffe/Billy Penn, credited in the introduction.
 - **Participant-contributed data:** public point suggestions (coordinates, intersection name, intervention types, optional explanation, timestamps, vote count), per-user votes, and separate optional private residency records in Cloud Firestore. Public suggestions reflect community input, not verified safety assessments or official City approvals.
+- AI Policy: ChatGPT's GitHub extension was used to guide the development of this website.
 
 ## Technical details
 
@@ -70,15 +71,3 @@ The public can optionally provide a home address with explicit consent. The addr
 - **Deployment:** GitHub Pages using the repository's custom GitHub Actions workflow. The workflow generates the public Mapbox configuration from the `MAPBOX_PUBLIC_TOKEN` repository Actions secret. Pages Source must be set to GitHub Actions.
 - **Code quality:** ESLint and Stylelint checks run in GitHub Actions. Accessibility is designed toward WCAG 2.2 AA, but full conformance requires manual browser and assistive-technology testing.
 
-### Run locally
-
-From the repository root, install development dependencies and start a static server:
-
-```sh
-npm ci
-npx serve .
-```
-
-For local Mapbox tiles, create an untracked `data/mapbox-config.json` with a `publicToken` property containing your public Mapbox token. Without this file, OpenStreetMap is used. Run `npm run js-lint` and `npm run css-lint` to check code style.
-
-See [INSTRUCTIONS.md](INSTRUCTIONS.md) for the original course requirements.
