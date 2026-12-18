@@ -1,0 +1,145 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Set this custom claim only from a trusted Admin SDK environment.
+    // Never allow a browser client to grant itself the planner role.
+    function isProjectPlanner() {
+      return signedIn() && request.auth.token.get('planner', false) == true;
+    }
+
+    function ownsIntersection(intersectionId) {
+      return signedIn()
+        && get(
+          /databases/$(database)/documents/intersections/$(intersectionId)
+        ).data.createdBy == request.auth.uid;
+    }
+
+    match /intersections/{intersectionId} {
+      // Public suggestions and their public map attributes.
+      allow read: if true;
+
+      // A visitor can create a suggestion attributed to their anonymous UID.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'lat',
+          'lng',
+          'title',
+          'description',
+          'interventionTypes',
+          'createdBy',
+          'status',
+          'upvotes',
+          'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'lat',
+          'lng',
+          'title',
+          'description',
+          'interventionTypes',
+          'createdBy',
+          'status',
+          'upvotes',
+          'createdAt'
+        ])
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.lat is number
+        && request.resource.data.lat >= 39.6
+        && request.resource.data.lat <= 40.2
+        && request.resource.data.lng is number
+        && request.resource.data.lng >= -75.4
+        && request.resource.data.lng <= -74.9
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.interventionTypes is list
+        && request.resource.data.interventionTypes.size() >= 1
+        && request.resource.data.interventionTypes.size() <= 6
+        && request.resource.data.status == 'suggested'
+        && request.resource.data.upvotes == 0
+        && request.resource.data.createdAt == request.time;
+
+      // Upvotes must be accompanied by a new vote document for this user's UID.
+      // The batch write is atomic, so existsAfter() sees the vote being created.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['upvotes'])
+        && request.resource.data.upvotes == resource.data.upvotes + 1
+        && !exists(
+          /databases/$(database)/documents/intersections/$(intersectionId)/votes/$(request.auth.uid)
+        )
+        && existsAfter(
+          /databases/$(database)/documents/intersections/$(intersectionId)/votes/$(request.auth.uid)
+        );
+
+      allow delete: if false;
+
+      // PRIVATE RESIDENCY INFORMATION:
+      // The submitter can access their own record; trusted planners can read.
+      match /residentDetails/{userId} {
+        function ownsThisResidentRecord() {
+          return signedIn()
+            && request.auth.uid == userId
+            && ownsIntersection(intersectionId);
+        }
+
+        function validResidentDetails(data) {
+          return data.keys().hasOnly([
+              'userId',
+              'homeAddress',
+              'addressConsent',
+              'createdAt',
+              'updatedAt'
+            ])
+            && data.keys().hasAll([
+              'userId',
+              'homeAddress',
+              'addressConsent',
+              'createdAt',
+              'updatedAt'
+            ])
+            && data.userId == userId
+            && data.homeAddress is string
+            && data.homeAddress.size() <= 250
+            && data.addressConsent is bool
+            && (data.homeAddress.size() == 0 || data.addressConsent == true);
+        }
+
+        allow read: if isProjectPlanner() || ownsThisResidentRecord();
+
+        // getAfter() allows the rule to verify the parent suggestion
+        // being created in the same atomic batch as this private record.
+        allow create: if signedIn()
+          && request.auth.uid == userId
+          && getAfter(
+            /databases/$(database)/documents/intersections/$(intersectionId)
+          ).data.createdBy == request.auth.uid
+          && validResidentDetails(request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+
+        allow update: if ownsThisResidentRecord()
+          && validResidentDetails(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time;
+
+        allow delete: if ownsThisResidentRecord();
+      }
+
+      match /votes/{userId} {
+        allow read: if false;
+        allow create: if signedIn()
+          && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}
