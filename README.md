@@ -38,13 +38,9 @@
 
 </details>
 
-### Run locally
+### Firestore Rules
 
-Install dependencies with `npm install`, then start the development server with `npm run dev`. Create a production build with `npm run build`.
-
-### Firestore rules
-
-`firestore.rules` allows public reads and anonymous creation of validated sightings, but blocks updates and deletes. Publish these rules in Firebase Console under **Firestore Database → Rules**. Reports use `serverTimestamp()` for `reportedAt` and must expire within seven days. Anonymous submissions can still be abused, so use authentication or moderation before relying on this for a public service.
+`firestore.rules` allows public reads and anonymous creation of validated sightings, but blocks updates and deletes. Reports use `serverTimestamp()` for `reportedAt` and must expire within seven days. 
 
 ### Map
 
