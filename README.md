@@ -6,11 +6,15 @@ Here's the link to the deployed version of my site: https://nathanleroy.github.i
 
 And here's a link to the standalone repo: https://github.com/NathanLeroy/philly-food-map/tree/main
 
-To use this locally, start the frontend:
+To use this locally, download the repo:
 ```
 git clone https://github.com/NathanLeroy/philly-food-map.git
 cd philly-food-map
 npm install
+```
+Start the frontend:
+```
+npm run dev
 ```
 Then start the database and backend:
 
