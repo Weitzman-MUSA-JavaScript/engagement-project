@@ -6,10 +6,10 @@
   "type": "module",
   "directories": {},
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "css-lint": "stylelint --color  \"**/*.css\"",
-    "js-lint": "eslint --color **/*.js"
+    "dev": "vite --config js/vite.config.js",
+    "build": "vite build --config js/vite.config.js",
+    "css-lint": "stylelint --color \"css/*.css\"",
+    "js-lint": "eslint --color js"
   },
   "author": "",
   "license": "ISC",

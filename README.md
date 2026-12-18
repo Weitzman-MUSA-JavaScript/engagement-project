@@ -26,6 +26,7 @@
 
 * **Reference Data:** <!-- Describe any reference layers (e.g. basemaps, boundaries, transit lines) and cite their sources. -->
 * **Participant Contributed Data:** Firestore `sightings` documents store a title, description, food type, location name, latitude/longitude, report timestamp, availability end time, and active status.
+<summary>Image Credits</summary>
 
 ## Technical Details
 
@@ -34,7 +35,7 @@
 <summary>Mock-Up Design</summary>
 <!-- Document key technical choices (e.g. Vanilla JS or Vue + Vite, Firebase/Firestore configuration, mapping libraries, external APIs, and instructions for running or deploying the project). -->
 
-![Penn Free Food Project mock-up](mockup.png)
+![Penn Free Food Project mock-up](images/mockup.png)
 
 </details>
 

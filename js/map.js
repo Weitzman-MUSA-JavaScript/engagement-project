@@ -1,5 +1,5 @@
 /* global mapboxgl */
-import campusBoundaryUrl from './432.geojson?url';
+import campusBoundaryUrl from '../432.geojson?url';
 import {
   Timestamp,
   addDoc,
@@ -45,6 +45,7 @@ const submitPanel = document.querySelector('#submit');
 const sightingDetailsPanel = document.querySelector('#sighting-details');
 const viewListingsButton = document.querySelector('#view-listings');
 const navViewListingsButton = document.querySelector('#nav-view-listings');
+const aboutLink = document.querySelector('#nav-about');
 const startReportButton = document.querySelector('#start-report');
 const openSubmitForm = document.querySelector('#open-submit-form');
 const returnToListings = document.querySelector('#return-to-listings');
@@ -96,6 +97,17 @@ function updateAvailabilityLimits() {
 function showPanel(panel) {
   [welcomeScreen, listingsPanel, submitPanel, sightingDetailsPanel].forEach((view) => {
     view.hidden = view !== panel;
+  });
+  [
+    { element: aboutLink, panels: [welcomeScreen] },
+    { element: openSubmitForm, panels: [submitPanel] },
+    { element: navViewListingsButton, panels: [listingsPanel, sightingDetailsPanel] },
+  ].forEach(({ element, panels }) => {
+    if (panels.includes(panel)) {
+      element.setAttribute('aria-current', 'page');
+    } else {
+      element.removeAttribute('aria-current');
+    }
   });
 }
 
@@ -247,7 +259,6 @@ function addSightingMarker(id, sighting) {
   markerElement.className = 'sighting-map-marker';
   markerElement.type = 'button';
   markerElement.setAttribute('aria-label', `View sighting: ${sighting.title}`);
-  markerElement.textContent = 'i';
   markerElement.addEventListener('click', (event) => {
     event.stopPropagation();
     showSightingDetails(id, sighting);
@@ -318,6 +329,9 @@ function openListings() {
 
 viewListingsButton.addEventListener('click', openListings);
 navViewListingsButton.addEventListener('click', openListings);
+aboutLink.addEventListener('click', () => {
+  showPanel(welcomeScreen);
+});
 
 document.querySelector('#back-to-welcome').addEventListener('click', () => {
   showPanel(welcomeScreen);

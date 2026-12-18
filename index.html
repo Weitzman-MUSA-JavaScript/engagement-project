@@ -3,20 +3,29 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Penn Free Food Project</title>
+    <title>Ben's Hungry - Free Food at Penn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap"
+      rel="stylesheet"
+    >
     <link
       href="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.css"
       rel="stylesheet"
     >
-    <link href="styles.css" rel="stylesheet">
+    <link href="./css/styles.css" rel="stylesheet">
   </head>
   <body>
     <header class="site-header">
-      <a class="site-brand" href="#map">Penn Free Food</a>
+      <a class="site-brand" href="#map">
+        <img alt="" class="site-brand-logo" src="./images/benjamin-franklin.png">
+        <span class="site-brand-name">Ben's Hungry</span>
+      </a>
       <nav aria-label="Main navigation">
         <button class="nav-link" id="open-submit-form" type="button">Submit a Sighting</button>
         <button class="nav-link" id="nav-view-listings" type="button">View Listings</button>
-        <a class="nav-link" href="#about">About</a>
+        <a aria-current="page" class="nav-link" href="#about" id="nav-about">About</a>
       </nav>
     </header>
     <div class="map-workspace">
@@ -26,9 +35,15 @@
       <aside class="side-panel" aria-label="Sighting panel">
         <section id="welcome-screen" aria-labelledby="welcome-title">
           <div class="panel-heading">
-            <h1 id="welcome-title">Penn Free Food</h1>
+            <h1 id="welcome-title">Find and Share Free Food at Penn</h1>
           </div>
-          <p>Find free food around campus or share a sighting to help the Penn community find it.</p>
+          <p>Did you hear? Ben's hungry! <br> <br>
+            Share where you see free food on campus and help Benjamin Franklin and your fellow students eat!</p>
+          <img
+            class="welcome-image"
+            src="./images/ben_eating.png"
+            alt="Illustration of Benjamin Franklin surrounded by images of food."
+          >
           <div class="welcome-actions">
             <button class="secondary-button" id="start-report" type="button">Submit a Sighting</button>
             <button class="submit-button" id="view-listings" type="button">View Listings</button>
@@ -127,6 +142,6 @@
     </div>
 
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js"></script>
-    <script type="module" src="/map.js"></script>
+    <script type="module" src="./js/map.js"></script>
   </body>
 </html>

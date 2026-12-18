@@ -29,8 +29,24 @@ body {
 }
 
 .site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 1.2rem;
   font-weight: 700;
+}
+
+.site-brand-name {
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.site-brand-logo {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
 }
 
 .nav-link {
@@ -40,11 +56,17 @@ body {
   border-radius: 4px;
   cursor: pointer;
   font: inherit;
+  font-family: "IM Fell English", Georgia, serif;
 }
 
 .nav-link:hover,
 .nav-link:focus-visible {
   background-color: rgb(255 255 255 / 16%);
+}
+
+.nav-link[aria-current="page"] {
+  background-color: rgb(255 255 255 / 16%);
+  font-weight: 700;
 }
 
 .map-workspace {
@@ -78,6 +100,14 @@ body {
   display: grid;
   gap: 8px;
   margin-top: 24px;
+}
+
+.welcome-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 20px;
+  border-radius: 6px;
 }
 
 .listing-list {
@@ -128,17 +158,17 @@ body {
 }
 
 .sighting-map-marker {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: #123d69;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 45%);
-  color: #fff;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-image: url('../images/bread.png');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
   cursor: pointer;
-  font: 700 20px/1 Arial, sans-serif;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 45%));
 }
 
 .sighting-detail-list {
@@ -167,6 +197,17 @@ body {
 .panel-heading h1 {
   margin: 0;
   font-size: 1.25rem;
+}
+
+#welcome-title,
+#listings-title,
+#submit-title,
+#sighting-detail-title {
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 700;
+  color: #990000;
 }
 
 button:focus-visible,
