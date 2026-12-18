@@ -42,6 +42,10 @@
 
 `firestore.rules` allows public reads and anonymous creation of validated sightings, but blocks updates and deletes. Reports use `serverTimestamp()` for `reportedAt` and must expire within seven days. 
 
+### GitHub Pages deployment
+
+The Pages workflow builds the Vite app and deploys `dist/`. Add a restricted Mapbox public token as the GitHub Actions repository secret `VITE_MAPBOX_ACCESS_TOKEN`. For local development, copy `.env.example` to `.env.local` and add your token there. Do not commit access tokens; rotate any token GitHub has flagged.
+
 ### Map
 
 * [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/)

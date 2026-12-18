@@ -13,7 +13,7 @@ import {
 } from 'firebase/firestore';
 import { db } from './firebase.js';
 
-const accessToken = 'pk.eyJ1IjoiY3RyYWMiLCJhIjoiY210dWpjem9qMDFjbzJ6b2F5bXZsMTFsMyJ9.ZTqath7wOiNt_q-WDsg59g';
+const accessToken = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
 
 mapboxgl.accessToken = accessToken;
 
