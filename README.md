@@ -7,16 +7,17 @@ Here's the link to the deployed version of my site: https://nathanleroy.github.i
 And here's a link to the standalone repo: https://github.com/NathanLeroy/philly-food-map/tree/main
 
 To use this locally, start the frontend:
-
+```
 git clone https://github.com/NathanLeroy/philly-food-map.git
 cd philly-food-map
 npm install
-
+```
 Then start the database and backend:
 
+```
 npx wrangler d1 execute DB --local --file=./schema.sql
 npx wrangler dev
-
+```
 
 ## Project Proposal
 
